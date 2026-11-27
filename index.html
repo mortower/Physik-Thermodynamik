@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Eine interaktive Lernwebseite zu idealen Gasen, den Gasgesetzen und thermodynamischen Kreisprozessen.">
+  <title>Thermodynamik – Gase verstehen</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #fffefa;
+      --ink: #172b35;
+      --muted: #62727a;
+      --line: #dce2dd;
+      --green: #245c4b;
+      --green-dark: #194538;
+      --mint: #e5eee7;
+      --orange: #e27d4b;
+      --blue: #477a91;
+      --shadow: 0 16px 40px rgb(23 43 53 / 8%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    button, input { font: inherit; }
+    a { color: var(--green); }
+    a:hover { color: var(--green-dark); }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header { padding: 27px 0 15px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 760;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 19px;
+    }
+    main { min-height: 60vh; padding-bottom: 75px; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); margin-bottom: 17px; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin-bottom: 13px; }
+    h3 { font-size: 1.18rem; }
+    .lead { max-width: 700px; color: var(--muted); font-size: 1.12rem; }
+    .home-intro { padding: 45px 0 38px; }
+    .home-intro h1 span { color: var(--green); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 36px 0 18px; }
+    .section-heading p { max-width: 400px; margin: 0; color: var(--muted); }
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: 0 5px 16px rgb(23 43 53 / 3%);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card:focus-visible, .back-button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid #e27d4b;
+      outline-offset: 3px;
+    }
+    .card-featured { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 270px; margin-bottom: 36px; }
+    .card-art { min-height: 185px; background: var(--mint); }
+    .card-featured .card-art { min-height: 270px; }
+    .card-art svg { display: block; width: 100%; height: 100%; min-height: inherit; }
+    .card-copy { padding: 20px 21px 22px; }
+    .card-featured .card-copy { display: flex; flex-direction: column; justify-content: center; padding: 30px clamp(23px, 5vw, 60px); }
+    .card-copy p { margin-bottom: 0; color: var(--muted); }
+    .card-copy h2, .card-copy h3 { margin-bottom: 9px; }
+    .card-featured .card-copy h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
+    .card-tag {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 12px;
+      border-radius: 99px;
+      background: var(--mint);
+      color: var(--green-dark);
+      padding: 4px 10px;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .detail-top { padding: 22px 0 20px; }
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 16px;
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .back-button:hover { border-color: var(--green); color: var(--green); }
+    .detail-intro { padding: 23px 0 18px; }
+    .detail-intro h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .detail-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .75fr); gap: 20px; align-items: start; }
+    .panel, .info-card {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: 0 6px 20px rgb(23 43 53 / 3%);
+    }
+    .panel { padding: clamp(18px, 3vw, 28px); }
+    .info-card { padding: 22px; }
+    .panel h2, .info-card h2 { font-size: 1.35rem; }
+    .info-card p:last-child, .panel p:last-child { margin-bottom: 0; }
+    .info-card + .info-card { margin-top: 16px; }
+    .formula {
+      margin: 18px 0;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 9px 9px 0;
+      background: #f8f1e9;
+      padding: 13px 15px;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .note { color: var(--muted); font-size: .94rem; }
+    .lab-controls { display: grid; gap: 18px; margin: 22px 0; }
+    .control-row { display: grid; grid-template-columns: minmax(105px, .75fr) minmax(120px, 1.6fr) minmax(90px, .65fr); align-items: center; gap: 13px; }
+    .control-row label { font-weight: 700; }
+    .control-row input { width: 100%; accent-color: var(--green); }
+    output { color: var(--green-dark); font-variant-numeric: tabular-nums; font-weight: 750; text-align: right; }
+    .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .readout { border-radius: 11px; background: #eff3ef; padding: 13px; }
+    .readout span { display: block; color: var(--muted); font-size: .77rem; }
+    .readout strong { display: block; margin-top: 3px; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+    .gas-canvas-wrap { overflow: hidden; border-radius: 13px; background: #f0f3ef; }
+    #gas-canvas { display: block; width: 100%; height: 310px; }
+    .chart-wrap { overflow-x: auto; }
+    .chart-svg { display: block; width: 100%; min-width: 440px; height: auto; }
+    .chart-svg text { fill: #62727a; font: 13px ui-sans-serif, system-ui, sans-serif; }
+    .chart-svg .axis-title { fill: #172b35; font-size: 14px; font-weight: 700; }
+    .chart-svg .grid { stroke: #e4e9e4; stroke-width: 1; }
+    .chart-svg .axis { stroke: #708088; stroke-width: 1.5; }
+    .chart-svg .curve { fill: none; stroke: #245c4b; stroke-width: 4; stroke-linecap: round; }
+    .chart-svg .marker { fill: #e27d4b; stroke: white; stroke-width: 3; }
+    .process-list { padding-left: 1.2rem; }
+    .process-list li { margin: 7px 0; }
+    .cycle-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; color: var(--muted); font-size: .88rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--green); }
+    .legend-dot.hot { background: var(--orange); }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    footer.container { border-top: 1px solid var(--line); padding-top: 27px; padding-bottom: 28px; }
+    .footer-section { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 13px 15px; }
+    .footer-section summary { cursor: pointer; color: var(--green-dark); font-weight: 750; }
+    .footer-section p { margin: 12px 0 2px; color: var(--muted); font-size: .9rem; }
+    .footer-license { margin: 20px 0 0; color: var(--muted); font-size: .86rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 28px, 620px); }
+      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-featured { grid-template-columns: 1fr; }
+      .card-featured .card-art { min-height: 210px; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .card-art { min-height: 210px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 4px; }
+      .control-row { grid-template-columns: 1fr auto; gap: 5px 10px; }
+      .control-row input { grid-column: 1 / -1; grid-row: 2; }
+      .control-row output { grid-column: 2; grid-row: 1; }
+      .readouts { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header container">
+    <a class="brand" href="#" aria-label="Thermodynamik – zur Startseite">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>Thermodynamik <span style="font-weight:450;color:#62727a">/ Gase verstehen</span></span>
+    </a>
+  </header>
+  <main id="app" class="container"></main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <details class="footer-section">
+        <summary>Impressum</summary>
+        <p>
+          Anbieter: Moritz Thauer<br>
+          Lößnitzgymnasium Radebeul<br>
+          Steinbachstraße 21<br>
+          01445 Radebeul<br>
+          E-Mail: <a href="mailto:moritz.thauer@loegy.lernsax.de">moritz.thauer@loegy.lernsax.de</a>
+        </p>
+      </details>
+
+      <details class="footer-section">
+        <summary>Datenschutzhinweise</summary>
+        <p>
+          Diese Seite speichert keine personenbezogenen Daten. Es werden lediglich technische Zugriffsdaten (z. B. IP-Adresse, Browser-Typ) vom Hosting-Provider (GitHub Pages) im Rahmen des Betriebs protokolliert. Weitere Informationen findest du in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+        </p>
+      </details>
+
+      <details class="footer-section">
+        <summary>Haftungsausschluss</summary>
+        <p>
+          Alle Inhalte wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Die Nutzung der Inhalte erfolgt auf eigene Verantwortung.
+        </p>
+      </details>
+    </div>
+    <p class="footer-license">Umsetzung: Moritz Thauer – E-Mail: <a href="mailto:moritz.thauer@loegy.lernsax.de">moritz.thauer@loegy.lernsax.de</a> – <a href="https://www.loessnitzgymnasium.de" target="_blank" rel="noopener noreferrer">Lößnitzgymnasium Radebeul</a>. Diese Seite steht unter der <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative-Commons-Lizenz CC BY-NC-SA 4.0</a>.</p>
+  </footer>
+
+  <script>
+    const app = document.querySelector("#app");
+    let animationFrame = 0;
+    let canvasResizeHandler = null;
+
+    const artwork = {
+      gas: `<svg viewBox="0 0 520 280" role="img" aria-label="Teilchen bewegen sich in einem Gasbehälter">
+        <rect x="114" y="35" width="290" height="205" rx="8" fill="#fffefa" stroke="#245c4b" stroke-width="4"/>
+        <path d="M383 54v167" stroke="#e27d4b" stroke-width="5"/>
+        <circle cx="158" cy="82" r="8" fill="#477a91"/><circle cx="202" cy="126" r="8" fill="#e27d4b"/>
+        <circle cx="264" cy="68" r="8" fill="#477a91"/><circle cx="331" cy="103" r="8" fill="#e27d4b"/>
+        <circle cx="173" cy="191" r="8" fill="#e27d4b"/><circle cx="246" cy="176" r="8" fill="#477a91"/>
+        <circle cx="329" cy="197" r="8" fill="#477a91"/>
+        <path d="M158 82l27-19m17 63 20 17m69-75 22 17m45 18 21-16M173 191l25 21m48-36 25 4m58 17 20 9" stroke="#9eaaa5" stroke-width="2" stroke-dasharray="4 5"/>
+      </svg>`,
+      boyle: `<svg viewBox="0 0 360 210" role="img" aria-label="Druck steigt, wenn das Gasvolumen kleiner wird">
+        <path d="M60 165H315M60 165V31" fill="none" stroke="#66777b" stroke-width="2"/>
+        <path d="M81 47C124 80 165 111 210 132s68 27 93 29" fill="none" stroke="#245c4b" stroke-width="5"/>
+        <circle cx="171" cy="111" r="7" fill="#e27d4b"/>
+        <text x="177" y="194" fill="#62727a" font-size="14">Volumen V</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+      </svg>`,
+      amontons: `<svg viewBox="0 0 360 210" role="img" aria-label="Der Druck steigt proportional zur Temperatur">
+        <path d="M60 165H315M60 165V31" fill="none" stroke="#66777b" stroke-width="2"/>
+        <path d="M79 151L292 48" fill="none" stroke="#245c4b" stroke-width="5"/>
+        <circle cx="202" cy="91" r="7" fill="#e27d4b"/>
+        <text x="177" y="194" fill="#62727a" font-size="14">Temperatur T</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+      </svg>`,
+      charles: `<svg viewBox="0 0 360 210" role="img" aria-label="Das Volumen steigt proportional zur Temperatur">
+        <path d="M60 165H315M60 165V31" fill="none" stroke="#66777b" stroke-width="2"/>
+        <path d="M79 151L292 48" fill="none" stroke="#245c4b" stroke-width="5"/>
+        <circle cx="202" cy="91" r="7" fill="#e27d4b"/>
+        <text x="177" y="194" fill="#62727a" font-size="14">Temperatur T</text><text x="22" y="45" fill="#62727a" font-size="14">V</text>
+      </svg>`,
+      carnot: `<svg viewBox="0 0 360 210" role="img" aria-label="Schematisches Druck-Volumen-Diagramm eines Carnot-Kreisprozesses">
+        <path d="M56 165H316M56 165V32" fill="none" stroke="#66777b" stroke-width="2"/>
+        <path d="M96 62C135 65 193 82 256 106C271 116 278 132 278 150C235 146 181 131 120 111C103 101 96 84 96 62Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/>
+        <text x="174" y="195" fill="#62727a" font-size="14">Volumen V</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+      </svg>`,
+      stirling: `<svg viewBox="0 0 360 210" role="img" aria-label="Schematisches Druck-Volumen-Diagramm eines Stirling-Kreisprozesses">
+        <path d="M56 165H316M56 165V32" fill="none" stroke="#66777b" stroke-width="2"/>
+        <path d="M97 57C143 59 203 77 259 99L259 144C211 139 148 121 97 103Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/>
+        <text x="174" y="195" fill="#62727a" font-size="14">Volumen V</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+      </svg>`
+    };
+
+    const pages = {
+      idealgas: {
+        tag: "Das Modell", title: "Das ideale Gas", lead: "Was passiert, wenn man ein Gas als viele winzige, frei bewegliche Teilchen betrachtet? Verändere Temperatur und Volumen und beobachte das Modell.",
+        type: "gas"
+      },
+      boyle: {
+        tag: "Historisches Experiment · 1662", title: "Boyle-Mariotte-Gesetz", lead: "Robert Boyle und – unabhängig von ihm – Edme Mariotte untersuchten, wie sich Druck und Volumen eines eingeschlossenen Gases verhalten.",
+        type: "experiment", variable: "volume", scientist: "Boyle (1662) und Mariotte (1676)", law: "Bei gleichbleibender Temperatur ist der Druck umgekehrt proportional zum Volumen.", equation: "p · V = konstant", initial: "V = 10 l · p = 100 kPa", description: "In einem abgeschlossenen Zylinder wird das Gas langsam zusammengedrückt. Bei halbiertem Volumen verdoppelt sich im Modell der Druck. Die Temperatur muss dabei gleich bleiben.", xLabel: "Volumen V (l)", yLabel: "Druck p (kPa)"
+      },
+      amontons: {
+        tag: "Historisches Experiment · um 1700", title: "Amontons-Gesetz", lead: "Guillaume Amontons untersuchte die Temperaturabhängigkeit des Gasdrucks. Dafür hielt er das Gasvolumen konstant und erwärmte es.",
+        type: "experiment", variable: "temperature-pressure", scientist: "Guillaume Amontons (um 1700)", law: "Bei gleichbleibendem Volumen ist der Druck proportional zur absoluten Temperatur.", equation: "p / T = konstant", initial: "V = 10 l · T = 300 K · p = 100 kPa", description: "Ein Gas befindet sich in einem starren, geschlossenen Behälter. Beim Erwärmen bewegen sich die Teilchen schneller und stoßen häufiger und kräftiger gegen die Wand: Der Druck steigt.", xLabel: "Temperatur T (K)", yLabel: "Druck p (kPa)"
+      },
+      charles: {
+        tag: "Historisches Experiment · 1787 / 1802", title: "Charles-Gesetz", lead: "Jacques Charles erkannte den Zusammenhang zwischen Temperatur und Volumen. Joseph Louis Gay-Lussac veröffentlichte die Ergebnisse später.",
+        type: "experiment", variable: "temperature-volume", scientist: "Jacques Charles (1787), veröffentlicht von Gay-Lussac (1802)", law: "Bei gleichbleibendem Druck ist das Volumen proportional zur absoluten Temperatur.", equation: "V / T = konstant", initial: "p = 100 kPa · T = 300 K · V = 10 l", description: "Ein beweglicher Kolben hält den Druck konstant. Erwärmt man das Gas, dehnt es sich aus. Entscheidend ist die Temperatur in Kelvin, nicht in Grad Celsius.", xLabel: "Temperatur T (K)", yLabel: "Volumen V (l)"
+      },
+      carnot: {
+        tag: "Kreisprozess", title: "Der Carnot-Prozess", lead: "Sadi Carnot beschrieb 1824 den idealen Kreisprozess, der die höchstmögliche Effizienz einer Wärmekraftmaschine zwischen zwei Temperaturen vorgibt.",
+        type: "cycle", cycle: "carnot", scientist: "Sadi Carnot · 1824", equation: "η = 1 − T<sub>kalt</sub> / T<sub>heiß</sub>", description: "Der reversible Carnot-Prozess besteht aus zwei isothermen und zwei adiabatischen Zustandsänderungen. Die Wärme wird bei der heißen Temperatur aufgenommen und bei der kalten abgegeben.", phases: ["Isotherme Expansion bei T<sub>heiß</sub>: Wärme wird aufgenommen.", "Adiabatische Expansion: Das Gas verrichtet Arbeit und kühlt ab.", "Isotherme Kompression bei T<sub>kalt</sub>: Wärme wird abgegeben.", "Adiabatische Kompression: Das Gas erwärmt sich wieder."]
+      },
+      stirling: {
+        tag: "Kreisprozess", title: "Der Stirling-Prozess", lead: "Der Stirlingmotor nutzt einen geschlossenen Gasraum und einen Regenerator, der Wärme zwischenspeichert. Robert Stirling ließ den Motor 1816 patentieren.",
+        type: "cycle", cycle: "stirling", scientist: "Robert Stirling · 1816", equation: "η<sub>ideal</sub> = 1 − T<sub>kalt</sub> / T<sub>heiß</sub>", description: "Der ideale Stirling-Prozess besteht aus zwei isothermen und zwei isochoren Zustandsänderungen. Ein perfekter Regenerator speichert Wärme zwischen und gibt sie im nächsten Schritt zurück. Im Idealfall erreicht er damit den Carnot-Wirkungsgrad.", phases: ["Isotherme Expansion bei T<sub>heiß</sub>: Wärme wird zugeführt.", "Isochore Abkühlung: Der Regenerator nimmt Wärme auf.", "Isotherme Kompression bei T<sub>kalt</sub>: Wärme wird abgeführt.", "Isochore Erwärmung: Der Regenerator gibt Wärme zurück."]
+      }
+    };
+
+    function card(id, title, copy, tag, image, featured = false) {
+      const heading = featured ? "h2" : "h3";
+      return `<a class="card${featured ? " card-featured" : ""}" href="#${id}">
+        <div class="card-art">${artwork[image]}</div>
+        <div class="card-copy"><span class="card-tag">${tag}</span><${heading}>${title}</${heading}><p>${copy}</p></div>
+      </a>`;
+    }
+
+    function renderHome() {
+      app.innerHTML = `
+        <section class="home-intro">
+          <p class="eyebrow">Interaktiv lernen</p>
+          <h1>Gase verstehen.<br><span>Zusammenhänge entdecken.</span></h1>
+          <p class="lead">Vom Teilchenmodell über historische Gasexperimente bis zu Wärmekraftmaschinen: Erkunde die Grundlagen der Thermodynamik Schritt für Schritt.</p>
+        </section>
+        ${card("idealgas", "Das ideale Gas", "Starte mit dem Teilchenmodell: Temperatur, Volumen und Druck zum Ausprobieren.", "Start hier", "gas", true)}
+        <section aria-labelledby="experiments-heading">
+          <div class="section-heading"><div><p class="eyebrow">Drei Experimente</p><h2 id="experiments-heading">Die Gasgesetze</h2></div><p>Was bleibt konstant, wenn sich eine Zustandsgröße ändert? Verstelle die Regler und lies das Diagramm ab.</p></div>
+          <div class="card-grid">
+            ${card("boyle", "Boyle-Mariotte", "Druck und Volumen bei gleichbleibender Temperatur.", "Druck · Volumen", "boyle")}
+            ${card("amontons", "Amontons", "Wie Erwärmung den Druck bei festem Volumen verändert.", "Druck · Temperatur", "amontons")}
+            ${card("charles", "Charles", "Wie sich ein Gas bei konstantem Druck ausdehnt.", "Volumen · Temperatur", "charles")}
+          </div>
+        </section>
+        <section aria-labelledby="cycles-heading">
+          <div class="section-heading"><div><p class="eyebrow">Wärme wird Arbeit</p><h2 id="cycles-heading">Kreisprozesse</h2></div><p>Ein Gas kehrt zum Ausgangszustand zurück – und kann dabei Wärme in mechanische Arbeit umwandeln.</p></div>
+          <div class="card-grid">
+            ${card("carnot", "Carnot-Prozess", "Der ideale Maßstab für die Effizienz einer Wärmekraftmaschine.", "2 Isothermen · 2 Adiabaten", "carnot")}
+            ${card("stirling", "Stirling-Prozess", "Ein Motorprinzip mit Regenerator und isochoren Zustandsänderungen.", "2 Isothermen · 2 Isochoren", "stirling")}
+          </div>
+        </section>`;
+    }
+
+    function experimentMarkup(page) {
+      const isBoyle = page.variable === "volume";
+      const isPressure = page.variable === "temperature-pressure";
+      const min = isBoyle ? 5 : 250;
+      const max = isBoyle ? 20 : 500;
+      const start = isBoyle ? 10 : 300;
+      const unit = isBoyle ? "l" : "K";
+      const title = isBoyle ? "Volumen einstellen" : "Temperatur einstellen";
+      const equation = isBoyle ? "p(V) = 1000 / V" : isPressure ? "p(T) = 100 · T / 300" : "V(T) = 10 · T / 300";
+      return `<section class="detail-layout">
+        <div class="panel">
+          <h2>Interaktives Diagramm</h2>
+          <p class="note">Bewege den Regler. Der hervorgehobene Punkt zeigt den aktuellen Zustand.</p>
+          <div class="lab-controls"><div class="control-row">
+            <label for="experiment-range">${title}</label>
+            <input id="experiment-range" type="range" min="${min}" max="${max}" step="${isBoyle ? 0.5 : 5}" value="${start}">
+            <output id="experiment-output" for="experiment-range">${start} ${unit}</output>
+          </div></div>
+          <div class="chart-wrap"><svg id="experiment-chart" class="chart-svg" viewBox="0 0 640 360" role="img" aria-label="Diagramm zum Zusammenhang der Zustandsgrößen"></svg></div>
+          <div class="readouts">
+            <div class="readout"><span>${isBoyle ? "Volumen" : "Temperatur"}</span><strong id="readout-x">–</strong></div>
+            <div class="readout"><span>${isBoyle || isPressure ? "Druck" : "Volumen"}</span><strong id="readout-y">–</strong></div>
+            <div class="readout"><span>Konstante Größe</span><strong>${isBoyle ? "T = 300 K" : isPressure ? "V = 10 l" : "p = 100 kPa"}</strong></div>
+          </div>
+        </div>
+        <aside>
+          <div class="info-card"><p class="eyebrow">Historischer Kontext</p><h2>${page.scientist}</h2><p>${page.description}</p></div>
+          <div class="info-card"><p class="eyebrow">Das Gasgesetz</p><h2>${page.law}</h2><div class="formula">${page.equation}</div><p class="note">Aus den drei Beziehungen folgt für eine feste Gasmenge die allgemeine Gasgleichung <strong>p · V / T = konstant</strong>. Verwende T immer in Kelvin.</p></div>
+        </aside>
+      </section>
+      <p class="note" style="margin-top:20px">Modellwerte, ausgehend von ${page.initial}. Reale Gase weichen insbesondere bei hohem Druck und niedriger Temperatur vom idealen Modell ab.</p>
+      <span class="sr-only" data-equation="${equation}"></span>`;
+    }
+
+    function gasMarkup() {
+      return `<section class="detail-layout">
+        <div class="panel">
+          <h2>Teilchen im Behälter</h2>
+          <p class="note">Die Teilchen bewegen sich zufällig und stoßen elastisch zusammen. Verändere Temperatur oder Behältervolumen.</p>
+          <div class="gas-canvas-wrap"><canvas id="gas-canvas" aria-label="Animiertes Modell von Gasteilchen in einem Behälter">Dein Browser unterstützt keine Canvas-Animation.</canvas></div>
+          <div class="lab-controls">
+            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="600" step="10" value="300"><output id="gas-temp-output" for="gas-temp">300 K</output></div>
+            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10"><output id="gas-volume-output" for="gas-volume">10 l</output></div>
+          </div>
+          <div class="readouts">
+            <div class="readout"><span>Teilchen</span><strong>36</strong></div>
+            <div class="readout"><span>Temperatur</span><strong id="gas-readout-temp">300 K</strong></div>
+            <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">100 kPa</strong></div>
+          </div>
+        </div>
+        <aside>
+          <div class="info-card"><p class="eyebrow">Das Modell</p><h2>Viele Teilchen, einfache Regeln</h2><p>Ein ideales Gas besteht aus sehr vielen punktförmigen Teilchen. Zwischen den Stößen wechselwirken sie nicht; Zusammenstöße untereinander und mit der Wand sind elastisch.</p></div>
+          <div class="info-card"><p class="eyebrow">Beobachte</p><ul class="process-list"><li>Höhere Temperatur bedeutet schnellere Teilchen.</li><li>Ein kleineres Volumen führt zu häufigeren Wandstößen.</li><li>Die Teilchen selbst sind im Vergleich zum Behälter winzig – dazwischen ist fast nur leerer Raum.</li></ul><div class="formula">p · V / T = konstant</div><p class="note">Bei gleichbleibender Teilchenzahl gilt: Wird T größer oder V kleiner, steigt der Druck.</p></div>
+        </aside>
+      </section>`;
+    }
+
+    function cycleChart(kind) {
+      const path = kind === "carnot"
+        ? `<path d="M120 75 C177 76 251 98 420 150 C438 158 450 177 450 218 C365 210 242 178 140 140 C124 128 120 101 120 75 Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/><path d="M123 80 C211 75 331 112 421 150" fill="none" stroke="#e27d4b" stroke-width="3"/><path d="M143 140 C244 143 357 183 449 216" fill="none" stroke="#477a91" stroke-width="3"/>`
+        : `<path d="M125 78 C215 80 323 113 425 150 L425 220 C321 210 214 176 125 142 Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/><path d="M125 78 C215 80 323 113 425 150" fill="none" stroke="#e27d4b" stroke-width="3"/><path d="M125 142 C214 176 321 210 425 220" fill="none" stroke="#477a91" stroke-width="3"/>`;
+      return `<svg class="chart-svg" viewBox="0 0 640 330" role="img" aria-label="Schematisches Druck-Volumen-Diagramm des ${kind === "carnot" ? "Carnot" : "Stirling"}-Kreisprozesses">
+        <path class="grid" d="M90 95H550M90 155H550M90 215H550M90 275H550M180 45V275M270 45V275M360 45V275M450 45V275"/>
+        <path class="axis" d="M90 275H555M90 275V42"/><text x="554" y="299">V</text><text x="67" y="48">p</text>
+        ${path}<text x="210" y="61" fill="#e27d4b">T heiß</text><text x="330" y="244" fill="#477a91">T kalt</text>
+        <text x="107" y="68">1</text><text x="431" y="144">2</text><text x="431" y="244">3</text><text x="105" y="158">4</text>
+      </svg>`;
+    }
+
+    function cycleMarkup(page) {
+      return `<section class="detail-layout">
+        <div class="panel">
+          <h2>p-V-Diagramm</h2>
+          <p class="note">Das Diagramm zeigt den idealisierten Umlauf. Die eingeschlossene Fläche entspricht der verrichteten Arbeit.</p>
+          <div class="chart-wrap">${cycleChart(page.cycle)}</div>
+          <div class="cycle-legend"><span><i class="legend-dot hot"></i>Wärmezufuhr bei T<sub>heiß</sub></span><span><i class="legend-dot"></i>Expansion / Kompression</span><span><i class="legend-dot" style="background:#477a91"></i>Wärmeabgabe bei T<sub>kalt</sub></span></div>
+          <div class="lab-controls" style="margin-top:24px"><div class="control-row">
+            <label for="hot-temp">Heiße Temperatur</label><input id="hot-temp" type="range" min="350" max="900" step="10" value="600"><output id="hot-output" for="hot-temp">600 K</output>
+          </div></div>
+          <div class="readouts">
+            <div class="readout"><span>Kalte Temperatur</span><strong>300 K</strong></div>
+            <div class="readout"><span>Heiße Temperatur</span><strong id="hot-readout">600 K</strong></div>
+            <div class="readout"><span>Idealer Wirkungsgrad</span><strong id="efficiency">50 %</strong></div>
+          </div>
+        </div>
+        <aside>
+          <div class="info-card"><p class="eyebrow">Hintergrund</p><h2>${page.scientist}</h2><p>${page.description}</p><div class="formula">${page.equation}</div><p class="note">Temperaturen für Wirkungsgrad-Berechnungen immer in Kelvin einsetzen. In der Praxis ist der Wirkungsgrad wegen Reibung und Wärmeverlusten kleiner.</p></div>
+          <div class="info-card"><p class="eyebrow">Die vier Schritte</p><ol class="process-list">${page.phases.map(phase => `<li>${phase}</li>`).join("")}</ol></div>
+        </aside>
+      </section>`;
+    }
+
+    function renderDetail(id) {
+      const page = pages[id];
+      if (!page) return renderHome();
+      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : cycleMarkup(page);
+      app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>
+        <section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>${content}`;
+      document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
+      if (page.type === "gas") initGasSimulation();
+      if (page.type === "experiment") initExperiment(page);
+      if (page.type === "cycle") initCycle();
+    }
+
+    function render() {
+      cancelAnimationFrame(animationFrame);
+      if (canvasResizeHandler) {
+        window.removeEventListener("resize", canvasResizeHandler);
+        canvasResizeHandler = null;
+      }
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) renderHome();
+      else renderDetail(id);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function initExperiment(page) {
+      const range = document.querySelector("#experiment-range");
+      const output = document.querySelector("#experiment-output");
+      const chart = document.querySelector("#experiment-chart");
+      const isBoyle = page.variable === "volume";
+      const isPressure = page.variable === "temperature-pressure";
+      const xUnit = isBoyle ? "l" : "K";
+      const yUnit = isBoyle || isPressure ? "kPa" : "l";
+      function update() {
+        const value = Number(range.value);
+        const y = isBoyle ? 1000 / value : isPressure ? value / 3 : value / 30;
+        const xMin = isBoyle ? 5 : 250, xMax = isBoyle ? 20 : 500;
+        const yMin = isBoyle ? 0 : isPressure ? 70 : 7;
+        const yMax = isBoyle ? 220 : isPressure ? 180 : 17;
+        const left = 72, right = 610, top = 24, bottom = 288;
+        const px = v => left + (v - xMin) / (xMax - xMin) * (right - left);
+        const py = v => bottom - (v - yMin) / (yMax - yMin) * (bottom - top);
+        const points = Array.from({ length: 61 }, (_, i) => {
+          const x = xMin + (xMax - xMin) * i / 60;
+          const yValue = isBoyle ? 1000 / x : isPressure ? x / 3 : x / 30;
+          return `${i ? "L" : "M"}${px(x).toFixed(1)} ${py(yValue).toFixed(1)}`;
+        }).join(" ");
+        const xTicks = isBoyle ? [5, 10, 15, 20] : [250, 300, 400, 500];
+        const yTicks = isBoyle ? [0, 50, 100, 150, 200] : isPressure ? [80, 100, 120, 140, 160] : [8, 10, 12, 14, 16];
+        chart.innerHTML = `
+          ${xTicks.map(t => `<path class="grid" d="M${px(t)} ${top}V${bottom}"/><text x="${px(t)}" y="${bottom + 21}" text-anchor="middle">${t}</text>`).join("")}
+          ${yTicks.map(t => `<path class="grid" d="M${left} ${py(t)}H${right}"/><text x="${left - 12}" y="${py(t) + 4}" text-anchor="end">${t}</text>`).join("")}
+          <path class="axis" d="M${left} ${bottom}H${right}M${left} ${bottom}V${top}"/><path class="curve" d="${points}"/>
+          <circle class="marker" cx="${px(value)}" cy="${py(y)}" r="8"/>
+          <text class="axis-title" x="${(left + right) / 2}" y="344" text-anchor="middle">${page.xLabel}</text>
+          <text class="axis-title" transform="translate(18 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${page.yLabel}</text>`;
+        output.value = `${value} ${xUnit}`;
+        document.querySelector("#readout-x").textContent = `${value} ${xUnit}`;
+        document.querySelector("#readout-y").textContent = `${y.toFixed(1)} ${yUnit}`;
+      }
+      range.addEventListener("input", update);
+      update();
+    }
+
+    function initCycle() {
+      const range = document.querySelector("#hot-temp");
+      function update() {
+        const hot = Number(range.value);
+        const efficiency = (1 - 300 / hot) * 100;
+        document.querySelector("#hot-output").value = `${hot} K`;
+        document.querySelector("#hot-readout").textContent = `${hot} K`;
+        document.querySelector("#efficiency").textContent = `${efficiency.toFixed(1)} %`;
+      }
+      range.addEventListener("input", update);
+      update();
+    }
+
+    function initGasSimulation() {
+      const canvas = document.querySelector("#gas-canvas");
+      const context = canvas.getContext("2d");
+      const temperature = document.querySelector("#gas-temp");
+      const volume = document.querySelector("#gas-volume");
+      const particles = [];
+      let width = 0, height = 0, dpr = 1, previous = 0;
+      function resize() {
+        const oldWidth = width, oldHeight = height;
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (oldWidth && oldHeight) {
+          particles.forEach(particle => {
+            particle.x *= width / oldWidth;
+            particle.y *= height / oldHeight;
+          });
+        }
+      }
+      function updateReadouts() {
+        const temp = Number(temperature.value), vol = Number(volume.value);
+        document.querySelector("#gas-temp-output").value = `${temp} K`;
+        document.querySelector("#gas-volume-output").value = `${vol} l`;
+        document.querySelector("#gas-readout-temp").textContent = `${temp} K`;
+        document.querySelector("#gas-pressure").textContent = `${(100 * temp / 300 * 10 / vol).toFixed(0)} kPa`;
+      }
+      temperature.addEventListener("input", updateReadouts);
+      volume.addEventListener("input", updateReadouts);
+      updateReadouts();
+      function draw(timestamp) {
+        const dt = Math.min((timestamp - (previous || timestamp)) / 1000, .035);
+        previous = timestamp;
+        const tempScale = Math.sqrt(Number(temperature.value) / 300);
+        const fraction = Number(volume.value) / 20;
+        const boxW = Math.max(100, (width - 52) * fraction);
+        const box = { x: (width - boxW) / 2, y: 25, w: boxW, h: height - 50 };
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = "#fffefa";
+        context.fillRect(box.x, box.y, box.w, box.h);
+        context.strokeStyle = "#245c4b";
+        context.lineWidth = 3;
+        context.strokeRect(box.x, box.y, box.w, box.h);
+        for (const particle of particles) {
+          particle.x += particle.vx * tempScale * dt;
+          particle.y += particle.vy * tempScale * dt;
+          const radius = 4;
+          if (particle.x < box.x + radius) { particle.x = box.x + radius; particle.vx = Math.abs(particle.vx); }
+          if (particle.x > box.x + box.w - radius) { particle.x = box.x + box.w - radius; particle.vx = -Math.abs(particle.vx); }
+          if (particle.y < box.y + radius) { particle.y = box.y + radius; particle.vy = Math.abs(particle.vy); }
+          if (particle.y > box.y + box.h - radius) { particle.y = box.y + box.h - radius; particle.vy = -Math.abs(particle.vy); }
+        }
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i], b = particles[j];
+            const dx = b.x - a.x, dy = b.y - a.y, distance = Math.hypot(dx, dy);
+            if (distance > 0 && distance < 8) {
+              const nx = dx / distance, ny = dy / distance;
+              const relative = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+              if (relative > 0) {
+                a.vx -= relative * nx; a.vy -= relative * ny;
+                b.vx += relative * nx; b.vy += relative * ny;
+              }
+              const overlap = (8 - distance) / 2;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+            }
+          }
+        }
+        particles.forEach((particle, i) => {
+          context.beginPath();
+          context.arc(particle.x, particle.y, 4, 0, Math.PI * 2);
+          context.fillStyle = i % 3 === 0 ? "#e27d4b" : "#477a91";
+          context.fill();
+        });
+        context.fillStyle = "#62727a";
+        context.font = "12px system-ui, sans-serif";
+        context.fillText("idealisierte Teilchen", 12, height - 8);
+        animationFrame = requestAnimationFrame(draw);
+      }
+      resize();
+      const initialBoxW = Math.max(100, (width - 52) * Number(volume.value) / 20);
+      const initialBox = { x: (width - initialBoxW) / 2, y: 25, w: initialBoxW, h: height - 50 };
+      for (let i = 0; i < 36; i++) {
+        particles.push({
+          x: initialBox.x + 10 + Math.random() * Math.max(1, initialBox.w - 20),
+          y: initialBox.y + 10 + Math.random() * Math.max(1, initialBox.h - 20),
+          vx: (Math.random() - .5) * 115,
+          vy: (Math.random() - .5) * 115
+        });
+      }
+      canvasResizeHandler = resize;
+      window.addEventListener("resize", canvasResizeHandler);
+      animationFrame = requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
