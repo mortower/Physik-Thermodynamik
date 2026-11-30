@@ -48,7 +48,7 @@
       line-height: 1.6;
       transition: background-color 0.3s, color 0.3s;
     }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     a { color: var(--green); }
     a:hover { color: var(--green-dark); }
     .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
@@ -130,7 +130,8 @@
       transition: transform .18s ease, box-shadow .18s ease;
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .card:focus-visible, .back-button:focus-visible, input:focus-visible, summary:focus-visible {
+    .card-summary { display: block; margin-top: 17px; }
+    .card:focus-visible, .back-button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
       outline: 3px solid #e27d4b;
       outline-offset: 3px;
     }
@@ -172,7 +173,7 @@
     .back-button:hover { border-color: var(--green); color: var(--green); }
     .detail-intro { padding: 23px 0 18px; }
     .detail-intro h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-    .detail-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .75fr); gap: 20px; align-items: start; }
+    .detail-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
     .panel, .info-card {
       border: 1px solid var(--line);
       border-radius: 17px;
@@ -184,6 +185,7 @@
     .panel h2, .info-card h2 { font-size: 1.35rem; }
     .info-card p:last-child, .panel p:last-child { margin-bottom: 0; }
     .info-card + .info-card { margin-top: 16px; }
+    .detail-layout > .info-card + .info-card { margin-top: 0; }
     .formula {
       margin: 18px 0;
       border-left: 3px solid var(--orange);
@@ -235,6 +237,11 @@
     .task p {
       margin: 8px 0;
     }
+    .relationship-row { border: 0; padding: 0; margin: 16px 0; }
+    .relationship-row legend { font-weight: 700; margin-bottom: 8px; }
+    .relationship-row label { display: inline-flex; align-items: center; gap: 8px; margin: 4px 20px 4px 0; }
+    .relationship-row input { accent-color: var(--green); }
+    .relationship-row math { font-size: 1.2rem; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -562,20 +569,24 @@
         title: "Das ideale Gas",
         type: "gas"
       },
+      zusammenfassung: {
+        title: "Zusammenfassung und Übungen",
+        type: "summary"
+      },
       boyle: {
-        tag: "Historisches Experiment · 1662", title: "Isotherme Zustandsänderung", lead: "Robert Boyle und – unabhängig von ihm – Edme Mariotte untersuchten, wie sich Druck und Volumen eines eingeschlossenen Gases verhalten.",
+        tag: "Historisches Experimente · 1662/1676", title: "Isotherme Zustandsänderung", lead: "Robert Boyle und – unabhängig von ihm – Edme Mariotte untersuchten, wie sich Druck und Volumen eines eingeschlossenen Gases verhalten.",
         type: "experiment", variable: "volume", scientist: "Boyle (1662) und Mariotte (1676)", law: "Bei gleichbleibender Temperatur ist der Druck umgekehrt proportional zum Volumen.", equation: "p · V = konstant", initial: "V = 10 l · p = 100 kPa", description: "Robert Boyle war ein irischer Naturwissenschaftler und lebte im 17. Jahrhundert. Er interessierte sich für die Natur von Gasen und fragte sich: Wie verhält sich ein eingeschlossenes Gas, wenn man es zusammendrückt oder ausdehnt? Um diese Frage zu beantworten, baute Boyle 1662 ein Experiment mit einem langen J-förmigen Glasrohr auf. Das Rohr war oben offen und unten verschlossen. Er füllte das Rohr mit Luft und verschloss dann die offene Seite mit Quecksilber – dem flüssigen Metall. Das Quecksilber wirkte wie ein schwerer Stöpsel und drückte von oben auf die Luft. Boyle konnte den Druck verändern, indem er mehr oder weniger Quecksilber hinzufügte. Mit einem Lineal maß er sorgfältig die Länge der Luftsäule in dem Rohr. So konnte er beobachten, wie sich das Volumen der Luft veränderte, wenn er den Druck erhöhte oder verringerte. Der französische Physiker Edme Mariotte führte ähnliche Experimente durch und bestätigte Boyles Beobachtungen unabhängig davon. Diese Experimente waren revolutionär, weil sie zeigten, dass Gase nicht einfach beliebig komprimierbar sind – es gibt eine gesetzmäßige Beziehung zwischen Druck und Volumen.",
-        xLabel: "Volumen V (l)", yLabel: "Druck p (kPa)", infosection: "Robert Boyle und Edme Mariotte zeigten experimentell, dass bei konstanter Temperatur das Produkt aus Druck und Volumen konstant bleibt. Das war ein wichtiger Beweis, dass ein Gas aus Teilchen besteht, die sich bewegen. Dieses Gesetz ermöglicht es uns zu verstehen, warum eine Spritze Widerstand leistet, wenn man sie zusammendrückt."
+        xLabel: "V in l", yLabel: "p in kPa", infosection: "Robert Boyle und Edme Mariotte zeigten experimentell, dass bei konstanter Temperatur das Produkt aus Druck und Volumen konstant bleibt. Das war ein wichtiger Beweis, dass ein Gas aus Teilchen besteht, die sich bewegen. Dieses Gesetz ermöglicht es uns zu verstehen, warum eine Spritze Widerstand leistet, wenn man sie zusammendrückt."
       },
       amontons: {
-        tag: "Historisches Experiment · um 1700", title: "Isochore Zustandsänderung", lead: "Guillaume Amontons untersuchte die Temperaturabhängigkeit des Gasdrucks. Dafür hielt er das Gasvolumen konstant und erwärmte es.",
-        type: "experiment", variable: "temperature-pressure", scientist: "Guillaume Amontons (um 1700)", law: "Bei gleichbleibendem Volumen ist der Druck proportional zur absoluten Temperatur.", equation: "p / T = konstant", initial: "V = 10 l · T = 300 K · p = 100 kPa", description: "Guillaume Amontons war ein französischer Physiker und Erfinder aus dem 17./18. Jahrhundert. Er baute ein ganz neues Experiment auf, das sich von Boyles Versuch unterschied. Amontons' Frage lautete: Wie ändert sich der Druck eines Gases, wenn man es erwärmt? Um dies zu untersuchen, konstruierte er einen speziellen Apparat aus Kupfer und Glas – Materialien, die robust genug waren, um hohe Temperaturen auszuhalten. Der Kern des Experiments war ein geschlossener Behälter, gefüllt mit Luft. Der Behälter war völlig versiegelt, damit die Luftmenge konstant blieb – das war der entscheidende Unterschied zu Boyles Experiment! Der Behälter war mit einem Druckmesser (Manometer) verbunden, das die Druckveränderung anzeigen konnte. Amontons erwärmte den Behälter dann auf verschiedene Temperaturen – er nutzte heißes Wasser, Öl und sogar Schmelzöfen. Bei jeder Temperatur notierte er den Messwert des Manometers. Amontons entdeckte dabei etwas Faszinierendes: Mit steigender Temperatur nahm der Druck zu. Er experimentierte über einen großen Temperaturbereich und fand heraus, dass die Druckveränderung sehr regelmäßig ablief. Dies war ein wichtiger Hinweis darauf, dass es eine tiefe mathematische Beziehung zwischen Temperatur und Druck gibt – und dass es vielleicht sogar eine unterste Temperaturgrenze gibt, bei der der Druck null wird!",
-        xLabel: "Temperatur T (K)", yLabel: "Druck p (kPa)", infosection: "Guillaume Amontons entdeckte, dass der Druck eines Gases bei konstantem Volumen proportional zur Temperatur zunimmt. Dies führte zur Erkenntnis, dass es eine absolute Temperaturskala gibt – das war später die Grundlage für die Kelvin-Skala. Die Entdeckung war revolutionary für die Thermodynamik, da sie zeigte, dass es eine fundamentale Verbindung zwischen Temperatur und Druck gibt."
+        tag: "Historisches Experiment · um 1700", title: "Isochore Zustandsänderung", lead: "Guillaume Amontons untersuchte Druck und Temperatur eingeschlossener Luft bei festem Volumen.",
+        type: "experiment", variable: "temperature-pressure", scientist: "Guillaume Amontons (um 1700)", law: "Bei gleichbleibendem Volumen ist der Druck proportional zur absoluten Temperatur.", equation: "p / T = konstant", initial: "V = 10 l · T = 300 K · p = 100 kPa", description: "Der französische Physiker und Erfinder Guillaume Amontons untersuchte um 1700, wie sich der Druck eingeschlossener Luft bei unterschiedlichen Temperaturen verhält. Sein Luftthermometer besaß ein kugelförmiges Glasgefäß mit eingeschlossener trockener Luft. Das Gefäß tauchte in ein Wasserbad, dessen Temperatur verändert werden konnte. Eine dünne Glasröhre führte vom Luftgefäß nach unten in ein U-förmiges Rohr mit Quecksilber. Der andere Schenkel ragte nach oben und war bei dieser Anordnung zur Umgebung hin offen. Eine Skala hinter dem Steigrohr diente dazu, die Höhe des Quecksilbers abzulesen. An der Verbindung zum Luftgefäß befand sich eine feste Volumenmarkierung.<br><br>Das Wasserbad konnte beispielsweise mit Eiswasser, warmem Wasser oder siedendem Wasser auf unterschiedliche Temperaturen gebracht werden. Beim Erwärmen drückte die eingeschlossene Luft das Quecksilber im angeschlossenen Schenkel nach unten. Um das Luftvolumen beim Ablesen wieder auf denselben Wert einzustellen, konnte Quecksilber in den offenen Schenkel gegeben oder das Steigrohr verstellt werden, bis der Quecksilberspiegel auf der Seite des Luftgefäßes wieder an der Markierung stand. Anschließend wurden die Temperatur und der Höhenunterschied der beiden Quecksilbersäulen abgelesen. Aus diesem Höhenunterschied und dem mit einem Barometer gemessenen äußeren Luftdruck ließ sich der Druck der eingeschlossenen Luft bestimmen. Die Messung konnte bei verschiedenen Temperaturen wiederholt werden.<br><br>Bei verbesserten Seethermometern war der andere Schenkel luftleer verschlossen, um den Einfluss von Schwankungen des äußeren Luftdrucks zu vermeiden. Später untersuchte Joseph Louis Gay-Lussac ebenfalls das Verhalten von Gasen bei verschiedenen Temperaturen und veröffentlichte 1802 Arbeiten zur Gasausdehnung bei konstantem Druck. Der Zusammenhang bei konstantem Volumen wird im deutschen Sprachraum auch als zweites Gesetz von Gay-Lussac bezeichnet. Die Benennung unterscheidet sich je nach Quelle.",
+        xLabel: "ϑ in °C", yLabel: "p in kPa", infosection: "Guillaume Amontons entdeckte, dass der Druck eines Gases bei konstantem Volumen proportional zur Temperatur zunimmt. Dies führte zur Erkenntnis, dass es eine absolute Temperaturskala gibt – das war später die Grundlage für die Kelvin-Skala. Die Entdeckung war revolutionary für die Thermodynamik, da sie zeigte, dass es eine fundamentale Verbindung zwischen Temperatur und Druck gibt."
       },
       charles: {
-        tag: "Historisches Experiment · 1787 / 1802", title: "Isobare Zustandsänderung", lead: "Jacques Charles erkannte den Zusammenhang zwischen Temperatur und Volumen. Joseph Louis Gay-Lussac veröffentlichte die Ergebnisse später.",
-        type: "experiment", variable: "temperature-volume", scientist: "Jacques Charles (1787), veröffentlicht von Gay-Lussac (1802)", law: "Bei gleichbleibendem Druck ist das Volumen proportional zur absoluten Temperatur.", equation: "V / T = konstant", initial: "p = 100 kPa · T = 300 K · V = 10 l", description: "Jacques Charles war ein französischer Physiker und Ballonfahrer des 18. Jahrhunderts. Er beschäftigte sich mit Gasen, weil er verstehen wollte, wie Heißluftballons funktionieren. Seine zentrale Frage war: Wie ändert sich das Volumen eines Gases, wenn man es erwärmt? Um dies zu untersuchen, nutzte Charles ein innovatives Experiment. Er nahm ein langes Glasrohr und füllte es mit Luft. Das Rohr war am unteren Ende verschlossen und am oberen Ende offen, aber mit einer Quecksilberkugel versiegelt. Die Quecksilberkugel konnte sich frei bewegen – sie wirkte wie ein Piston (Kolben), der das Gas einschloss, aber den Druck nicht veränderte. Der Druck blieb immer gleich, da die Quecksilberkugel unabhängig vom Volumen des Gases immer dasselbe Gewicht auf das Gas ausübte. Dann erwärmte Charles das Rohr mit heißem Wasser und anderen Wärmequellen. Die Quecksilberkugel stieg nach oben, während sich das Gas ausdehnte. Er maß die neue Position der Quecksilberkugel und notierte die Temperatur. Charles wiederholte dieses Experiment bei verschiedenen Temperaturen – von Eis bis zu kochendem Wasser und noch höher. Er entdeckte eine erstaunlich regelmäßige Beziehung: Das Volumen stieg proportional zur Temperatur an. Die Ergebnisse wurden später von Joseph Louis Gay-Lussac veröffentlicht, weshalb dieses Gesetz heute nach beiden benannt wird. Dieses Experiment erklärte, warum Heißluftballons aufsteigen – warme Luft hat ein größeres Volumen und ist daher leichter als die umgebende kühlere Luft!",
-        xLabel: "Temperatur T (K)", yLabel: "Volumen V (l)", infosection: "Jacques Charles erkannte, dass sich ein Gas bei konstantem Druck proportional zur Temperatur ausdehnt. Diese Entdeckung erklärte, warum Heißluftballons aufsteigen – warme Luft hat ein größeres Volumen und ist daher leichter. Das Gesetz zeigt, dass Temperatur und Volumen eng miteinander verbunden sind und hilft uns zu verstehen, wie Gase in der Natur und in technischen Anwendungen funktionieren."
+        tag: "Historisches Experiment · 1787 / 1802", title: "Isobare Zustandsänderung", lead: "Jacques Charles und Joseph Louis Gay-Lussac untersuchten das Volumen von Gasen bei verschiedenen Temperaturen.",
+        type: "experiment", variable: "temperature-volume", scientist: "Jacques Charles (1787) und Joseph Louis Gay-Lussac (1802)", law: "Bei gleichbleibendem Druck ist das Volumen proportional zur absoluten Temperatur.", equation: "V / T = konstant", initial: "p = 100 kPa · T = 300 K · V = 10 l", description: "Jacques Charles interessierte sich im späten 18. Jahrhundert unter anderem für die Eigenschaften von Gasen und deren Bedeutung für Ballons. Joseph Louis Gay-Lussac veröffentlichte 1802 eigene Untersuchungen zum Verhalten von Gasen bei verschiedenen Temperaturen und verwies dabei auf frühere Arbeiten von Charles. Für derartige Versuche konnte eine bestimmte Gasmenge in einem graduierten Glasrohr eingeschlossen werden. Ein beweglicher Flüssigkeitsverschluss, etwa aus Quecksilber, ermöglichte eine Veränderung des Gasvolumens, während der äußere Druck möglichst konstant gehalten wurde. Das Rohr wurde in ein temperiertes Wasserbad gebracht. Nach dem Temperaturausgleich las man Temperatur und Länge der Gassäule ab. Aus der Länge und dem gleichbleibenden Querschnitt des Rohrs ließ sich das Volumen bestimmen.",
+        xLabel: "ϑ in °C", yLabel: "V in l", infosection: "Jacques Charles erkannte, dass sich ein Gas bei konstantem Druck proportional zur Temperatur ausdehnt. Diese Entdeckung erklärte, warum Heißluftballons aufsteigen – warme Luft hat ein größeres Volumen und ist daher leichter. Das Gesetz zeigt, dass Temperatur und Volumen eng miteinander verbunden sind und hilft uns zu verstehen, wie Gase in der Natur und in technischen Anwendungen funktionieren."
       },
       carnot: {
         tag: "Kreisprozess", title: "Der Carnot-Prozess", lead: "Sadi Carnot beschrieb 1824 den idealen Kreisprozess, der die höchstmögliche Effizienz einer Wärmekraftmaschine zwischen zwei Temperaturen vorgibt.",
@@ -601,10 +612,13 @@
         <section aria-labelledby="experiments-heading">
           <div class="section-heading"><div><h2 id="experiments-heading">Das allgemeine Gasgesetz</h2></div></div>
           <div class="card-grid">
-            ${card("boyle", "Isotherme Zustandsänderung", "Boyle-Mariotte-Gesetz: Druck und Volumen bei gleichbleibender Temperatur.", "Druck · Volumen", "boyle")}
-            ${card("charles", "Isobare Zustandsänderung", "1. Gesetz von Gay-Lussac / Charles: Wie sich ein Gas bei konstantem Druck ausdehnt.", "Volumen · Temperatur", "charles")}
-            ${card("amontons", "Isochore Zustandsänderung", "2. Gesetz von Gay-Lussac / Amontons: Wie Erwärmung den Druck bei festem Volumen verändert.", "Druck · Temperatur", "amontons")}
+            ${card("boyle", "Isotherme Zustandsänderung", "Boyle-Mariotte-Gesetz:<br>Druck und Volumen bei gleichbleibender Temperatur.", "Druck · Volumen", "boyle")}
+            ${card("charles", "Isobare Zustandsänderung", "1. Gesetz von Gay-Lussac / Charles:<br>Wie sich ein Gas bei konstantem Druck ausdehnt.", "Volumen · Temperatur", "charles")}
+            ${card("amontons", "Isochore Zustandsänderung", "2. Gesetz von Gay-Lussac / Amontons:<br>Wie Erwärmung den Druck bei festem Volumen verändert.", "Druck · Temperatur", "amontons")}
           </div>
+          <a class="card card-summary" href="#zusammenfassung">
+            <div class="card-copy"><h3>Zusammenfassung und Übungen</h3></div>
+          </a>
         </section>
         <section aria-labelledby="cycles-heading">
           <div class="section-heading"><div><p class="eyebrow"></p><h2 id="cycles-heading">Kreisprozesse</h2></div><p></p></div>
@@ -618,90 +632,107 @@
     function experimentMarkup(page) {
       const isBoyle = page.variable === "volume";
       const isPressure = page.variable === "temperature-pressure";
-      const min = isBoyle ? 5 : 250;
-      const max = isBoyle ? 20 : 500;
-      const start = isBoyle ? 10 : 300;
-      const unit = isBoyle ? "l" : "K";
+      const min = isBoyle ? 5 : isPressure ? 20 : 0;
+      const max = isBoyle ? 20 : 100;
+      const start = isBoyle ? 20 : isPressure ? 20 : 25;
+      const unit = isBoyle ? "l" : "°C";
       const title = isBoyle ? "Volumen einstellen" : "Temperatur einstellen";
-      const equation = isBoyle ? "p(V) = 1000 / V" : isPressure ? "p(T) = 100 · T / 300" : "V(T) = 10 · T / 300";
+      const equation = isBoyle ? "p(V) = 1000 / V" : isPressure ? "p(ϑ) = 100 · (ϑ + 273,15) / 300 kPa" : "V(ϑ) = 10 · (ϑ + 273,15) / 300 l";
       
-      const cylinderSvg = isBoyle ? `<svg viewBox="0 0 320 280" role="img" aria-label="Schematischer Aufbau: Zylinder mit Kolben und Manometer">
-        <!-- Zylinder -->
-        <rect x="40" y="80" width="160" height="120" rx="8" fill="#f0f0f0" stroke="#245c4b" stroke-width="2"/>
-        <!-- Kolben -->
-        <rect id="piston" x="200" y="80" width="30" height="120" rx="4" fill="#ff6b6b" stroke="#245c4b" stroke-width="2"/>
-        <!-- Stab des Kolbens -->
-        <line x1="215" y1="60" x2="215" y2="80" stroke="#333" stroke-width="2"/>
-        <!-- Stütze des Kolbens -->
-        <line x1="200" y1="40" x2="230" y2="40" stroke="#333" stroke-width="2"/>
-        <circle cx="200" cy="40" r="3" fill="#333"/>
-        <circle cx="230" cy="40" r="3" fill="#333"/>
-        <!-- Skaleneinteilung -->
-        <line x1="30" y1="80" x2="40" y2="80" stroke="#999" stroke-width="1"/><text x="10" y="85" font-size="10" fill="#999">V₀</text>
-        <line x1="30" y1="110" x2="40" y2="110" stroke="#999" stroke-width="1"/><text x="8" y="115" font-size="10" fill="#999">0.75V₀</text>
-        <line x1="30" y1="140" x2="40" y2="140" stroke="#999" stroke-width="1"/><text x="8" y="145" font-size="10" fill="#999">0.5V₀</text>
-        <line x1="30" y1="170" x2="40" y2="170" stroke="#999" stroke-width="1"/><text x="8" y="175" font-size="10" fill="#999">0.25V₀</text>
-        <line x1="30" y1="200" x2="40" y2="200" stroke="#999" stroke-width="1"/><text x="10" y="205" font-size="10" fill="#999">0</text>
-        <!-- Manometer (Druckmesser - historisch: U-Rohr Manometer) -->
-        <rect x="260" y="100" width="40" height="80" rx="4" fill="#f0f0f0" stroke="#245c4b" stroke-width="2"/>
-        <!-- U-Rohr Manometer Rohre -->
-        <line x1="270" y1="100" x2="270" y2="130" stroke="#6b9fb5" stroke-width="3"/>
-        <line x1="290" y1="100" x2="290" y2="160" stroke="#6b9fb5" stroke-width="3"/>
-        <!-- Verbindung zum Zylinder -->
-        <path d="M200 140 Q240 140 260 130" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="2,2"/>
-        <!-- Label -->
-        <text x="85" y="230" font-size="12" fill="#245c4b" font-weight="bold">Zylinder mit Kolben</text>
-        <text x="260" y="230" font-size="12" fill="#245c4b" font-weight="bold">U-Manometer</text>
-      </svg>` : `<svg viewBox="0 0 320 280" role="img" aria-label="Schematischer Aufbau: Starrer Behälter mit Thermometer">
-        <!-- Behälter -->
-        <rect x="50" y="60" width="140" height="140" rx="8" fill="#f0f0f0" stroke="#245c4b" stroke-width="2"/>
-        <!-- Thermometer -->
-        <rect x="210" y="80" width="30" height="120" rx="8" fill="white" stroke="#245c4b" stroke-width="2"/>
-        <!-- Thermometerkugel -->
-        <circle cx="225" cy="210" r="12" fill="#ff6b6b" stroke="#245c4b" stroke-width="2"/>
-        <!-- Skala -->
-        <line x1="250" y1="80" x2="260" y2="80" stroke="#999" stroke-width="1"/><text x="265" y="85" font-size="10" fill="#999">500 K</text>
-        <line x1="250" y1="110" x2="260" y2="110" stroke="#999" stroke-width="1"/><text x="265" y="115" font-size="10" fill="#999">400 K</text>
-        <line x1="250" y1="140" x2="260" y2="140" stroke="#999" stroke-width="1"/><text x="265" y="145" font-size="10" fill="#999">300 K</text>
-        <line x1="250" y1="170" x2="260" y2="170" stroke="#999" stroke-width="1"/><text x="265" y="175" font-size="10" fill="#999">200 K</text>
-        <!-- Druckmesser (Manometer) -->
-        <circle cx="120" cy="220" r="30" fill="white" stroke="#245c4b" stroke-width="2"/>
-        <!-- Manometer Zeiger -->
-        <line id="pressure-needle" x1="120" y1="220" x2="140" y2="210" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
-        <!-- Manometer Skala -->
-        <path d="M105 190 A15 15 0 0 1 135 190" fill="none" stroke="#999" stroke-width="1"/>
-        <text x="110" y="250" font-size="10" fill="#999">p</text>
-        <!-- Label -->
-        <text x="65" y="230" font-size="12" fill="#245c4b" font-weight="bold">Starrer Behälter</text>
-        <text x="210" y="230" font-size="12" fill="#245c4b" font-weight="bold">Thermometer</text>
+      const cylinderSvg = isBoyle ? `<svg viewBox="0 0 500 240" role="img" aria-label="Einfacher Zylinder mit Kolben und Barometer">
+        <!-- Barometer (links, vergrößert) -->
+        <rect x="20" y="58" width="80" height="122" rx="4" fill="white" stroke="#245c4b" stroke-width="3"/>
+        <!-- Barometer-Skala (vertikale Linie in der Mitte) -->
+        <line x1="60" y1="90" x2="60" y2="170" stroke="#245c4b" stroke-width="2"/>
+        <!-- Barometer-Skaleneinteilungen (0, 50, 100, 150, 200 kPa) mit Zahlen direkt LINKS von den Strichen -->
+        <line x1="56" y1="170" x2="64" y2="170" stroke="#999" stroke-width="1"/><text x="51" y="170" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">0</text>
+        <line x1="56" y1="150" x2="64" y2="150" stroke="#999" stroke-width="1"/><text x="51" y="150" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">50</text>
+        <line x1="56" y1="130" x2="64" y2="130" stroke="#999" stroke-width="1"/><text x="51" y="130" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">100</text>
+        <line x1="56" y1="110" x2="64" y2="110" stroke="#999" stroke-width="1"/><text x="51" y="110" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">150</text>
+        <line x1="56" y1="90" x2="64" y2="90" stroke="#999" stroke-width="1"/><text x="51" y="90" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">200</text>
+        <!-- kPa Label -->
+        <text x="60" y="73" font-size="9" fill="#666" text-anchor="middle">kPa</text>
+        <!-- Barometer-Nadel -->
+        <line id="pressure-indicator" x1="55" y1="150" x2="65" y2="150" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+        <!-- Zylinder (breiter, rechts mit mehr Abstand) -->
+        <rect x="180" y="80" width="180" height="100" rx="4" fill="white" stroke="#245c4b" stroke-width="3"/>
+        <!-- Gas im Zylinder (linke Seite, helle Farbe) -->
+        <rect id="gas-fill" x="180" y="80" width="144" height="100" fill="#c8f0de" opacity="0.6" stroke="none"/>
+        <!-- Kolben mit Spritzengriff -->
+        <rect id="piston" x="324" y="80" width="30" height="100" rx="3" fill="#ff6b6b" stroke="#245c4b" stroke-width="2"/>
+        <rect id="piston-bar" x="354" y="120" width="125" height="20" rx="2" fill="#ff6b6b" stroke="#245c4b" stroke-width="1.5"/>
+        <rect id="piston-plate" x="479" y="105" width="8" height="50" rx="2" fill="#ff6b6b" stroke="#245c4b" stroke-width="1.5"/>
+        <!-- Volumen-Skala UNTEN des Zylinders (horizontal, 0-5-10-15-20) -->
+        <line x1="180" y1="185" x2="180" y2="195" stroke="#999" stroke-width="1"/><text x="175" y="208" font-size="8" fill="#666">0 l</text>
+        <line x1="216" y1="185" x2="216" y2="195" stroke="#999" stroke-width="1"/><text x="210" y="208" font-size="8" fill="#666">5 l</text>
+        <line x1="252" y1="185" x2="252" y2="195" stroke="#999" stroke-width="1"/><text x="247" y="208" font-size="8" fill="#666">10 l</text>
+        <line x1="288" y1="185" x2="288" y2="195" stroke="#999" stroke-width="1"/><text x="283" y="208" font-size="8" fill="#666">15 l</text>
+        <line x1="324" y1="185" x2="324" y2="195" stroke="#999" stroke-width="1"/><text x="319" y="208" font-size="8" fill="#666">20 l</text>
+        <!-- Verbindungslinie vom Zylinder zum Barometer (größerer Abstand) -->
+        <line x1="180" y1="130" x2="100" y2="130" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+        <!-- Beschriftungen -->
+        <text x="30" y="230" font-size="11" fill="#245c4b" font-weight="bold">Manometer</text>
+        <text x="240" y="230" font-size="11" fill="#245c4b" font-weight="bold">Zylinder</text>
+      </svg>` : `<svg viewBox="0 0 500 240" role="img" aria-label="${isPressure ? "Starrer Gasbehälter mit Druckmesser und Thermometer" : "Gaszylinder mit beweglichem Kolben und Thermometer bei konstantem Druck"}">
+        ${isPressure ? `
+          <rect x="20" y="58" width="80" height="132" rx="4" fill="white" stroke="#245c4b" stroke-width="3"/>
+          <text x="60" y="73" font-size="9" fill="#666" text-anchor="middle">kPa</text>
+          <line x1="60" y1="80" x2="60" y2="180" stroke="#245c4b" stroke-width="2"/>
+          ${[0, 50, 100, 150, 200].map(p => `<line x1="56" y1="${180 - p / 2}" x2="64" y2="${180 - p / 2}" stroke="#999"/><text x="51" y="${180 - p / 2}" font-size="8" fill="#666" text-anchor="end" dominant-baseline="middle">${p}</text>`).join("")}
+          <line id="temperature-pressure-indicator" x1="55" y1="130" x2="65" y2="130" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="100" y1="135" x2="160" y2="135" stroke="#999" stroke-dasharray="3,2"/>
+          <text x="60" y="218" font-size="11" fill="#245c4b" text-anchor="middle">Manometer</text>
+          <rect x="160" y="90" width="160" height="90" rx="4" fill="#c8f0de" stroke="#245c4b" stroke-width="3"/>
+          <text x="240" y="140" font-size="11" fill="#245c4b" text-anchor="middle">Gas · 10 l</text>
+          <text x="240" y="218" font-size="11" fill="#245c4b" text-anchor="middle">Starrer Behälter</text>
+        ` : `
+          <rect x="160" y="90" width="180" height="90" rx="4" fill="white" stroke="#245c4b" stroke-width="3"/>
+          <rect id="temperature-gas-fill" x="160" y="90" width="80" height="90" fill="#c8f0de"/>
+          <rect id="temperature-piston" x="240" y="90" width="15" height="90" rx="3" fill="#ff6b6b" stroke="#245c4b" stroke-width="2"/>
+          ${[0, 5, 10, 15, 20].map(v => `<line x1="${160 + v * 8}" y1="185" x2="${160 + v * 8}" y2="195" stroke="#999"/><text x="${160 + v * 8}" y="207" font-size="8" fill="#666" text-anchor="middle">${v} l</text>`).join("")}
+          <text x="250" y="218" font-size="11" fill="#245c4b" text-anchor="middle">Beweglicher Kolben</text>
+        `}
+        <rect x="390" y="75" width="20" height="115" rx="9" fill="white" stroke="#245c4b" stroke-width="2"/>
+        <line id="temperature-indicator" x1="400" y1="160" x2="400" y2="180" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round"/>
+        ${(isPressure ? [20, 40, 60, 80, 100] : [0, 25, 50, 75, 100]).map(t => {
+          const position = 180 - (t - min) / (max - min) * 100;
+          return `<line x1="413" y1="${position}" x2="419" y2="${position}" stroke="#999"/><text x="424" y="${position}" font-size="9" fill="#666" dominant-baseline="middle">${t} ${unit}</text>`;
+        }).join("")}
+        <text x="400" y="218" font-size="11" fill="#245c4b" text-anchor="middle">Thermometer</text>
       </svg>`;
-      
-      // Detaillierte Beschreibung des Aufbaus (ohne Ergebnisse vorwegzunehmen)
-      const setupDescription = isBoyle ? 
-        `<strong>Aufbau:</strong> Ein Zylinder ist mit einer Gasmenge gefüllt. Ein beweglicher Kolben (rot) verschließt den Zylinder. Der Kolben kann sich verschieben und das Volumen des Gases verändern. An der Seite ist ein U-Rohr Manometer angebracht, welches die Druckveränderung anzeigt. Die Skala auf der linken Seite hilft, das Volumen abzulesen.
-        <br><br>
-        <strong>Durchführung:</strong> Du kannst mit dem Regler das Volumen des Gases einstellen. Der Kolben wird dadurch nach vorne oder nach hinten bewegt. Beobachte genau, wie sich der Druck in dem Manometer verändert, wenn du das Volumen änderst. Notiere mehrere Messwerte und versuche, ein Muster zu erkennen.` :
-        `<strong>Aufbau:</strong> Ein starrer, undurchlässiger Behälter ist gefüllt mit einer bestimmten Gasmenge. Der Behälter kann seine Form nicht ändern – das Volumen bleibt also konstant. Ein Thermometer (rechts) zeigt die Temperatur des Gases an. Ein Manometer (unten) misst den Druck des Gases.
-        <br><br>
-        <strong>Durchführung:</strong> Du kannst die Temperatur des Gases mit dem Regler einstellen. Das Thermometer zeigt die aktuelle Temperatur an. Beobachte, wie sich der Druck verändert, wenn die Temperatur erhöht oder erniedrigt wird. Versuche mehrere Einstellungen aus und notiere die Messwerte.`;
       
       return `
       <section class="detail-layout">
-        <div class="panel">
-          <div class="info-card" style="margin-bottom: 24px;">
+
+          <div class="info-card">
             <p class="eyebrow">Historischer Kontext</p>
             <h2>${page.scientist}</h2>
             <p>${page.description}</p>
+            <figure style="margin: 20px 0 0;">
+              <img src="${isBoyle ? "Boyle.png" : isPressure ? "Amontons.png" : "Charles.png"}" alt="KI-generierte Darstellung eines möglichen historischen Versuchsaufbaus." style="display: block; max-width: 100%; width: 600px; height: auto;">
+              <figcaption class="note">KI-generierte Darstellung eines möglichen historischen Versuchsaufbaus.</figcaption>
+            </figure>
           </div>
-          
-          <h2>Experimenteller Aufbau</h2>
+
+          <div class="info-card">
+            <p class="eyebrow">Hinweis</p>
+            ${isBoyle ? `<h2>Was bedeutet isotherm?</h2>
+            <p>Bei einer isothermen Zustandsänderung bleibt die Temperatur des Gases konstant. Druck und Volumen können sich verändern. </p>
+            <p>In einem realen Experiment kann man eine Größe schrittweise verändern. Bevor man die andere Größe abliest, wartet man, bis das Gas durch Wärmeaustausch mit der Umgebung wieder Raumtemperatur angenommen hat. Bei gleichbleibender Raumtemperatur haben die Messungen dann näherungsweise dieselbe Gastemperatur. In der Simulation bleibt die Temperatur bei 300 K.</p>` : isPressure ? `<h2>Was bedeutet isochor?</h2>
+            <p>Bei einer isochoren Zustandsänderung bleibt das Volumen des Gases konstant. Temperatur und Druck können sich verändern.</p>
+            <p>In einem realen Experiment kann ein dicht verschlossener, möglichst starrer Behälter das Volumen näherungsweise konstant halten. Nach jeder Temperaturänderung wartet man, bis sich im Gas eine gleichmäßige Temperatur eingestellt hat, und liest dann Temperatur und Druck ab. In der Simulation bleibt das Volumen bei 10 l. Der Temperaturbereich reicht von beispielhaft 20 °C Raumtemperatur bis 100 °C für siedendes Wasser bei Normaldruck.</p>` : `<h2>Was bedeutet isobar?</h2>
+            <p>Bei einer isobaren Zustandsänderung bleibt der Druck des Gases konstant. Temperatur und Volumen können sich verändern.</p>
+            <p>In einem realen Experiment kann ein leicht beweglicher Kolben bei gleichbleibendem Außendruck das Gas abschließen. Nach jeder Temperaturänderung wartet man, bis sich Temperatur und Kolbenposition eingependelt haben, und liest anschließend Temperatur und Volumen ab. In der Simulation bleibt der Druck bei 100 kPa.</p>`}
+          </div>
+
+          <div class="panel">
+            <div class="task">
+        <h3>📋 Aufgabe 1: Experiment</h3>
+        <p>Bestimmen Sie mithilfe der Simulation den Zusammenhang zwischen ${isBoyle ? "Druck und Volumen eines idealen Gases bei konstanter Temperatur" : isPressure ? "Druck und Temperatur eines idealen Gases bei konstantem Volumen" : "Volumen und Temperatur eines idealen Gases bei konstantem Druck"}.</p>
+      </div>
+          <h2>Experiment</h2>
           <div style="background: #f9f7f3; border-radius: 13px; padding: 20px; margin-bottom: 20px;">
             ${cylinderSvg}
-          </div>
-          
-          <div class="info-card" style="margin-bottom: 20px;">
-            <p class="eyebrow">Aufbau und Durchführung</p>
-            <p>${setupDescription}</p>
           </div>
           
           <div class="lab-controls"><div class="control-row">
@@ -711,7 +742,7 @@
           </div></div>
           
           <h2 style="margin-top: 24px;">Interaktives Diagramm</h2>
-          <p class="note">Der hervorgehobene Punkt zeigt die aktuelle Messung.</p>
+          <button type="button" class="check-button" id="measure-button">Messung durchführen</button>
           <div class="chart-wrap"><svg id="experiment-chart" class="chart-svg" viewBox="0 0 640 360" role="img" aria-label="Diagramm zum Zusammenhang der Zustandsgrößen"></svg></div>
           
           <div class="readouts">
@@ -719,12 +750,12 @@
             <div class="readout"><span>${isBoyle || isPressure ? "Druck" : "Volumen"}</span><strong id="readout-y">–</strong></div>
             <div class="readout"><span>Konstante Größe</span><strong>${isBoyle ? "T = 300 K" : isPressure ? "V = 10 l" : "p = 100 kPa"}</strong></div>
           </div>
+          ${!isBoyle ? `<div class="task">
+            <h3>📋 Aufgabe 2: Regression</h3>
+            <p>Führen Sie eine Regression über die Messwerte durch und bestimmen Sie die Nullstelle der Funktion. Interpretieren Sie das Ergebnis.</p>
+          </div>` : ""}
         </div>
-        <aside>
-          <div class="info-card"><p class="eyebrow">Das Gasgesetz</p><h2>${page.law}</h2><div class="formula">${page.equation}</div><p class="note">Aus den drei Beziehungen folgt für eine feste Gasmenge die allgemeine Gasgleichung <strong>p · V / T = konstant</strong>. Verwende T immer in Kelvin.</p></div>
-        </aside>
       </section>
-      <p class="note" style="margin-top:20px">Modellwerte, ausgehend von ${page.initial}. Reale Gase weichen insbesondere bei hohem Druck und niedriger Temperatur vom idealen Modell ab.</p>
       <span class="sr-only" data-equation="${equation}"></span>
       `;
     }
@@ -874,10 +905,102 @@
       </section>`;
     }
 
+    function summaryMarkup() {
+      return `<div class="panel">
+        <div class="task">
+          <h3>📋 Aufgabe: Zusammenhänge der Gasgesetze</h3>
+          <p>Wählen Sie für jede Zustandsänderung den passenden Zusammenhang. Die Temperatur <math><mi>T</mi></math> wird in Kelvin angegeben.</p>
+        </div>
+        <form id="relationship-form">
+          <fieldset class="relationship-row">
+            <legend>Isotherm (<math><mi>T</mi></math> konstant)</legend>
+            <label><input type="radio" name="relationship-isothermal" value="none"> Kein Zusammenhang</label>
+            <label><input type="radio" name="relationship-isothermal" value="V">
+              <math><mi>p</mi><mo>∼</mo><mi>V</mi></math></label>
+            <label><input type="radio" name="relationship-isothermal" value="1/V">
+              <math><mi>p</mi><mo>∼</mo><mfrac><mn>1</mn><mi>V</mi></mfrac></math></label>
+          </fieldset>
+          <fieldset class="relationship-row">
+            <legend>Isobar (<math><mi>p</mi></math> konstant)</legend>
+            <label><input type="radio" name="relationship-isobaric" value="none"> Kein Zusammenhang</label>
+            <label><input type="radio" name="relationship-isobaric" value="T">
+              <math><mi>V</mi><mo>∼</mo><mi>T</mi></math></label>
+            <label><input type="radio" name="relationship-isobaric" value="1/T">
+              <math><mi>V</mi><mo>∼</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></math></label>
+          </fieldset>
+          <fieldset class="relationship-row">
+            <legend>Isochor (<math><mi>V</mi></math> konstant)</legend>
+            <label><input type="radio" name="relationship-isochoric" value="none"> Kein Zusammenhang</label>
+            <label><input type="radio" name="relationship-isochoric" value="T">
+              <math><mi>p</mi><mo>∼</mo><mi>T</mi></math></label>
+            <label><input type="radio" name="relationship-isochoric" value="1/T">
+              <math><mi>p</mi><mo>∼</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></math></label>
+          </fieldset>
+          <button type="submit" class="check-button">Prüfen</button>
+        </form>
+        <p id="relationship-feedback" role="status" aria-live="polite"></p>
+        <div id="relationship-solution" hidden>
+        <section class="info-card">
+          <h2>Zusammenfassung</h2>
+          <p>Bei konstanter Temperatur ist der Druck umgekehrt proportional zum Volumen. Bei konstantem Druck ist das Volumen proportional zur absoluten Temperatur. Bei konstantem Volumen ist der Druck proportional zur absoluten Temperatur.</p>
+          <p>Für eine feste Stoffmenge <math><mi>n</mi></math> lassen sich diese Zusammenhänge in der allgemeinen Gasgleichung zusammenfassen:</p>
+          <div class="formula"><math display="block">
+            <mfrac><mrow><mi>p</mi><mo>·</mo><mi>V</mi></mrow><mi>T</mi></mfrac>
+            <mo>=</mo><mtext>konstant</mtext><mo>=</mo><mi>n</mi><mo>·</mo><mi>R</mi>
+          </math></div>
+          <p>Dabei ist <math><mi>n</mi></math> die Stoffmenge und
+            <math><mi>R</mi><mo>≈</mo><mn>8,314</mn><mspace width="0.3em"/><mfrac><mtext>J</mtext><mrow><mtext>mol</mtext><mo>·</mo><mtext>K</mtext></mrow></mfrac></math>
+            die universelle Gaskonstante. Die absolute Temperatur <math><mi>T</mi></math> muss in Kelvin eingesetzt werden.</p>
+          <p>Für zwei verschiedene Zustände desselben Gases bei konstanter Stoffmenge gilt:</p>
+          <div class="formula"><math display="block">
+            <mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>·</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><msub><mi>T</mi><mn>1</mn></msub></mfrac>
+            <mo>=</mo>
+            <mfrac><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>·</mo><msub><mi>V</mi><mn>2</mn></msub></mrow><msub><mi>T</mi><mn>2</mn></msub></mfrac>
+          </math></div>
+          <p>Die Indizes 1 und 2 bezeichnen die jeweiligen Zustände.</p>
+        </section>
+        <h2 style="margin-top: 24px;">Übungsaufgaben</h2>
+        <div class="task">
+          <h3>1. Aufgabe</h3>
+          <p>Aufgabentext ergänzen.</p>
+        </div>
+        <div class="task">
+          <h3>2. Aufgabe</h3>
+          <p>Aufgabentext ergänzen.</p>
+        </div>
+        <div class="task">
+          <h3>3. Aufgabe</h3>
+          <p>Aufgabentext ergänzen.</p>
+        </div>
+        </div>
+      </div>`;
+    }
+
+    function initSummary() {
+      const form = document.querySelector("#relationship-form");
+      const feedback = document.querySelector("#relationship-feedback");
+      const solution = document.querySelector("#relationship-solution");
+      const answers = [
+        ["relationship-isothermal", "1/V"],
+        ["relationship-isobaric", "T"],
+        ["relationship-isochoric", "T"]
+      ];
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const correct = answers.every(([name, expected]) => form.elements[name].value === expected);
+        solution.hidden = !correct;
+        feedback.textContent = correct ? "Richtig! Alle Zusammenhänge stimmen." : "Noch nicht richtig. Überprüfen Sie alle drei Zusammenhänge und versuchen Sie es erneut.";
+      });
+      form.addEventListener("change", () => {
+        solution.hidden = true;
+        feedback.textContent = "";
+      });
+    }
+
     function renderDetail(id) {
       const page = pages[id];
       if (!page) return renderHome();
-      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : cycleMarkup(page);
+      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : summaryMarkup();
       const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : `<section class="detail-intro"><h1>${page.title}</h1></section>`;
       app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
@@ -889,6 +1012,7 @@
       }
       if (page.type === "experiment") initExperiment(page);
       if (page.type === "cycle") initCycle();
+      if (page.type === "summary") initSummary();
     }
     
     function setupTableCopy() {
@@ -1144,63 +1268,89 @@
       const range = document.querySelector("#experiment-range");
       const output = document.querySelector("#experiment-output");
       const chart = document.querySelector("#experiment-chart");
+      const measureButton = document.querySelector("#measure-button");
       const piston = document.querySelector("#piston");
-      const pressureNeedle = document.querySelector("#pressure-needle");
+      const pistonBar = document.querySelector("#piston-bar");
+      const pistonPlate = document.querySelector("#piston-plate");
+      const gasFill = document.querySelector("#gas-fill");
+      const pressureIndicator = document.querySelector("#pressure-indicator");
+      const temperatureIndicator = document.querySelector("#temperature-indicator");
+      const temperaturePressureIndicator = document.querySelector("#temperature-pressure-indicator");
+      const temperaturePiston = document.querySelector("#temperature-piston");
+      const temperatureGasFill = document.querySelector("#temperature-gas-fill");
       const isBoyle = page.variable === "volume";
       const isPressure = page.variable === "temperature-pressure";
-      const xUnit = isBoyle ? "l" : "K";
+      const xUnit = isBoyle ? "l" : "°C";
       const yUnit = isBoyle || isPressure ? "kPa" : "l";
-      
-      function update() {
-        const value = Number(range.value);
-        const y = isBoyle ? 1000 / value : isPressure ? value / 3 : value / 30;
-        const xMin = isBoyle ? 5 : 250, xMax = isBoyle ? 20 : 500;
-        const yMin = isBoyle ? 0 : isPressure ? 70 : 7;
-        const yMax = isBoyle ? 220 : isPressure ? 180 : 17;
-        const left = 72, right = 610, top = 24, bottom = 288;
-        const px = v => left + (v - xMin) / (xMax - xMin) * (right - left);
-        const py = v => bottom - (v - yMin) / (yMax - yMin) * (bottom - top);
-        
-        // Animiere Kolben bei Boyle-Experiment
-        if (piston) {
-          const volumeRange = 20 - 5;
-          const volumePercent = (value - 5) / volumeRange;
-          const minX = 200, maxX = 60;
-          const newX = maxX + (minX - maxX) * volumePercent;
-          piston.setAttribute("x", newX);
-        }
-        
-        // Animiere Druckmesser bei Druck-Experimenten
-        if (pressureNeedle && (isBoyle || isPressure)) {
-          const pressurePercent = (y - (isPressure ? 70 : 0)) / (isPressure ? 110 : 220);
-          const angle = -90 + (pressurePercent * 180);
-          const radian = angle * Math.PI / 180;
-          const length = 15;
-          const x2 = 120 + length * Math.cos(radian);
-          const y2 = 220 + length * Math.sin(radian);
-          pressureNeedle.setAttribute("x2", x2);
-          pressureNeedle.setAttribute("y2", y2);
-        }
-        
-        const points = Array.from({ length: 61 }, (_, i) => {
-          const x = xMin + (xMax - xMin) * i / 60;
-          const yValue = isBoyle ? 1000 / x : isPressure ? x / 3 : x / 30;
-          return `${i ? "L" : "M"}${px(x).toFixed(1)} ${py(yValue).toFixed(1)}`;
-        }).join(" ");
-        const xTicks = isBoyle ? [5, 10, 15, 20] : [250, 300, 400, 500];
-        const yTicks = isBoyle ? [0, 50, 100, 150, 200] : isPressure ? [80, 100, 120, 140, 160] : [8, 10, 12, 14, 16];
+      const measurements = [];
+      const xMin = isBoyle ? 5 : isPressure ? 20 : 0;
+      const xMax = isBoyle ? 20 : 100;
+      const yMin = isBoyle ? 0 : isPressure ? 90 : 8;
+      const yMax = isBoyle ? 220 : isPressure ? 130 : 14;
+      const left = 72, right = 610, top = 24, bottom = 288;
+      const px = v => left + (v - xMin) / (xMax - xMin) * (right - left);
+      const py = v => bottom - (v - yMin) / (yMax - yMin) * (bottom - top);
+      const measurementValue = value => isBoyle ? 1000 / value : isPressure ? (value + 273.15) / 3 : (value + 273.15) / 30;
+
+      function renderChart() {
+        const xTicks = isBoyle ? [5, 10, 15, 20] : isPressure ? [20, 40, 60, 80, 100] : [0, 20, 40, 60, 80, 100];
+        const yTicks = isBoyle ? [0, 50, 100, 150, 200] : isPressure ? [90, 100, 110, 120, 130] : [8, 9, 10, 11, 12, 13, 14];
         chart.innerHTML = `
           ${xTicks.map(t => `<path class="grid" d="M${px(t)} ${top}V${bottom}"/><text x="${px(t)}" y="${bottom + 21}" text-anchor="middle">${t}</text>`).join("")}
           ${yTicks.map(t => `<path class="grid" d="M${left} ${py(t)}H${right}"/><text x="${left - 12}" y="${py(t) + 4}" text-anchor="end">${t}</text>`).join("")}
-          <path class="axis" d="M${left} ${bottom}H${right}M${left} ${bottom}V${top}"/><path class="curve" d="${points}"/>
-          <circle class="marker" cx="${px(value)}" cy="${py(y)}" r="8"/>
+          <path class="axis" fill="none" d="M${left} ${bottom}H${right + 12}m-6 -4 6 4 -6 4 M${left} ${bottom}V${top - 12}m-4 6 4 -6 4 6"/>
+          ${measurements.map(({ x, y }) => `<circle class="marker" cx="${px(x)}" cy="${py(y)}" r="6"/>`).join("")}
           <text class="axis-title" x="${(left + right) / 2}" y="344" text-anchor="middle">${page.xLabel}</text>
           <text class="axis-title" transform="translate(18 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${page.yLabel}</text>`;
+      }
+      
+      function update() {
+        const value = Number(range.value);
+        const y = measurementValue(value);
+        
+        if (piston) {
+          const newX = 180 + value * 7.2;
+          piston.setAttribute("x", newX);
+          if (pistonBar) {
+            pistonBar.setAttribute("x", newX + 30);
+          }
+          if (pistonPlate) {
+            pistonPlate.setAttribute("x", newX + 155);
+          }
+          if (gasFill) {
+            gasFill.setAttribute("width", newX - 180);
+          }
+        }
+        
+        if (pressureIndicator && isBoyle) {
+          const yPos = 170 - y / 200 * 80;
+          pressureIndicator.setAttribute("y1", yPos);
+          pressureIndicator.setAttribute("y2", yPos);
+        }
+        if (temperatureIndicator) {
+          temperatureIndicator.setAttribute("y1", 180 - (value - xMin) / (xMax - xMin) * 100);
+        }
+        if (temperaturePressureIndicator) {
+          const yPos = 180 - y / 2;
+          temperaturePressureIndicator.setAttribute("y1", yPos);
+          temperaturePressureIndicator.setAttribute("y2", yPos);
+        }
+        if (temperaturePiston && temperatureGasFill) {
+          temperaturePiston.setAttribute("x", 160 + y * 8);
+          temperatureGasFill.setAttribute("width", y * 8);
+        }
+        
         output.value = `${value} ${xUnit}`;
         document.querySelector("#readout-x").textContent = `${value} ${xUnit}`;
         document.querySelector("#readout-y").textContent = `${y.toFixed(1)} ${yUnit}`;
       }
       range.addEventListener("input", update);
+      measureButton.addEventListener("click", () => {
+        const x = Number(range.value);
+        measurements.push({ x, y: measurementValue(x) });
+        renderChart();
+      });
+      renderChart();
       update();
     }
 
