@@ -438,7 +438,7 @@
 
     const pages = {
       idealgas: {
-        tag: "Das Modell", title: "Das ideale Gas", lead: "",
+        title: "Das ideale Gas",
         type: "gas"
       },
       boyle: {
@@ -528,9 +528,67 @@
 
     function gasMarkup() {
       return `
+      <h2>Das ideale Gas</h2>
+      
       <div class="task">
-        <h3>📋 Aufgabe 1: Eigenschaften des idealen Gases</h3>
-        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Beobachten Sie, welche Eigenschaften ein ideales Gas nach dieser Simulation haben sollte.</p>
+        <h3>📋 Aufgabe 1: Größentabelle zur Wiederholung</h3>
+        <p>Füllen Sie die Tabelle mit den relevanten Größen eines Gases aus. Übernehmen Sie sich die Tabelle anschließend.</p>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Größe</th>
+            <th>Formelzeichen</th>
+            <th>Einheit</th>
+            <th>Beschreibung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Die Kraft, die das Gas auf eine bestimmte Fläche (die Wände des Behälters) ausübt.</td>
+          </tr>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Der Raum, den das Gas einnimmt.</td>
+          </tr>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Ein Maß für die durchschnittliche kinetische Energie der Gasteilchen.</td>
+          </tr>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Das Maß für die Teilchenzahl einer bestimmten Stoffportion des Gases.</td>
+          </tr>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Die Menge an Materie, aus der das Gas besteht.</td>
+          </tr>
+          <tr>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td>Die Masse eines Mols des Gases.</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <button class="copy-button" id="copy-table-btn">📋 Tabelle kopieren</button>
+      
+      <div class="task">
+        <h3>📋 Aufgabe 2: Eigenschaften des idealen Gases</h3>
+        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Bestimmen Sie die Eigenschaften eines idealen Gases mithilfe der Simulation.</p>
       </div>
       
       <section class="detail-layout">
@@ -549,72 +607,14 @@
         <aside>
           <div class="task">
             <h3>Beobachtungen</h3>
-            <p><strong>Schreiben Sie auf:</strong></p>
             <ul class="process-list">
               <li>Wie bewegen sich die Teilchen?</li>
               <li>Wie interagieren die Teilchen miteinander?</li>
-              <li>Welche Rolle spielen die Wandstöße?</li>
               <li>Wie hängen die beobachteten Eigenschaften mit Druck, Volumen und Temperatur zusammen?</li>
             </ul>
           </div>
         </aside>
       </section>
-      
-      <div class="task">
-        <h3>📋 Aufgabe 1: Größen zur Wiederholung ausfüllen</h3>
-        <p>Füllen Sie die Tabelle mit den relevanten Größen zur Wiederholung aus. Die Beschreibung ist bereits vorgegeben.</p>
-      </div>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Größe</th>
-            <th>Formelzeichen</th>
-            <th>Einheit</th>
-            <th>Beschreibung</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Die Kraft pro Flächeneinheit, die das Gas auf die Wände des Behälters ausübt.</td>
-          </tr>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Der Raum, den das Gas einnimmt.</td>
-          </tr>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Ein Maß für die durchschnittliche kinetische Energie der Gasteilchen.</td>
-          </tr>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Die Anzahl der Mole eines Gases, eine Maßeinheit für die Teilchenzahl.</td>
-          </tr>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Die Menge an Materie, aus der das Gas besteht.</td>
-          </tr>
-          <tr>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td>Die Masse eines Mols des Gases, eine stoffspezifische Konstante.</td>
-          </tr>
-        </tbody>
-      </table>
-      
-      <button class="copy-button" id="copy-table-btn">📋 Tabelle kopieren</button>
       `;
     }
 
