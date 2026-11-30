@@ -655,7 +655,7 @@
       const page = pages[id];
       if (!page) return renderHome();
       const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : cycleMarkup(page);
-      const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : "";
+      const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : `<section class="detail-intro"><h1>${page.title}</h1></section>`;
       app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
       if (page.type === "gas") {
