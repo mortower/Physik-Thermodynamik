@@ -251,6 +251,10 @@
       padding: 12px 16px;
       text-align: left;
       border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    th:last-child, td:last-child {
+      border-right: none;
     }
     td input, td textarea {
       width: 100%;
@@ -525,8 +529,8 @@
     function gasMarkup() {
       return `
       <div class="task">
-        <h3>📋 Aufgabe 2: Eigenschaften des idealen Gases</h3>
-        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Schreiben Sie auf, welche Eigenschaften ein ideales Gas nach dieser Simulation haben sollte. Leiten Sie diese aus den Bewegungen und Interaktionen der Teilchen ab.</p>
+        <h3>📋 Aufgabe 1: Eigenschaften des idealen Gases</h3>
+        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Beobachten Sie, welche Eigenschaften ein ideales Gas nach dieser Simulation haben sollte.</p>
       </div>
       
       <section class="detail-layout">
@@ -534,13 +538,11 @@
           <h2>Modell eines idealen Gases</h2>
           <div class="gas-canvas-wrap"><canvas id="gas-canvas" aria-label="Animiertes Modell von Gasteilchen in einem Behälter">Dein Browser unterstützt keine Canvas-Animation.</canvas></div>
           <div class="lab-controls">
-            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="600" step="10" value="300" style="visibility: hidden;"></div>
-            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10" style="visibility: hidden;"></div>
-            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="60" step="2" value="36" style="visibility: hidden;"></div>
+            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="600" step="10" value="300"></div>
+            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10"></div>
+            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="60" step="2" value="36"></div>
           </div>
           <div class="readouts">
-            <div class="readout"><span>Teilchen</span><strong id="gas-readout-particles">36</strong></div>
-            <div class="readout"><span>Temperatur</span><strong id="gas-readout-temp">300 K</strong></div>
             <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">100 kPa</strong></div>
           </div>
         </div>
@@ -672,17 +674,28 @@
       btn.addEventListener("click", () => {
         const table = document.querySelector("table");
         if (!table) return;
-        const rows = [];
+        
+        // Generate HTML table for Word compatibility
+        let html = '<table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse;">';
+        
         table.querySelectorAll("tr").forEach(tr => {
-          const cells = [];
+          html += "<tr>";
           tr.querySelectorAll("th, td").forEach(td => {
+            const isHeader = td.tagName === "TH";
             const input = td.querySelector("input");
-            cells.push(input ? input.value : td.textContent.trim());
+            const content = input ? input.value : td.textContent.trim();
+            const tag = isHeader ? "th" : "td";
+            html += `<${tag} style="border: 1px solid black; padding: 8px;">${content}</${tag}>`;
           });
-          rows.push(cells.join("\t"));
+          html += "</tr>";
         });
-        const text = rows.join("\n");
-        navigator.clipboard.writeText(text).then(() => {
+        
+        html += "</table>";
+        
+        // Create blob and copy to clipboard
+        const blob = new Blob([html], { type: "text/html" });
+        const data = new ClipboardItem({ "text/html": blob });
+        navigator.clipboard.write([data]).then(() => {
           const original = btn.textContent;
           btn.textContent = "✓ Kopiert!";
           setTimeout(() => { btn.textContent = original; }, 2000);
@@ -780,8 +793,6 @@
       
       function updateReadouts() {
         const temp = Number(tempInput.value), vol = Number(volumeInput.value), num = Number(particlesInput.value);
-        document.querySelector("#gas-readout-temp").textContent = `${temp} K`;
-        document.querySelector("#gas-readout-particles").textContent = `${num}`;
         document.querySelector("#gas-pressure").textContent = `${(100 * temp / 300 * 10 / vol * num / 36).toFixed(0)} kPa`;
       }
       
