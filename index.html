@@ -528,10 +528,38 @@
 
     function gasMarkup() {
       return `
-      <h2>Das ideale Gas</h2>
+      <div class="task">
+        <h3>📋 Aufgabe 1: Eigenschaften des idealen Gases</h3>
+        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Bestimmen Sie die Eigenschaften eines idealen Gases mithilfe der Simulation.</p>
+      </div>
+      
+      <section class="detail-layout">
+        <div class="panel">
+          <h2>Modell eines idealen Gases</h2>
+          <div class="gas-canvas-wrap"><canvas id="gas-canvas" aria-label="Animiertes Modell von Gasteilchen in einem Behälter">Dein Browser unterstützt keine Canvas-Animation.</canvas></div>
+          <div class="lab-controls">
+            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="600" step="10" value="300"></div>
+            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10"></div>
+            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="60" step="2" value="36"></div>
+          </div>
+          <div class="readouts">
+            <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">100 kPa</strong></div>
+          </div>
+        </div>
+        <aside>
+          <div class="task">
+            <h3>Beobachtungen</h3>
+            <ul class="process-list">
+              <li>Wie bewegen sich die Teilchen?</li>
+              <li>Wie interagieren die Teilchen miteinander?</li>
+              <li>Wie hängen die beobachteten Eigenschaften mit Druck, Volumen und Temperatur zusammen?</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
       
       <div class="task">
-        <h3>📋 Aufgabe 1: Größentabelle zur Wiederholung</h3>
+        <h3>📋 Aufgabe 2: Größentabelle zur Wiederholung</h3>
         <p>Füllen Sie die Tabelle mit den relevanten Größen eines Gases aus. Übernehmen Sie sich die Tabelle anschließend.</p>
       </div>
       
@@ -585,36 +613,6 @@
       </table>
       
       <button class="copy-button" id="copy-table-btn">📋 Tabelle kopieren</button>
-      
-      <div class="task">
-        <h3>📋 Aufgabe 2: Eigenschaften des idealen Gases</h3>
-        <p>Beobachten Sie die folgende Simulation und verändern Sie die Regler. Bestimmen Sie die Eigenschaften eines idealen Gases mithilfe der Simulation.</p>
-      </div>
-      
-      <section class="detail-layout">
-        <div class="panel">
-          <h2>Modell eines idealen Gases</h2>
-          <div class="gas-canvas-wrap"><canvas id="gas-canvas" aria-label="Animiertes Modell von Gasteilchen in einem Behälter">Dein Browser unterstützt keine Canvas-Animation.</canvas></div>
-          <div class="lab-controls">
-            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="600" step="10" value="300"></div>
-            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10"></div>
-            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="60" step="2" value="36"></div>
-          </div>
-          <div class="readouts">
-            <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">100 kPa</strong></div>
-          </div>
-        </div>
-        <aside>
-          <div class="task">
-            <h3>Beobachtungen</h3>
-            <ul class="process-list">
-              <li>Wie bewegen sich die Teilchen?</li>
-              <li>Wie interagieren die Teilchen miteinander?</li>
-              <li>Wie hängen die beobachteten Eigenschaften mit Druck, Volumen und Temperatur zusammen?</li>
-            </ul>
-          </div>
-        </aside>
-      </section>
       `;
     }
 
@@ -657,8 +655,8 @@
       const page = pages[id];
       if (!page) return renderHome();
       const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : cycleMarkup(page);
-      app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>
-        <section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>${content}`;
+      const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : "";
+      app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
       if (page.type === "gas") {
         initGasSimulation();
