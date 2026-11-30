@@ -673,21 +673,44 @@
         <text x="210" y="230" font-size="12" fill="#245c4b" font-weight="bold">Thermometer</text>
       </svg>`;
       
+      // Detaillierte Beschreibung des Aufbaus (ohne Ergebnisse vorwegzunehmen)
+      const setupDescription = isBoyle ? 
+        `<strong>Aufbau:</strong> Ein Zylinder ist mit einer Gasmenge gefüllt. Ein beweglicher Kolben (rot) verschließt den Zylinder. Der Kolben kann sich verschieben und das Volumen des Gases verändern. An der Seite ist ein U-Rohr Manometer angebracht, welches die Druckveränderung anzeigt. Die Skala auf der linken Seite hilft, das Volumen abzulesen.
+        <br><br>
+        <strong>Durchführung:</strong> Du kannst mit dem Regler das Volumen des Gases einstellen. Der Kolben wird dadurch nach vorne oder nach hinten bewegt. Beobachte genau, wie sich der Druck in dem Manometer verändert, wenn du das Volumen änderst. Notiere mehrere Messwerte und versuche, ein Muster zu erkennen.` :
+        `<strong>Aufbau:</strong> Ein starrer, undurchlässiger Behälter ist gefüllt mit einer bestimmten Gasmenge. Der Behälter kann seine Form nicht ändern – das Volumen bleibt also konstant. Ein Thermometer (rechts) zeigt die Temperatur des Gases an. Ein Manometer (unten) misst den Druck des Gases.
+        <br><br>
+        <strong>Durchführung:</strong> Du kannst die Temperatur des Gases mit dem Regler einstellen. Das Thermometer zeigt die aktuelle Temperatur an. Beobachte, wie sich der Druck verändert, wenn die Temperatur erhöht oder erniedrigt wird. Versuche mehrere Einstellungen aus und notiere die Messwerte.`;
+      
       return `
       <section class="detail-layout">
         <div class="panel">
+          <div class="info-card" style="margin-bottom: 24px;">
+            <p class="eyebrow">Historischer Kontext</p>
+            <h2>${page.scientist}</h2>
+            <p>${page.description}</p>
+          </div>
+          
           <h2>Experimenteller Aufbau</h2>
           <div style="background: #f9f7f3; border-radius: 13px; padding: 20px; margin-bottom: 20px;">
             ${cylinderSvg}
           </div>
+          
+          <div class="info-card" style="margin-bottom: 20px;">
+            <p class="eyebrow">Aufbau und Durchführung</p>
+            <p>${setupDescription}</p>
+          </div>
+          
           <div class="lab-controls"><div class="control-row">
             <label for="experiment-range">${title}</label>
             <input id="experiment-range" type="range" min="${min}" max="${max}" step="${isBoyle ? 0.5 : 5}" value="${start}">
             <output id="experiment-output" for="experiment-range">${start} ${unit}</output>
           </div></div>
+          
           <h2 style="margin-top: 24px;">Interaktives Diagramm</h2>
           <p class="note">Der hervorgehobene Punkt zeigt die aktuelle Messung.</p>
           <div class="chart-wrap"><svg id="experiment-chart" class="chart-svg" viewBox="0 0 640 360" role="img" aria-label="Diagramm zum Zusammenhang der Zustandsgrößen"></svg></div>
+          
           <div class="readouts">
             <div class="readout"><span>${isBoyle ? "Volumen" : "Temperatur"}</span><strong id="readout-x">–</strong></div>
             <div class="readout"><span>${isBoyle || isPressure ? "Druck" : "Volumen"}</span><strong id="readout-y">–</strong></div>
@@ -695,8 +718,6 @@
           </div>
         </div>
         <aside>
-          <div class="info-card"><p class="eyebrow">Historischer Kontext</p><h2>${page.scientist}</h2><p>${page.description}</p></div>
-          <div class="info-card"><p class="eyebrow">Aufbau und Durchführung</p><p>${page.infosection}</p></div>
           <div class="info-card"><p class="eyebrow">Das Gasgesetz</p><h2>${page.law}</h2><div class="formula">${page.equation}</div><p class="note">Aus den drei Beziehungen folgt für eine feste Gasmenge die allgemeine Gasgleichung <strong>p · V / T = konstant</strong>. Verwende T immer in Kelvin.</p></div>
         </aside>
       </section>
