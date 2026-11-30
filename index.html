@@ -284,6 +284,75 @@
     .copy-button:hover {
       background: var(--green-dark);
     }
+    .sorting-exercise {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .sorting-column {
+      border: 2px dashed var(--line);
+      border-radius: 8px;
+      padding: 15px;
+      min-height: 300px;
+      background: var(--surface);
+    }
+    .sorting-column h3 {
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .sorting-column.correct h3 {
+      color: var(--green);
+    }
+    .sorting-column.incorrect h3 {
+      color: var(--orange);
+    }
+    .statement-block {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: grab;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .statement-block:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .statement-block.dragging {
+      opacity: 0.6;
+      cursor: grabbing;
+    }
+    .statement-block.correct-placement {
+      border-left: 4px solid var(--green);
+      background: rgba(36, 92, 75, 0.05);
+    }
+    .statement-block.incorrect-placement {
+      border-left: 4px solid var(--orange);
+      background: rgba(226, 125, 75, 0.05);
+    }
+    .sorting-column.drag-over {
+      background: rgba(36, 92, 75, 0.1);
+      border-color: var(--green);
+    }
+    .check-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 24px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .check-button:hover {
+      background: var(--green-dark);
+    }
     .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     footer.container { border-top: 1px solid var(--line); padding-top: 27px; padding-bottom: 28px; }
     .footer-section { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 13px 15px; }
@@ -613,6 +682,24 @@
       </table>
       
       <button class="copy-button" id="copy-table-btn">📋 Tabelle kopieren</button>
+      
+      <div class="task">
+        <h3>📋 Aufgabe 3: Eigenschaften eines idealen Gases sortieren</h3>
+        <p>Sortieren Sie die Aussagen unten: Ziehen Sie die Eigenschaften, die für ein ideales Gas gelten, nach <strong>links</strong> und die Eigenschaften, die <strong>nicht</strong> gelten, nach <strong>rechts</strong>.</p>
+      </div>
+      
+      <div class="sorting-exercise">
+        <div class="sorting-column correct" data-column="correct">
+          <h3>✓ Gelten für ein ideales Gas</h3>
+          <div class="statements-container"></div>
+        </div>
+        <div class="sorting-column incorrect" data-column="incorrect">
+          <h3>✗ Gelten NICHT für ein ideales Gas</h3>
+          <div class="statements-container"></div>
+        </div>
+      </div>
+      
+      <button class="check-button" id="check-sorting-btn">Lösung prüfen</button>
       `;
     }
 
@@ -661,6 +748,7 @@
       if (page.type === "gas") {
         initGasSimulation();
         setupTableCopy();
+        setupSortingExercise();
       }
       if (page.type === "experiment") initExperiment(page);
       if (page.type === "cycle") initCycle();
@@ -699,6 +787,143 @@
           setTimeout(() => { btn.textContent = original; }, 2000);
         });
       });
+    }
+
+    function setupSortingExercise() {
+      const statements = [
+        { text: "Die Teilchen haben kein Eigenvolumen im Vergleich zum Behälter.", correct: true },
+        { text: "Die Teilchen stoßen elastisch zusammen.", correct: true },
+        { text: "Es gibt keine Wechselwirkungen (Anziehung oder Abstoßung) zwischen den Teilchen.", correct: true },
+        { text: "Der Druck entsteht durch die Wandstöße der Teilchen.", correct: true },
+        { text: "Die kinetische Energie der Teilchen ist proportional zur Temperatur.", correct: true },
+        { text: "Das Produkt p · V / T ist konstant bei fester Teilchenzahl.", correct: true },
+        { text: "Die Teilchen haben ein großes Eigenvolumen.", correct: false },
+        { text: "Die Teilchen stoßen inelastisch zusammen.", correct: false },
+        { text: "Es gibt starke Anziehungskräfte zwischen den Teilchen.", correct: false },
+        { text: "Der Druck entsteht durch Reibung an den Wänden.", correct: false },
+        { text: "Die innere Energie ist unabhängig von der Temperatur.", correct: false },
+        { text: "Der Druck ist unabhängig von der Teilchenzahl.", correct: false }
+      ];
+
+      // Shuffle statements
+      const shuffled = [...statements].sort(() => Math.random() - 0.5);
+      
+      // Create block elements in a temporary container
+      const tempContainer = document.createElement("div");
+      shuffled.forEach((stmt, idx) => {
+        const block = document.createElement("div");
+        block.className = "statement-block";
+        block.textContent = stmt.text;
+        block.draggable = true;
+        block.dataset.id = idx;
+        block.dataset.correct = stmt.correct;
+        tempContainer.appendChild(block);
+      });
+
+      // Find the statements container (should be in first column)
+      const containers = document.querySelectorAll(".statements-container");
+      if (containers[0]) {
+        containers[0].innerHTML = tempContainer.innerHTML;
+      }
+
+      // Setup drag and drop
+      setupDragAndDrop();
+      
+      // Setup check button
+      const checkBtn = document.querySelector("#check-sorting-btn");
+      if (checkBtn) {
+        checkBtn.addEventListener("click", checkSortingSolution);
+      }
+    }
+
+    function setupDragAndDrop() {
+      const blocks = document.querySelectorAll(".statement-block");
+      const columns = document.querySelectorAll(".sorting-column");
+
+      blocks.forEach(block => {
+        block.addEventListener("dragstart", (e) => {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/html", block.innerHTML);
+          block.classList.add("dragging");
+        });
+
+        block.addEventListener("dragend", () => {
+          block.classList.remove("dragging");
+        });
+      });
+
+      columns.forEach(col => {
+        col.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          col.classList.add("drag-over");
+        });
+
+        col.addEventListener("dragleave", () => {
+          col.classList.remove("drag-over");
+        });
+
+        col.addEventListener("drop", (e) => {
+          e.preventDefault();
+          col.classList.remove("drag-over");
+          
+          const dragged = document.querySelector(".statement-block.dragging");
+          if (dragged) {
+            const container = col.querySelector(".statements-container");
+            if (container) {
+              container.appendChild(dragged);
+              dragged.classList.remove("dragging");
+            }
+          }
+        });
+      });
+    }
+
+    function checkSortingSolution() {
+      const correctCol = document.querySelector('.sorting-column[data-column="correct"]');
+      const incorrectCol = document.querySelector('.sorting-column[data-column="incorrect"]');
+      let allCorrect = true;
+
+      // Check correct column
+      const correctBlocks = correctCol.querySelectorAll(".statement-block");
+      correctBlocks.forEach(block => {
+        if (block.dataset.correct === "true") {
+          block.classList.add("correct-placement");
+          block.classList.remove("incorrect-placement");
+        } else {
+          block.classList.add("incorrect-placement");
+          block.classList.remove("correct-placement");
+          allCorrect = false;
+        }
+      });
+
+      // Check incorrect column
+      const incorrectBlocks = incorrectCol.querySelectorAll(".statement-block");
+      incorrectBlocks.forEach(block => {
+        if (block.dataset.correct === "false") {
+          block.classList.add("correct-placement");
+          block.classList.remove("incorrect-placement");
+        } else {
+          block.classList.add("incorrect-placement");
+          block.classList.remove("correct-placement");
+          allCorrect = false;
+        }
+      });
+
+      // Show feedback
+      const btn = document.querySelector("#check-sorting-btn");
+      if (allCorrect) {
+        btn.textContent = "✓ Perfekt gelöst!";
+        btn.style.background = "var(--green)";
+      } else {
+        btn.textContent = "✗ Noch nicht ganz richtig - versuchen Sie es nochmal!";
+        btn.style.background = "var(--orange)";
+      }
+      
+      setTimeout(() => {
+        btn.textContent = "Lösung prüfen";
+        btn.style.background = "var(--blue)";
+      }, 3000);
     }
 
     function render() {
