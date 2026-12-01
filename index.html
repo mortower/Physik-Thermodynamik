@@ -196,6 +196,7 @@
       font-size: 1.2rem;
       text-align: center;
     }
+    em, .formula-variable { font-family: Georgia, serif; font-style: normal; }
     .note { color: var(--muted); font-size: .94rem; }
     .lab-controls { display: grid; gap: 18px; margin: 22px 0; }
     .control-row { display: grid; grid-template-columns: minmax(105px, .75fr) minmax(120px, 1.6fr) minmax(90px, .65fr); align-items: center; gap: 13px; }
@@ -216,6 +217,28 @@
     .chart-svg .axis { stroke: #708088; stroke-width: 1.5; }
     .chart-svg .curve { fill: none; stroke: #245c4b; stroke-width: 4; stroke-linecap: round; }
     .chart-svg .marker { fill: #e27d4b; stroke: white; stroke-width: 3; }
+    .process-sketch { margin: 0; padding: 16px; }
+    .info-card.process-sketch + .info-card.process-sketch { margin-top: 0; }
+    .process-sketch svg { display: block; width: 100%; height: auto; }
+    .process-sketch .axis { fill: none; stroke: var(--muted); stroke-width: 2; }
+    .process-sketch .curve { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+    .process-sketch .work-area { display: none; fill: var(--orange); opacity: .4; }
+    .show-work-areas .work-area { display: inline; }
+    .process-sketch text { fill: var(--ink); font: 16px Georgia, serif; }
+    .work-bank { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: center; }
+    .work-block {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .work-block { cursor: grab; }
+    .work-block[aria-pressed="true"] { border-color: var(--green); outline: 2px solid var(--green); }
+    .work-block:focus-visible, .work-target:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .work-target { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; padding: 8px; border: 2px dashed var(--line); border-radius: 8px; cursor: pointer; }
+    .work-target.drag-over { border-color: var(--green); background: var(--mint); }
     .process-list { padding-left: 1.2rem; }
     .process-list li { margin: 7px 0; }
     .cycle-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; color: var(--muted); font-size: .88rem; }
@@ -600,6 +623,27 @@
         title: "Zusammenfassung und Übungen",
         type: "summary"
       },
+      "erster-hauptsatz": {
+        tag: "Hauptsätze der Thermodynamik",
+        title: "1. Hauptsatz",
+        lead: "Energie bleibt erhalten: Wärme und Arbeit verändern die innere Energie eines Systems.",
+        type: "law",
+        law: "first"
+      },
+      "zweiter-hauptsatz": {
+        tag: "Hauptsätze der Thermodynamik",
+        title: "2. Hauptsatz",
+        lead: "Der zweite Hauptsatz beschreibt die Richtung natürlicher Vorgänge und die Bedeutung der Entropie.",
+        type: "law",
+        law: "second"
+      },
+      "dritter-hauptsatz": {
+        tag: "Hauptsätze der Thermodynamik",
+        title: "3. Hauptsatz",
+        lead: "Der dritte Hauptsatz beschreibt das Verhalten der Entropie nahe dem absoluten Nullpunkt.",
+        type: "law",
+        law: "third"
+      },
       boyle: {
         tag: "Historisches Experimente · 1662/1676", title: "Isotherme Zustandsänderung", lead: "Robert Boyle und – unabhängig von ihm – Edme Mariotte untersuchten, wie sich Druck und Volumen eines eingeschlossenen Gases verhalten.",
         type: "experiment", variable: "volume", scientist: "Boyle (1662) und Mariotte (1676)", law: "Bei gleichbleibender Temperatur ist der Druck umgekehrt proportional zum Volumen.", equation: "p · V = konstant", initial: "V = 10 l · p = 100 kPa", description: "Robert Boyle war ein irischer Naturwissenschaftler und lebte im 17. Jahrhundert. Er interessierte sich für die Natur von Gasen und fragte sich: Wie verhält sich ein eingeschlossenes Gas, wenn man es zusammendrückt oder ausdehnt? Um diese Frage zu beantworten, baute Boyle 1662 ein Experiment mit einem langen J-förmigen Glasrohr auf. Das Rohr war oben offen und unten verschlossen. Er füllte das Rohr mit Luft und verschloss dann die offene Seite mit Quecksilber – dem flüssigen Metall. Das Quecksilber wirkte wie ein schwerer Stöpsel und drückte von oben auf die Luft. Boyle konnte den Druck verändern, indem er mehr oder weniger Quecksilber hinzufügte. Mit einem Lineal maß er sorgfältig die Länge der Luftsäule in dem Rohr. So konnte er beobachten, wie sich das Volumen der Luft veränderte, wenn er den Druck erhöhte oder verringerte. Der französische Physiker Edme Mariotte führte ähnliche Experimente durch und bestätigte Boyles Beobachtungen unabhängig davon. Diese Experimente waren revolutionär, weil sie zeigten, dass Gase nicht einfach beliebig komprimierbar sind – es gibt eine gesetzmäßige Beziehung zwischen Druck und Volumen.",
@@ -647,6 +691,14 @@
             <div class="card-copy"><h3>Zusammenfassung und Übungen</h3></div>
           </a>
         </section>
+        <section aria-labelledby="laws-heading">
+          <div class="section-heading"><div><h2 id="laws-heading">Hauptsätze der Thermodynamik</h2></div></div>
+          <div class="card-grid">
+            <a class="card" href="#erster-hauptsatz"><div class="card-copy"><span class="card-tag">Energieerhaltung</span><h3>1. Hauptsatz</h3><p>Innere Energie, Wärme und Arbeit.</p></div></a>
+            <a class="card" href="#zweiter-hauptsatz"><div class="card-copy"><span class="card-tag">Entropie</span><h3>2. Hauptsatz</h3><p>Richtung natürlicher Vorgänge und Grenzen der Wärmeumwandlung.</p></div></a>
+            <a class="card" href="#dritter-hauptsatz"><div class="card-copy"><span class="card-tag">Absoluter Nullpunkt</span><h3>3. Hauptsatz</h3><p>Entropie und Verhalten eines Systems nahe 0 K.</p></div></a>
+          </div>
+        </section>
         <section aria-labelledby="cycles-heading">
           <div class="section-heading"><div><p class="eyebrow"></p><h2 id="cycles-heading">Kreisprozesse</h2></div><p></p></div>
           <div class="card-grid">
@@ -654,6 +706,125 @@
             ${card("stirling", "Stirling-Prozess", "Ein Motorprinzip mit Regenerator und isochoren Zustandsänderungen.", "2 Isothermen · 2 Isochoren", "stirling")}
           </div>
         </section>`;
+    }
+
+    function lawMarkup(page) {
+      if (page.law === "first") {
+        return `<section class="detail-layout">
+          <article class="panel">
+            <h2>Energieerhaltung: der 1. Hauptsatz</h2>
+            <p>Energie kann weder erzeugt noch vernichtet, sondern nur übertragen oder umgewandelt werden. Wird einem thermodynamischen System Wärme zugeführt oder Arbeit an ihm verrichtet, ändert sich seine innere Energie.</p>
+            <div class="formula">ΔU = Q + W</div>
+            <ul class="note">
+              <li><span class="formula-variable">Q</span> ist positiv, wenn das Gas Wärme aufnimmt.</li>
+              <li><span class="formula-variable">Q</span> ist negativ, wenn das Gas Wärme abgibt.</li>
+              <li><span class="formula-variable">W</span> ist positiv, wenn Arbeit am Gas verrichtet wird und sein Volumen kleiner wird (Kompression).</li>
+              <li><span class="formula-variable">W</span> ist negativ, wenn das Gas Arbeit an der Umgebung verrichtet und sein Volumen größer wird (Expansion).</li>
+            </ul>
+
+            <h2>Innere Energie</h2>
+            <p>Bei einem idealen Gas ist die innere Energie <em>U</em> die ungeordnete Bewegungsenergie seiner Teilchen und hängt nur von der Temperatur ab. Der 1. Hauptsatz <em>ΔU = Q + W</em> beschreibt, wie sie sich ändern kann. Das Gas kann Wärme aufnehmen oder abgeben. Bei einer Kompression wird Arbeit am Gas verrichtet. Bei einer Expansion verrichtet das Gas Arbeit an der Umgebung. Die Summe aus Wärme und Arbeit bestimmt, ob sich die innere Energie und damit die Temperatur des Gases ändern. Wenn sich Wärme und Arbeit genau ausgleichen, bleibt die Temperatur gleich.</p>
+            <h2>Volumenarbeit</h2>
+            <div class="task">
+              <h3>📋 Aufgabe 1: Volumenarbeit herleiten und im Diagramm deuten</h3>
+              <p>Für die Volumenarbeit <em>W</em> gilt:</p>
+              <div class="formula"><math display="block">
+                <mi>W</mi><mo>=</mo><mo>−</mo>
+                <munderover><mo>∫</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></munderover>
+                <mi>p</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.2em"/>
+                <mi>d</mi><mi>V</mi>
+              </math></div>
+              <p>Leiten Sie diese Gleichung aus der allgemeinen Gleichung für mechanische Arbeit <math><mi>W</mi><mo>=</mo><mo>∫</mo><mi>F</mi><mspace width="0.15em"/><mi>d</mi><mi>s</mi></math> her.</p>
+              <p>Erklären Sie anschließend, wie sich die Volumenarbeit in einem <em>p(V)</em>-Diagramm ablesen lässt. Erkläre Sie auch das Vorzeichen von <em>W</em> bei einer Expansion oder Kompression.</p>
+              <details>
+                <summary>Hilfestellung anzeigen</summary>
+                <ol>
+                  <li><em>F = p · A</em></li>
+                  <li>Bei einer Kolbenbewegung um <em>ds</em> ändert sich das Volumen um <em>dV = A · ds</em>.</li>
+                </ol>
+              </details>
+            </div>
+            <div class="task">
+              <h3>📋 Aufgabe 2: Volumenarbeit der Zustandsänderungen</h3>
+              <p>Die Diagramme zeigen den Druck <em>p</em> in Abhängigkeit vom Volumen <em>V</em> für ein ideales Gas. Ordnen Sie jedem Diagramm eine Gleichung für die Arbeit am Gas zu. Wählen Sie jeweils die vereinfachte Gleichung. Drei Gleichungen passen zu keinem Diagramm.</p>
+            </div>
+            <form id="work-form">
+              <div class="card-grid">
+                ${[
+                { id: "isothermal", title: "Isotherm", description: "Bei konstanter Temperatur sinkt der Druck mit steigendem Volumen.", path: "M76 48 C91 96 132 126 206 137", area: "M76 160 V48 C91 96 132 126 206 137 V160 Z" },
+                { id: "isobaric", title: "Isobar", description: "Der Druck bleibt bei veränderlichem Volumen konstant.", path: "M76 96 H206", area: "M76 160 V96 H206 V160 Z" },
+                { id: "isochoric", title: "Isochor", description: "Das Volumen bleibt bei veränderlichem Druck konstant.", path: "M140 48 V137", area: "" }
+              ].map(({ id, title, description, path, area }) => `
+                <figure class="info-card process-sketch">
+                  <figcaption><h3>${title}</h3></figcaption>
+                  <svg viewBox="0 0 250 195" role="img" aria-label="${title}: ${description}">
+                    ${area ? `<path class="work-area" d="${area}"/>` : ""}
+                    <path class="axis" d="M42 25 V160 H225 M38 31 L42 25 L46 31 M219 156 L225 160 L219 164"/>
+                    <text x="25" y="30">p</text><text x="231" y="165">V</text>
+                    <path class="curve" d="${path}"/>
+                  </svg>
+                  <div class="work-target" data-target="${id}" data-title="${title}" tabindex="0" role="button" aria-label="Gleichung für ${title} zuordnen"></div>
+                </figure>`).join("")}
+              </div>
+              <div id="work-bank" class="work-bank" aria-label="Gleichungen">
+                <button class="work-block" type="button" draggable="true" data-answer="integral" aria-pressed="false" aria-label="W gleich minus Integral von V eins bis V zwei über p von V d V">
+                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><munderover><mo>∫</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></munderover><mi>p</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mi>d</mi><mi>V</mi></math>
+                </button>
+                <button class="work-block" type="button" draggable="true" data-answer="constant-pressure" data-copy-text="W = −p · ΔV" aria-pressed="false" aria-label="W gleich minus p mal Delta V">
+                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><mi>p</mi><mo>·</mo><mi>ΔV</mi></math>
+                </button>
+                <button class="work-block" type="button" draggable="true" data-answer="zero" data-copy-text="W = 0" aria-pressed="false" aria-label="W gleich null">
+                  <math display="block"><mi>W</mi><mo>=</mo><mn>0</mn></math>
+                </button>
+                <button class="work-block" type="button" draggable="true" data-answer="initial-volume" data-copy-text="W = −p₁ · V₁" aria-pressed="false" aria-label="W gleich minus p eins mal V eins">
+                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo>·</mo><msub><mi>V</mi><mn>1</mn></msub></math>
+                </button>
+                <button class="work-block" type="button" draggable="true" data-answer="final-volume" data-copy-text="W = p₂ · V₂" aria-pressed="false" aria-label="W gleich p zwei mal V zwei">
+                  <math display="block"><mi>W</mi><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><mo>·</mo><msub><mi>V</mi><mn>2</mn></msub></math>
+                </button>
+                <button class="work-block" type="button" draggable="true" data-answer="sum-states" data-copy-text="W = −(p₁ · V₁ + p₂ · V₂)" aria-pressed="false" aria-label="W gleich minus der Summe aus p eins mal V eins und p zwei mal V zwei">
+                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>·</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>·</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">)</mo></math>
+                </button>
+              </div>
+              <p id="work-selection-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="check-button">Prüfen</button>
+              <button type="button" class="copy-button" id="copy-work-diagrams">Diagramme kopieren</button>
+              <button type="button" class="back-button" id="reset-work">Zurücksetzen</button>
+              <p id="work-feedback" role="status" aria-live="polite"></p>
+              <p id="work-copy-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <h2>Wärme und Wärmekapazität</h2>
+            <p>Wärme ist Energie, die aufgrund eines Temperaturunterschieds übertragen wird. Für eine Masse <em>m</em>, deren Temperatur sich bei näherungsweise konstantem spezifischem Wärmekapazitätswert <em>c</em> ändert, gilt:</p>
+            <div class="formula">Q = m · c · ΔT</div>
+            <p>Dabei ist <em>ΔT = T<sub>Ende</sub> − T<sub>Anfang</sub></em>. Die spezifische Wärmekapazität <em>c</em> gibt an, wie viel Energie nötig ist, um ein Kilogramm eines Stoffes um ein Kelvin zu erwärmen. Ihre Einheit ist J/(kg·K).</p>
+            <p>Bei Gasen unterscheidet man die spezifische Wärmekapazität bei konstantem Druck <em>c<sub>p</sub></em> und bei konstantem Volumen <em>c<sub>v</sub></em>. Bei konstantem Volumen wird keine Volumenarbeit verrichtet; bei konstantem Druck dehnt sich das Gas beim Erwärmen aus und verrichtet zusätzlich Arbeit. Daher gilt für ein Gas <em>c<sub>p</sub> &gt; c<sub>v</sub></em>. Für ein ideales Gas gilt molar <em>C<sub>p</sub> − C<sub>v</sub> = R</em>, wobei <em>R</em> die universelle Gaskonstante ist.</p>
+
+            <h2>Adiabatische Zustandsänderung</h2>
+            <p>Bei einer adiabatischen Zustandsänderung wird keine Wärme mit der Umgebung ausgetauscht, also <em>Q = 0</em>. Eine solche Änderung kann beispielsweise durch gute Wärmedämmung oder durch eine sehr schnelle Zustandsänderung näherungsweise erreicht werden.</p>
+            <div class="formula">Q = 0 &nbsp; ⇒ &nbsp; ΔU = W<sub>am System</sub> = −W<sub>vom System</sub></div>
+            <p>Expandiert ein Gas adiabatisch, verrichtet es Arbeit und kühlt dabei ab. Wird es adiabatisch komprimiert, wird Arbeit an ihm verrichtet und es erwärmt sich.</p>
+          </article>
+        </section>`;
+      }
+
+      if (page.law === "second") {
+        return `<section class="detail-layout"><article class="panel">
+          <h2>Entropie und Richtung natürlicher Vorgänge</h2>
+          <p>Der zweite Hauptsatz ergänzt die Energieerhaltung: Er gibt an, in welche Richtung Vorgänge von selbst ablaufen. Wärme fließt beispielsweise spontan von einem wärmeren zu einem kälteren Körper, nicht umgekehrt.</p>
+          <p>Die Zustandsgröße <strong>Entropie</strong> <em>S</em> beschreibt, vereinfacht gesagt, wie viele mikroskopische Möglichkeiten zu einem Zustand passen. In einem abgeschlossenen System nimmt die Gesamtentropie bei natürlichen Vorgängen zu oder bleibt bei einem ideal reversiblen Vorgang konstant.</p>
+          <div class="formula">ΔS<sub>gesamt</sub> ≥ 0</div>
+          <p>Deshalb kann eine Wärmekraftmaschine Wärme nicht vollständig in Arbeit umwandeln: Ein Teil der Wärme muss an eine kältere Umgebung abgegeben werden. Reibung und andere irreversible Vorgänge erzeugen zusätzlich Entropie.</p>
+        </article></section>`;
+      }
+
+      return `<section class="detail-layout"><article class="panel">
+        <h2>Entropie am absoluten Nullpunkt</h2>
+        <p>Der dritte Hauptsatz besagt: Die Entropie eines idealen, vollkommen geordneten Kristalls geht bei Annäherung an den absoluten Nullpunkt gegen null.</p>
+        <div class="formula">lim<sub>T → 0 K</sub> S = 0</div>
+        <p>Am absoluten Nullpunkt (0 K) wäre die thermische Bewegung der Teilchen im klassischen Bild minimal. Er lässt sich jedoch durch eine endliche Anzahl physikalischer Schritte nicht exakt erreichen; man kann sich ihm nur annähern.</p>
+        <p>Der dritte Hauptsatz liefert außerdem einen Bezugspunkt, um absolute Entropien von Stoffen zu bestimmen.</p>
+      </article></section>`;
     }
 
     function experimentMarkup(page) {
@@ -1041,10 +1212,209 @@
       });
     }
 
+    function initWorkExercise() {
+      const form = document.querySelector("#work-form");
+      const feedback = document.querySelector("#work-feedback");
+      const selectionStatus = document.querySelector("#work-selection-status");
+      const bank = document.querySelector("#work-bank");
+      const blocks = Array.from(form.querySelectorAll(".work-block"));
+      const targets = Array.from(form.querySelectorAll(".work-target"));
+      const copyButton = document.querySelector("#copy-work-diagrams");
+      const copyStatus = document.querySelector("#work-copy-status");
+      let selected = null;
+      const answers = [
+        ["isothermal", "integral"],
+        ["isobaric", "constant-pressure"],
+        ["isochoric", "zero"]
+      ];
+
+      for (let i = blocks.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+      }
+      blocks.forEach(block => bank.appendChild(block));
+
+      function selectBlock(block) {
+        blocks.forEach(item => item.setAttribute("aria-pressed", String(item === block)));
+        selected = block;
+        selectionStatus.textContent = block ? "Gleichung ausgewählt. Wählen Sie ein Feld aus." : "";
+      }
+
+      function moveBlock(block, destination) {
+        const source = block.closest(".work-target");
+        if (source === destination || (destination === bank && block.parentElement === bank)) {
+          selectBlock(null);
+          return;
+        }
+        if (source) {
+          source.dataset.answer = "";
+          source.setAttribute("aria-label", `Gleichung für ${source.dataset.title} zuordnen`);
+        }
+        if (destination !== bank) {
+          const previous = destination.querySelector(".work-block");
+          if (previous) bank.appendChild(previous);
+          destination.dataset.answer = block.dataset.answer;
+          destination.setAttribute("aria-label", `${destination.dataset.title}: ${block.getAttribute("aria-label")}`);
+        }
+        destination.appendChild(block);
+        form.classList.remove("show-work-areas");
+        feedback.textContent = "";
+        selectBlock(null);
+        selectionStatus.textContent = destination === bank
+          ? "Gleichung zurückgelegt."
+          : `Gleichung für ${destination.dataset.title} zugeordnet.`;
+      }
+
+      blocks.forEach(block => {
+        block.addEventListener("click", event => {
+          event.stopPropagation();
+          selectBlock(selected === block ? null : block);
+        });
+        block.addEventListener("dragstart", event => {
+          selectBlock(block);
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", block.dataset.answer);
+        });
+      });
+
+      [...targets, bank].forEach(destination => {
+        destination.addEventListener("dragover", event => {
+          event.preventDefault();
+          destination.classList.add("drag-over");
+        });
+        destination.addEventListener("dragleave", () => destination.classList.remove("drag-over"));
+        destination.addEventListener("drop", event => {
+          event.preventDefault();
+          destination.classList.remove("drag-over");
+          const block = blocks.find(item => item.dataset.answer === event.dataTransfer.getData("text/plain"));
+          if (block) moveBlock(block, destination);
+        });
+      });
+
+      targets.forEach(target => {
+        function assignSelected() {
+          if (selected) moveBlock(selected, target);
+          else selectionStatus.textContent = "Wählen Sie zuerst eine Gleichung aus.";
+        }
+        target.addEventListener("click", assignSelected);
+        target.addEventListener("keydown", event => {
+          if (event.target === target && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            assignSelected();
+          }
+        });
+      });
+
+      document.querySelector("#reset-work").addEventListener("click", () => {
+        blocks.forEach(block => bank.appendChild(block));
+        targets.forEach(target => {
+          target.dataset.answer = "";
+          target.setAttribute("aria-label", `Gleichung für ${target.dataset.title} zuordnen`);
+          target.classList.remove("drag-over");
+        });
+        bank.classList.remove("drag-over");
+        form.classList.remove("show-work-areas");
+        feedback.textContent = "";
+        copyStatus.textContent = "";
+        selectBlock(null);
+        selectionStatus.textContent = "Die Zuordnungen wurden zurückgesetzt.";
+      });
+
+      copyButton.addEventListener("click", async () => {
+        copyStatus.textContent = "";
+        copyButton.disabled = true;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === "undefined") {
+            throw new Error("Die Bildzwischenablage ist in diesem Browser nicht verfügbar.");
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = 1500;
+          canvas.height = 590;
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Das Bild konnte nicht erstellt werden.");
+          context.fillStyle = "#fffefa";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          targets.forEach((target, index) => {
+            const svg = target.closest("figure").querySelector("svg");
+            const x = index * 500;
+            context.fillStyle = "#172b35";
+            context.font = "bold 28px sans-serif";
+            context.fillText(target.dataset.title, x + 36, 38);
+            context.save();
+            context.translate(x + 25, 55);
+            context.scale(1.8, 1.8);
+            const area = svg.querySelector(".work-area");
+            if (area && form.classList.contains("show-work-areas")) {
+              context.fillStyle = "#e27d4b";
+              context.globalAlpha = .4;
+              context.fill(new Path2D(area.getAttribute("d")));
+              context.globalAlpha = 1;
+            }
+            context.strokeStyle = "#62727a";
+            context.lineWidth = 2;
+            context.stroke(new Path2D(svg.querySelector(".axis").getAttribute("d")));
+            context.strokeStyle = "#245c4b";
+            context.lineWidth = 4;
+            context.lineCap = "round";
+            context.stroke(new Path2D(svg.querySelector(".curve").getAttribute("d")));
+            context.fillStyle = "#172b35";
+            svg.querySelectorAll("text").forEach(text => {
+              context.font = "16px Georgia, serif";
+              context.textAlign = text.getAttribute("text-anchor") === "middle" ? "center" : "start";
+              context.fillText(text.textContent, Number(text.getAttribute("x")), Number(text.getAttribute("y")));
+            });
+            context.restore();
+
+            context.fillStyle = "#172b35";
+            context.textAlign = "start";
+            context.font = "32px Georgia, serif";
+            if (target.dataset.answer === "integral") {
+              context.fillText("W = −", x + 36, 505);
+              context.font = "60px Georgia, serif";
+              context.fillText("∫", x + 130, 513);
+              context.font = "18px Georgia, serif";
+              context.fillText("V₂", x + 150, 471);
+              context.fillText("V₁", x + 150, 532);
+              context.font = "32px Georgia, serif";
+              context.fillText("p(V) dV", x + 180, 505);
+            } else if (target.dataset.answer) {
+              const block = target.querySelector(".work-block");
+              if (!block || !block.dataset.copyText) throw new Error("Die zugeordnete Gleichung konnte nicht kopiert werden.");
+              context.fillText(block.dataset.copyText, x + 36, 505, 428);
+            } else {
+              context.font = "24px sans-serif";
+              context.fillText("Keine Gleichung zugeordnet", x + 36, 505);
+            }
+          });
+          const image = new Promise((resolve, reject) => {
+            canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Das Bild konnte nicht erstellt werden.")), "image/png");
+          });
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": image })]);
+          copyStatus.textContent = "Der aktuelle Stand wurde als Bild kopiert und kann in Word eingefügt werden.";
+        } catch (error) {
+          console.error("Diagramme konnten nicht kopiert werden:", error);
+          copyStatus.textContent = "Kopieren fehlgeschlagen. Prüfen Sie die Zwischenablageberechtigung Ihres Browsers und versuchen Sie es erneut.";
+        } finally {
+          copyButton.disabled = false;
+        }
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const correct = answers.every(([name, expected]) =>
+          targets.find(target => target.dataset.target === name).dataset.answer === expected
+        );
+        form.classList.toggle("show-work-areas", correct);
+        feedback.textContent = correct
+          ? "Richtig! Die farbigen Flächen zeigen den Betrag der Arbeit bei der dargestellten Expansion. Bei konstantem Volumen ist die Fläche null und es wird keine Volumenarbeit verrichtet."
+          : "Noch nicht richtig. Überprüfen Sie alle drei Zuordnungen und versuchen Sie es erneut.";
+      });
+    }
+
     function renderDetail(id) {
       const page = pages[id];
       if (!page) return renderHome();
-      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : summaryMarkup();
+      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : page.type === "law" ? lawMarkup(page) : summaryMarkup();
       const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : `<section class="detail-intro"><h1>${page.title}</h1></section>`;
       app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
@@ -1057,6 +1427,7 @@
       if (page.type === "experiment") initExperiment(page);
       if (page.type === "cycle") initCycle();
       if (page.type === "summary") initSummary();
+      if (page.type === "law" && page.law === "first") initWorkExercise();
     }
     
     function setupTableCopy() {
