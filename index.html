@@ -237,6 +237,27 @@
     .task p {
       margin: 8px 0;
     }
+    .task math { font-size: 1.04em; white-space: nowrap; }
+    .subtasks {
+      counter-reset: subtask;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+    .subtasks li {
+      counter-increment: subtask;
+      display: grid;
+      grid-template-columns: 1.8rem minmax(0, 1fr);
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .subtasks li::before {
+      content: counter(subtask, lower-alpha) ")";
+      color: var(--green);
+      font-weight: 750;
+    }
+    .subtasks li > span { min-width: 0; }
     .relationship-row { border: 0; padding: 0; margin: 16px 0; }
     .relationship-row legend { font-weight: 700; margin-bottom: 8px; }
     .relationship-row label { display: inline-flex; align-items: center; gap: 8px; margin: 4px 20px 4px 0; }
@@ -962,15 +983,31 @@
         <h2 style="margin-top: 24px;">Übungsaufgaben</h2>
         <div class="task">
           <h3>1. Aufgabe</h3>
-          <p>Aufgabentext ergänzen.</p>
+          <p>Die Temperatur von <math><mn>1</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math> Luft wird von <math><mn>0</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> auf <math><mn>120</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> erhöht. Die Zustandsänderung kann als isobar angenommen werden. Bestimmen Sie das Volumen <math><mi>V</mi></math> nach der Zustandsänderung.</p>
         </div>
         <div class="task">
           <h3>2. Aufgabe</h3>
-          <p>Aufgabentext ergänzen.</p>
+          <p>Bestimmen Sie die Temperatur <math><mi>T</mi></math>, bei der ein Gas das doppelte Volumen einnimmt. Die Zustandsänderung kann als isobar angenommen werden. Die Anfangstemperatur beträgt <math><mn>15</mn><mo>°</mo><mi mathvariant="normal">C</mi></math>.</p>
         </div>
         <div class="task">
           <h3>3. Aufgabe</h3>
-          <p>Aufgabentext ergänzen.</p>
+          <p>Eine Druckflasche mit dem Innenvolumen <math><mi>V</mi><mo>=</mo><mn>50</mn><mspace width="0.2em"/><mtext>l</mtext></math> enthält Wasserstoff bei einem Druck von <math><mi>p</mi><mo>=</mo><mn>1,0</mn><mspace width="0.2em"/><mtext>MPa</mtext></math> und einer Temperatur von <math><mi>T</mi><mo>=</mo><mn>20</mn><mo>°</mo><mi mathvariant="normal">C</mi></math>. Mit der Druckflasche wird ein Wetterballon bei einem Außenluftdruck von <math><mn>980</mn><mspace width="0.2em"/><mtext>hPa</mtext></math> gefüllt, bis Druckausgleich herrscht. Die Zustandsänderung beim Füllen kann als isotherm angenommen werden. Die Ballonhülle übt keinen zusätzlichen Druck auf das Gas aus. Wasserstoff wird als ideales Gas betrachtet.</p>
+          <ol class="subtasks">
+            <li><span>Berechnen Sie die Masse und die Dichte des Wasserstoffs, der ursprünglich in der Druckflasche eingeschlossen ist.</span></li>
+            <li><span>Bestimmen Sie das Volumen des gefüllten Ballons und die Dichte des darin enthaltenen Wasserstoffs.</span></li>
+          </ol>
+        </div>
+        <div class="task">
+          <h3>4. Aufgabe</h3>
+          <p>Eine kugelförmige Luftblase steigt im Wasser auf. In einer Tiefe von <math><mi>h</mi><mo>=</mo><mn>20</mn><mspace width="0.2em"/><mtext>m</mtext></math> hat sie einen Durchmesser von <math><mn>1</mn><mspace width="0.2em"/><mtext>cm</mtext></math>. Bestimmen Sie den Durchmesser <math><mi>d</mi></math> kurz vor Erreichen der Oberfläche. Die Zustandsänderung kann als isotherm angenommen werden.</p>
+        </div>
+        <div class="task">
+          <h3>5. Aufgabe</h3>
+          <p>In einem Labor wird Stickstoff isotherm bei einer Temperatur von <math><mi>T</mi><mo>=</mo><mn>20,0</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> in eine Stahlflasche mit dem Volumen <math><mi>V</mi><mo>=</mo><mn>100</mn><mspace width="0.2em"/><mtext>l</mtext></math> gedrückt. Der Druck steigt von <math><mn>100</mn><mspace width="0.2em"/><mtext>kPa</mtext></math> auf <math><mn>22,1</mn><mspace width="0.2em"/><mtext>MPa</mtext></math>. Die Flasche ist bis zu einem Maximaldruck von <math><mn>28,0</mn><mspace width="0.2em"/><mtext>MPa</mtext></math> zugelassen.</p>
+          <ol class="subtasks">
+            <li><span>Berechnen Sie die maximal zulässige Temperatur, bei der die gefüllte Flasche gelagert werden darf.</span></li>
+            <li><span>Berechnen Sie die Masse des eingefüllten Stickstoffs.</span></li>
+          </ol>
         </div>
         </div>
       </div>`;
