@@ -19,24 +19,31 @@
       --mint: #e5eee7;
       --orange: #e27d4b;
       --blue: #477a91;
+      --formula-background: #f8f1e9;
+      --readout-background: #eff3ef;
+      --chart-grid: #e4e9e4;
+      --chart-axis: #708088;
       --shadow: 0 16px 40px rgb(23 43 53 / 8%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root.dark-mode {
-        --paper: #1a1a1a;
-        --surface: #2d2d2d;
-        --ink: #f0f0f0;
-        --muted: #a0a0a0;
-        --line: #404040;
-        --green: #4a9d6f;
-        --green-dark: #6bbf8f;
-        --mint: #3a5a4a;
-        --orange: #ff9d6f;
-        --blue: #6b9fb5;
-        --shadow: 0 16px 40px rgb(0 0 0 / 50%);
-      }
+    :root.dark-mode {
+      color-scheme: dark;
+      --paper: #1a1a1a;
+      --surface: #2d2d2d;
+      --ink: #f0f0f0;
+      --muted: #b6b6b6;
+      --line: #555;
+      --green: #6bbf8f;
+      --green-dark: #9bd6b2;
+      --mint: #304b3d;
+      --orange: #ff9d6f;
+      --blue: #8dbbd0;
+      --formula-background: #493b32;
+      --readout-background: #37433b;
+      --chart-grid: #59615d;
+      --chart-axis: #b6b6b6;
+      --shadow: 0 16px 40px rgb(0 0 0 / 50%);
     }
 
     * { box-sizing: border-box; }
@@ -190,12 +197,13 @@
       margin: 18px 0;
       border-left: 3px solid var(--orange);
       border-radius: 0 9px 9px 0;
-      background: #f8f1e9;
+      background: var(--formula-background);
       padding: 13px 15px;
       font-family: Georgia, serif;
       font-size: 1.2rem;
       text-align: center;
     }
+    .entropy-formula mn { font-family: Arial, sans-serif; font-variant-numeric: lining-nums; }
     em, .formula-variable { font-family: Georgia, serif; font-style: normal; }
     .note { color: var(--muted); font-size: .94rem; }
     .lab-controls { display: grid; gap: 18px; margin: 22px 0; }
@@ -204,19 +212,26 @@
     .control-row input { width: 100%; accent-color: var(--green); }
     output { color: var(--green-dark); font-variant-numeric: tabular-nums; font-weight: 750; text-align: right; }
     .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .readout { border-radius: 11px; background: #eff3ef; padding: 13px; }
+    .readout { border-radius: 11px; background: var(--readout-background); padding: 13px; }
     .readout span { display: block; color: var(--muted); font-size: .77rem; }
     .readout strong { display: block; margin-top: 3px; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
     .gas-canvas-wrap { overflow: hidden; border-radius: 13px; background: #f0f3ef; }
     #gas-canvas { display: block; width: 100%; height: 310px; }
+    #entropy-canvas { display: block; width: 100%; aspect-ratio: 12 / 5; }
+    .entropy-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .entropy-controls button:disabled { opacity: .55; cursor: default; }
+    .entropy-count { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 250px; }
+    .entropy-count input { flex: 1; min-width: 100px; accent-color: var(--green); }
+    .entropy-readouts { grid-template-columns: repeat(2, 1fr); }
+    .entropy-readouts .readout { background: var(--mint); }
     .chart-wrap { overflow-x: auto; }
     .chart-svg { display: block; width: 100%; min-width: 440px; height: auto; }
-    .chart-svg text { fill: #62727a; font: 13px ui-sans-serif, system-ui, sans-serif; }
-    .chart-svg .axis-title { fill: #172b35; font-size: 14px; font-weight: 700; }
-    .chart-svg .grid { stroke: #e4e9e4; stroke-width: 1; }
-    .chart-svg .axis { stroke: #708088; stroke-width: 1.5; }
-    .chart-svg .curve { fill: none; stroke: #245c4b; stroke-width: 4; stroke-linecap: round; }
-    .chart-svg .marker { fill: #e27d4b; stroke: white; stroke-width: 3; }
+    .chart-svg text { fill: var(--muted); font: 13px ui-sans-serif, system-ui, sans-serif; }
+    .chart-svg .axis-title { fill: var(--ink); font-size: 14px; font-weight: 700; }
+    .chart-svg .grid { stroke: var(--chart-grid); stroke-width: 1; }
+    .chart-svg .axis { stroke: var(--chart-axis); stroke-width: 1.5; }
+    .chart-svg .curve { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+    .chart-svg .marker { fill: var(--orange); }
     .process-sketch { margin: 0; padding: 16px; }
     .info-card.process-sketch + .info-card.process-sketch { margin-top: 0; }
     .process-sketch svg { display: block; width: 100%; height: auto; }
@@ -297,6 +312,9 @@
     .relationship-row label { display: inline-flex; align-items: center; gap: 8px; margin: 4px 20px 4px 0; }
     .relationship-row input { accent-color: var(--green); }
     .relationship-row math { font-size: 1.2rem; }
+    .process-assignment { display: grid; gap: 12px; }
+    .process-assignment label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(145px, 190px); align-items: center; gap: 12px; }
+    .process-assignment select { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -426,7 +444,19 @@
     .check-button:hover {
       background: var(--green-dark);
     }
-    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    :root.dark-mode .copy-button,
+    :root.dark-mode .check-button,
+    :root.dark-mode .brand-mark { color: #172b35; }
+    :root.dark-mode .statement-block { background: var(--surface); }
+    :root.dark-mode .statement-block.correct-placement { background: #304b3d; }
+    :root.dark-mode .statement-block.incorrect-placement { background: #493b32; }
+    :root.dark-mode .chart-svg path[fill="#e5eee7"] { fill: var(--mint); stroke: var(--green); }
+    :root.dark-mode .chart-svg path[stroke="#e27d4b"] { stroke: var(--orange); }
+    :root.dark-mode .chart-svg path[stroke="#477a91"] { stroke: var(--blue); }
+    :root.dark-mode .card-art svg[aria-label*="Diagramm"] text { fill: var(--ink); }
+    :root.dark-mode .card-art svg[aria-label*="Diagramm"] path[stroke="#66777b"] { stroke: var(--muted); }
+    :root.dark-mode .card-art svg[aria-label*="Diagramm"] polygon { fill: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 15px; }
     footer.container { border-top: 1px solid var(--line); padding-top: 27px; padding-bottom: 28px; }
     .footer-section { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 13px 15px; }
     .footer-section summary { cursor: pointer; color: var(--green-dark); font-weight: 750; }
@@ -450,6 +480,7 @@
       .control-row input { grid-column: 1 / -1; grid-row: 2; }
       .control-row output { grid-column: 2; grid-row: 1; }
       .readouts { grid-template-columns: 1fr; }
+      .process-assignment label { grid-template-columns: 1fr; gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -625,8 +656,12 @@
         type: "gas"
       },
       zusammenfassung: {
-        title: "Zusammenfassung und Übungen",
+        title: "Zusammenfassung und Übungsaufgaben",
         type: "summary"
+      },
+      "hauptsaetze-uebungen": {
+        title: "Übungsaufgaben",
+        type: "law-exercises"
       },
       "erster-hauptsatz": {
         tag: "Hauptsätze der Thermodynamik",
@@ -693,16 +728,19 @@
             ${card("amontons", "Isochore Zustandsänderung", "2. Gesetz von Gay-Lussac / Amontons:<br>Wie Erwärmung den Druck bei festem Volumen verändert.", "Druck · Temperatur", "amontons")}
           </div>
           <a class="card card-summary" href="#zusammenfassung">
-            <div class="card-copy"><h3>Zusammenfassung und Übungen</h3></div>
+            <div class="card-copy"><h3>Zusammenfassung und Übungsaufgaben</h3></div>
           </a>
         </section>
         <section aria-labelledby="laws-heading">
           <div class="section-heading"><div><h2 id="laws-heading">Hauptsätze der Thermodynamik</h2></div></div>
           <div class="card-grid">
             <a class="card" href="#erster-hauptsatz"><div class="card-copy"><span class="card-tag">Energieerhaltung</span><h3>1. Hauptsatz</h3><p>Innere Energie, Wärme und Arbeit.</p></div></a>
-            <a class="card" href="#zweiter-hauptsatz"><div class="card-copy"><span class="card-tag">Entropie</span><h3>2. Hauptsatz</h3><p>Richtung natürlicher Vorgänge und Grenzen der Wärmeumwandlung.</p></div></a>
-            <a class="card" href="#dritter-hauptsatz"><div class="card-copy"><span class="card-tag">Absoluter Nullpunkt</span><h3>3. Hauptsatz</h3><p>Entropie und Verhalten eines Systems nahe 0 K.</p></div></a>
+            <a class="card" href="#zweiter-hauptsatz"><div class="card-copy"><span class="card-tag">Entropie</span><h3>2. Hauptsatz</h3><p>Entropie und Richtung natürlicher Vorgänge.</p></div></a>
+            <a class="card" href="#dritter-hauptsatz"><div class="card-copy"><span class="card-tag">Absoluter Nullpunkt</span><h3>3. Hauptsatz</h3><p>Verhalten eines Systems nahe 0 K.</p></div></a>
           </div>
+          <a class="card card-summary" href="#hauptsaetze-uebungen">
+            <div class="card-copy"><h3>Übungsaufgaben</h3></div>
+          </a>
         </section>
         <section aria-labelledby="cycles-heading">
           <div class="section-heading"><div><p class="eyebrow"></p><h2 id="cycles-heading">Kreisprozesse</h2></div><p></p></div>
@@ -726,12 +764,13 @@
               <li><span class="formula-variable">W</span> ist positiv, wenn Arbeit am Gas verrichtet wird und sein Volumen kleiner wird (Kompression).</li>
               <li><span class="formula-variable">W</span> ist negativ, wenn das Gas Arbeit an der Umgebung verrichtet und sein Volumen größer wird (Expansion).</li>
             </ul>
-
+          </article>
+          <article class="panel">
             <h2>Innere Energie <em>U</em></h2>
             <p>Bei einem idealen Gas ist die innere Energie <em>U</em> die ungeordnete Bewegungsenergie seiner Teilchen und hängt nur von der Temperatur ab. Der 1. Hauptsatz <em>ΔU = Q + W</em> beschreibt, wie diese sich ändern kann. Das Gas kann Wärme aufnehmen oder abgeben. Bei einer Kompression wird Arbeit am Gas verrichtet. Bei einer Expansion verrichtet das Gas Arbeit an der Umgebung. Die Summe aus Wärme und Arbeit bestimmt, ob sich die innere Energie und damit die Temperatur des Gases ändern. Wenn sich Wärme und Arbeit genau ausgleichen, bleibt die Temperatur gleich.</p>
             <div class="task">
               <h3>📋 Aufgabe 1: Änderung der inneren Energie der Zustandsänderungen</h3>
-              <p>Leiten Sie für ein ideales Gas mithilfe des 1. Hauptsatzes die Gleichungen für die Änderung der inneren Energie <em>ΔU</em> her. Ordnen Sie jeder Zustandsänderung die passende vereinfachte Gleichung für die Wärme zu. Drei Gleichungen passen zu keiner Zustandsänderung.</p>
+              <p>Leiten Sie für ein ideales Gas mithilfe des 1. Hauptsatzes die Gleichungen für die Änderung der inneren Energie <em>ΔU</em> her. Ordnen Sie jeder Zustandsänderung die passende vereinfachte Gleichung für die innere Energie zu. Drei Gleichungen passen zu keiner Zustandsänderung.</p>
             </div>
             <form id="energy-form" class="matching-exercise">
               <div class="card-grid">
@@ -775,6 +814,8 @@
               <p class="matching-feedback" role="status" aria-live="polite"></p>
               <p class="matching-copy-status" role="status" aria-live="polite"></p>
             </form>
+          </article>
+          <article class="panel">
             <h2>Volumenarbeit <em>W</em></h2>
             <div class="task">
               <h3>📋 Aufgabe 2: Volumenarbeit herleiten und im Diagramm deuten</h3>
@@ -844,7 +885,8 @@
               <p id="work-feedback" role="status" aria-live="polite"></p>
               <p id="work-copy-status" role="status" aria-live="polite"></p>
             </form>
-
+          </article>
+          <article class="panel">
             <h2>Wärme <em>Q</em></h2>
             <p>Wärme ist Energie, die aufgrund eines Temperaturunterschieds übertragen wird. Für eine Masse <em>m</em>, deren Temperatur sich bei näherungsweise konstantem spezifischem Wärmekapazitätswert <em>c</em> ändert, gilt:</p>
             <div class="formula">Q = m · c · ΔT</div>
@@ -852,7 +894,7 @@
             <p>Bei Feststoffen und Flüssigkeiten wird <em>c</em> oft näherungsweise als konstant angenommen, da sich diese Stoffe beim Erwärmen nur wenig ausdehnen. Bei Gasen unterscheidet man die spezifische Wärmekapazität bei konstantem Druck (isobar) <em>c<sub>p</sub></em> und bei konstantem Volumen (isochor) <em>c<sub>v</sub></em>.</p>
             <div class="task">
               <h3>📋 Aufgabe 4: Wärme der Zustandsänderungen</h3>
-              <p>Bestimmen Sie mithilfe des 1. Hauptsatzes und der Ergebnisse aus den vorherigen Aufgaben die Gleichungen für die Wärme <em>Q</em>. Ordnen Sie jeder Zustandsänderung die passende vereinfachte Gleichung zu. Drei Gleichungen passen zu keiner Zustandsänderung.</p>
+              <p>Bestimmen Sie mithilfe des 1. Hauptsatzes und der Ergebnisse aus den vorherigen Aufgaben die Gleichungen für die Wärme <em>Q</em>. Ordnen Sie jeder Zustandsänderung die passende vereinfachte Gleichung für die Wärme zu. Drei Gleichungen passen zu keiner Zustandsänderung.</p>
             </div>
             <form id="heat-form" class="matching-exercise">
               <div class="card-grid">
@@ -896,6 +938,8 @@
               <p class="matching-feedback" role="status" aria-live="polite"></p>
               <p class="matching-copy-status" role="status" aria-live="polite"></p>
             </form>
+          </article>
+          <article class="panel">
             <h2>Adiabatische Zustandsänderung</h2>
             <p>Neben isothermen, isochoren und isobaren Zustandsänderungen gibt es eine vierte grundlegende Zustandsänderung: die adiabatische Zustandsänderung.</p>
             <p>Bei einer adiabatischen Zustandsänderung wird keine Wärme mit der Umgebung ausgetauscht. Eine solche Änderung kann beispielsweise durch gute Wärmedämmung oder durch eine sehr schnelle Zustandsänderung näherungsweise erreicht werden.</p>
@@ -912,7 +956,7 @@
             </div>
             <div class="task">
               <h3>📋 Aufgabe 5: Gleichungen adiabatischer Zustandsänderungen</h3>
-              <p>Ordnen Sie jeder gesuchten Größe die passende Gleichung zu.</p>
+              <p>Ordnen Sie jeder gesuchten Größe die passende vereinfachte Gleichung zu. Drei Gleichungen passen zu keiner Größe.</p>
             </div>
             <form id="adiabatic-form" class="matching-exercise">
               <div class="card-grid">
@@ -956,7 +1000,8 @@
               <p class="matching-feedback" role="status" aria-live="polite"></p>
               <p class="matching-copy-status" role="status" aria-live="polite"></p>
             </form>
-
+          </article>
+          <article class="panel">
             <h2>Geschwindigkeiten von Zustandsänderungen</h2>
             <p>Die Geschwindigkeit einer Zustandsänderung bestimmt, wie stark ein Wärmeaustausch mit der Umgebung möglich ist.</p>
             <div class="card-grid">
@@ -981,18 +1026,47 @@
         return `<section class="detail-layout"><article class="panel">
           <h2>Entropie und Richtung natürlicher Vorgänge</h2>
           <p>Der zweite Hauptsatz ergänzt die Energieerhaltung: Er gibt an, in welche Richtung Vorgänge von selbst ablaufen. Wärme fließt beispielsweise spontan von einem wärmeren zu einem kälteren Körper, nicht umgekehrt.</p>
-          <p>Die Zustandsgröße <strong>Entropie</strong> <em>S</em> beschreibt, vereinfacht gesagt, wie viele mikroskopische Möglichkeiten zu einem Zustand passen. In einem abgeschlossenen System nimmt die Gesamtentropie bei natürlichen Vorgängen zu oder bleibt bei einem ideal reversiblen Vorgang konstant.</p>
-          <div class="formula">ΔS<sub>gesamt</sub> ≥ 0</div>
-          <p>Deshalb kann eine Wärmekraftmaschine Wärme nicht vollständig in Arbeit umwandeln: Ein Teil der Wärme muss an eine kältere Umgebung abgegeben werden. Reibung und andere irreversible Vorgänge erzeugen zusätzlich Entropie.</p>
+          <p>Die Zustandsgröße <strong>Entropie</strong> <em>S</em> gibt vereinfacht an, wie ungeordnet die Teilchen und ihre Energie verteilt sind. Je größer die Entropie, desto größer ist diese Unordnung. Genauer bedeutet eine größere Entropie, dass mehr mikroskopische Möglichkeiten zu einem Zustand passen (mehr Möglichkeiten für Unordnung als für Ordnung). In einem abgeschlossenen System nimmt die Gesamtentropie bei natürlichen Vorgängen zu oder bleibt konstant.</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S größer oder gleich null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>≥</mo><mn>0</mn></math></div>
+        </article>
+        <article class="panel">
+          <h2>Darstellung der Entropieänderung</h2>
+          <p>Zu Beginn sind zwei Gase durch eine Wand getrennt. Das Gas auf der linken Seite hat eine höhere Temperatur als das Gas auf der rechten Seite. Daher haben die Teilchen auf der linken Seite eine höhere mittlere kinetische Energie. Die Farbe zeigt die Bewegungsenergie eines Teilchens: Blau steht für eine geringe und Orange für eine hohe Bewegungsenergie. Die Prozentwerte zeigen, wie sich die gesamte Bewegungsenergie auf die beiden Seiten verteilt. Beim Ändern der Teilchenzahl beginnt die Simulation erneut.</p>
+          <div class="task">
+            <h3>📋 1. Aufgabe: Entropieänderung</h3>
+            <p>Öffnen Sie die Trennwand und beobachten Sie die Teilchen. Beschreiben Sie, wie sich die Entropie ändert. Wiederholen Sie den Versuch mit unterschiedlichen Teilchenzahlen und vergleichen Sie die Verteilungen und ihre Schwankungen. Überlegen Sie, welchen Einfluss die Teilchenzahl auf die Anzahl möglicher Anordnungen und die Wahrscheinlichkeit einer spontanen Rückkehr zum Anfangszustand hat.</p>
+          </div>
+          <div class="gas-canvas-wrap"><canvas id="entropy-canvas" width="720" height="300" aria-label="Modell von Gasteilchen in zwei Behälterhälften. Die Farbe zeigt die Geschwindigkeit der Teilchen.">Ihr Browser unterstützt keine Canvas Animation.</canvas></div>
+          <div class="entropy-controls">
+            <button type="button" class="back-button" id="entropy-open">Trennwand öffnen</button>
+            <button type="button" class="back-button" id="entropy-reset">Zurücksetzen</button>
+            <div class="entropy-count">
+              <label for="entropy-count">Teilchen pro Seite</label>
+              <input id="entropy-count" type="range" min="0" max="3" step="1" value="0" aria-valuetext="60 Teilchen pro Seite">
+              <output id="entropy-count-output" for="entropy-count">60</output>
+            </div>
+          </div>
+          <div class="readouts entropy-readouts">
+            <div class="readout"><span>Linke Hälfte</span><strong id="entropy-left"></strong></div>
+            <div class="readout"><span>Rechte Hälfte</span><strong id="entropy-right"></strong></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Zustandsänderungen: reversibel und irreversibel</h2>
+          <p>Eine <strong>reversible Zustandsänderung</strong> ist ein idealisiertes Modell. Sie lässt sich so umkehren, dass sowohl das System als auch seine Umgebung wieder ihren ursprünglichen Zustand erreichen. Dabei wird keine Entropie erzeugt. Die Gesamtentropie von System und Umgebung bleibt konstant.</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S gleich null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>=</mo><mn>0</mn></math></div>
+          <p>Eine <strong>irreversible Zustandsänderung</strong> lässt sich nicht auf diese Weise vollständig rückgängig machen. Dabei wird Entropie erzeugt und die Gesamtentropie von System und Umgebung nimmt zu. Beispiele sind Zustandsänderungen durch Reibung, die Vermischung von Gasen und der Wärmefluss zwischen Körpern unterschiedlicher Temperatur.</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S größer als null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>&gt;</mo><mn>0</mn></math></div>
+          <p>Reale Zustandsänderungen sind stets irreversibel. Manche Vorgänge können einer reversiblen Zustandsänderung jedoch nahekommen. Reversible Zustandsänderungen dienen als idealer Grenzfall, um beispielsweise die maximal mögliche Arbeit oder den höchstmöglichen Wirkungsgrad einer realen Zustandsänderung zu beurteilen.</p>
         </article></section>`;
       }
 
       return `<section class="detail-layout"><article class="panel">
         <h2>Entropie am absoluten Nullpunkt</h2>
-        <p>Der dritte Hauptsatz besagt: Die Entropie eines idealen, vollkommen geordneten Kristalls geht bei Annäherung an den absoluten Nullpunkt gegen null.</p>
-        <div class="formula">lim<sub>T → 0 K</sub> S = 0</div>
-        <p>Am absoluten Nullpunkt (0 K) wäre die thermische Bewegung der Teilchen im klassischen Bild minimal. Er lässt sich jedoch durch eine endliche Anzahl physikalischer Schritte nicht exakt erreichen; man kann sich ihm nur annähern.</p>
-        <p>Der dritte Hauptsatz liefert außerdem einen Bezugspunkt, um absolute Entropien von Stoffen zu bestimmen.</p>
+        <p>Der dritte Hauptsatz beschreibt die Entropie bei sehr tiefen Temperaturen. Bei einem idealen, vollkommen geordneten Kristall nähert sich die Entropie <em>S</em> dem Wert null, wenn sich die Temperatur <em>T</em> dem absoluten Nullpunkt nähert.</p>
+        <div class="formula entropy-formula"><math display="block" aria-label="Der Grenzwert der Entropie S für T gegen null Kelvin ist null"><munder><mi mathvariant="normal">lim</mi><mrow><mi>T</mi><mo>→</mo><mn>0</mn><mspace width="0.2em"/><mtext>K</mtext></mrow></munder><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>=</mo><mn>0</mn></math></div>
+        <p>Der absolute Nullpunkt liegt bei <math><mn>0</mn><mspace width="0.2em"/><mtext>K</mtext></math>. Im klassischen Bild ist dort die thermische Bewegung der Teilchen minimal. Der absolute Nullpunkt lässt sich durch eine endliche Anzahl physikalischer Schritte nicht erreichen. Man kann sich ihm nur annähern.</p>
+        <p>Der dritte Hauptsatz liefert einen Bezugspunkt, mit dem sich absolute Entropien von Stoffen bestimmen lassen.</p>
       </article></section>`;
     }
 
@@ -1140,12 +1214,12 @@
           <h2>Modell eines idealen Gases</h2>
           <div class="gas-canvas-wrap"><canvas id="gas-canvas" aria-label="Animiertes Modell von Gasteilchen in einem Behälter">Dein Browser unterstützt keine Canvas-Animation.</canvas></div>
           <div class="lab-controls">
-            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="3000" step="10" value="300"></div>
-            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="10"></div>
-            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="250" step="2" value="36"></div>
+            <div class="control-row"><label for="gas-temp">Temperatur</label><input id="gas-temp" type="range" min="100" max="3000" step="10" value="1550"></div>
+            <div class="control-row"><label for="gas-volume">Volumen</label><input id="gas-volume" type="range" min="5" max="20" step="0.5" value="12.5"></div>
+            <div class="control-row"><label for="gas-particles">Stoffmenge</label><input id="gas-particles" type="range" min="10" max="250" step="2" value="130"></div>
           </div>
           <div class="readouts">
-            <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">100 kPa</strong></div>
+            <div class="readout"><span>Relativer Druck</span><strong id="gas-pressure">–</strong></div>
           </div>
         </div>
         <aside>
@@ -1178,6 +1252,7 @@
       
       <button class="check-button" id="check-sorting-btn">Lösung prüfen</button>
       <button class="copy-button" id="copy-sorting-btn">📋 Tabelle kopieren</button>
+      <p id="copy-sorting-status" role="status" aria-live="polite"></p>
       
       <div class="task">
         <h3>📋 Aufgabe 2: Größentabelle zur Wiederholung</h3>
@@ -1234,6 +1309,7 @@
       </table>
       
       <button class="copy-button" id="copy-table-btn">📋 Tabelle kopieren</button>
+      <p id="copy-table-status" role="status" aria-live="polite"></p>
       `;
     }
 
@@ -1270,6 +1346,66 @@
           <div class="info-card"><p class="eyebrow">Die vier Schritte</p><ol class="process-list">${page.phases.map(phase => `<li>${phase}</li>`).join("")}</ol></div>
         </aside>
       </section>`;
+    }
+
+    function lawExercisesMarkup() {
+      return `<div class="panel">
+        <div class="task">
+          <h3>1. Aufgabe</h3>
+          <p>Ein Gas nimmt <math><mn>500</mn><mspace width="0.2em"/><mtext>J</mtext></math> Wärme auf. Gleichzeitig verrichtet es <math><mn>200</mn><mspace width="0.2em"/><mtext>J</mtext></math> Arbeit an der Umgebung. Berechnen Sie die Änderung seiner inneren Energie.</p>
+        </div>
+        <div class="task">
+          <h3>2. Aufgabe</h3>
+          <p>Ein warmer und ein kalter Körper werden in einem ansonsten abgeschlossenen System miteinander in Kontakt gebracht. Beschreiben Sie, in welche Richtung Wärme fließt und wie sich die Gesamtentropie verändert.</p>
+        </div>
+        <div class="task">
+          <h3>3. Aufgabe</h3>
+          <p>Ordnen Sie die Vorgänge näherungsweise einer isochoren, isothermen, isobaren oder adiabatischen Zustandsänderung zu.</p>
+        </div>
+        <form id="process-assignment-form">
+        <div class="process-assignment">
+          ${[
+            "Die Luft in einem verschlossenen, starren Fahrradreifen erwärmt sich in der Sonne.",
+            "Eine verschlossene Spritze wird sehr langsam zusammengedrückt. Dabei liegt sie in einem Wasserbad mit gleichbleibender Temperatur.",
+            "Beim schnellen Aufpumpen eines Fahrradreifens wird Luft in der Pumpe zusammengedrückt. Dabei bleibt kaum Zeit für Wärmeaustausch.",
+            "Ein leicht beweglicher Kolben schließt Gas in einem Zylinder ein. Das Gas wird langsam erwärmt und hebt den Kolben gegen einen gleichbleibenden Außendruck.",
+            "Die Luft in einer fest verschlossenen, starren Flasche kühlt im Kühlschrank ab.",
+            "Ein dünner, luftgefüllter Beutel wird erwärmt und dehnt sich bei näherungsweise konstantem Außendruck aus.",
+            "Ein Taucher lässt einen flexiblen, luftgefüllten Beutel langsam aufsteigen. Das Wasser hält die Temperatur der eingeschlossenen Luft annähernd konstant.",
+            "Luft in einer gut wärmegedämmten Spritze dehnt sich schnell aus, wenn der Kolben zurückgezogen wird."
+          ].map((text, index) => `<label><span>${text}</span><select name="alltag-${index + 1}"><option value="">Bitte auswählen</option><option value="isochor">Isochor</option><option value="isotherm">Isotherm</option><option value="isobar">Isobar</option><option value="adiabatisch">Adiabatisch</option></select></label>`).join("")}
+        </div>
+        <button type="submit" class="check-button">Prüfen</button>
+        <p id="process-assignment-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <div class="task">
+          <h3>4. Aufgabe</h3>
+          <p></p>
+        </div>
+        <div class="task">
+          <h3>5. Aufgabe</h3>
+          <p></p>
+        </div>
+      </div>`;
+    }
+
+    function initProcessAssignment() {
+      const form = document.querySelector("#process-assignment-form");
+      const feedback = document.querySelector("#process-assignment-feedback");
+      const answers = ["isochor", "isotherm", "adiabatisch", "isobar", "isochor", "isobar", "isotherm", "adiabatisch"];
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const values = answers.map((_, index) => form.elements[`alltag-${index + 1}`].value);
+        if (values.some(value => !value)) {
+          feedback.textContent = "Bitte ordnen Sie alle Vorgänge zu.";
+        } else if (values.every((value, index) => value === answers[index])) {
+          feedback.textContent = "Richtig! Alle Vorgänge sind passend zugeordnet.";
+        } else {
+          feedback.textContent = "Noch nicht richtig. Überprüfen Sie Ihre Zuordnungen und versuchen Sie es erneut.";
+        }
+      });
+      form.addEventListener("change", () => { feedback.textContent = ""; });
     }
 
     function summaryMarkup() {
@@ -1381,6 +1517,24 @@
       });
     }
 
+    const copyFeedback = new WeakMap();
+
+    function clearCopyFeedback(button) {
+      const feedback = copyFeedback.get(button);
+      if (!feedback) return;
+      clearTimeout(feedback.timer);
+      button.textContent = feedback.original;
+      copyFeedback.delete(button);
+    }
+
+    function showCopyFeedback(button) {
+      clearCopyFeedback(button);
+      const original = button.textContent;
+      button.textContent = "✓ Kopiert!";
+      const timer = setTimeout(() => clearCopyFeedback(button), 2000);
+      copyFeedback.set(button, { original, timer });
+    }
+
     function initWorkExercise() {
       const form = document.querySelector("#work-form");
       const feedback = document.querySelector("#work-feedback");
@@ -1490,6 +1644,7 @@
       });
 
       copyButton.addEventListener("click", async () => {
+        clearCopyFeedback(copyButton);
         copyStatus.textContent = "";
         copyButton.disabled = true;
         try {
@@ -1559,6 +1714,7 @@
             canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Das Bild konnte nicht erstellt werden.")), "image/png");
           });
           await navigator.clipboard.write([new ClipboardItem({ "image/png": image })]);
+          showCopyFeedback(copyButton);
           copyStatus.textContent = "Der aktuelle Stand wurde als Bild kopiert und kann in Word eingefügt werden.";
         } catch (error) {
           console.error("Diagramme konnten nicht kopiert werden:", error);
@@ -1690,6 +1846,7 @@
       });
 
       copyButton.addEventListener("click", async () => {
+        clearCopyFeedback(copyButton);
         copyStatus.textContent = "";
         copyButton.disabled = true;
         try {
@@ -1708,10 +1865,10 @@
           });
           const html = `<table border="1" cellpadding="8" cellspacing="0"><thead><tr><th>Zustandsänderung</th><th>Gleichung</th></tr></thead><tbody>${rows.map(([state, equation]) => `<tr><td>${state}</td><td>${equation}</td></tr>`).join("")}</tbody></table>`;
           const text = [["Zustandsänderung", "Gleichung"], ...rows].map(row => row.join("\t")).join("\n");
-          const item = new ClipboardItem({
+          const clipboardData = {
             "text/html": new Blob([html], { type: "text/html" }),
             "text/plain": new Blob([text], { type: "text/plain" })
-          });
+          };
           if (formId === "adiabatic-form") {
             const canvas = document.createElement("canvas");
             canvas.width = 1500;
@@ -1752,13 +1909,12 @@
             context.fillText("ΔU = W", 36, 430);
             context.fillText("W = −∫ p(V) dV", 36, 480);
 
-            const image = new Promise((resolve, reject) => {
+            clipboardData["image/png"] = new Promise((resolve, reject) => {
               canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Das Bild konnte nicht erstellt werden.")), "image/png");
             });
-            await navigator.clipboard.write([item, new ClipboardItem({ "image/png": image })]);
-          } else {
-            await navigator.clipboard.write([item]);
           }
+          await navigator.clipboard.write([new ClipboardItem(clipboardData)]);
+          showCopyFeedback(copyButton);
           copyStatus.textContent = "Die Lösungstabelle wurde in die Zwischenablage kopiert.";
         } catch (error) {
           console.error("Die Lösungstabelle konnte nicht kopiert werden:", error);
@@ -1772,7 +1928,7 @@
     function renderDetail(id) {
       const page = pages[id];
       if (!page) return renderHome();
-      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : page.type === "law" ? lawMarkup(page) : summaryMarkup();
+      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : page.type === "law" ? lawMarkup(page) : page.type === "law-exercises" ? lawExercisesMarkup() : summaryMarkup();
       const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : `<section class="detail-intro"><h1>${page.title}</h1></section>`;
       app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
@@ -1785,6 +1941,8 @@
       if (page.type === "experiment") initExperiment(page);
       if (page.type === "cycle") initCycle();
       if (page.type === "summary") initSummary();
+      if (page.type === "law-exercises") initProcessAssignment();
+      if (page.type === "law" && page.law === "second") initEntropySimulation();
       if (page.type === "law" && page.law === "first") {
         initWorkExercise();
         initMatchingExercise(
@@ -1810,12 +1968,18 @@
     
     function setupTableCopy() {
       const btn = document.querySelector("#copy-table-btn");
+      const status = document.querySelector("#copy-table-status");
       
       if (!btn) return;
       
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
+        clearCopyFeedback(btn);
+        status.textContent = "";
         const table = document.querySelector("table");
-        if (!table) return;
+        if (!table) {
+          status.textContent = "Die Tabelle konnte nicht gefunden werden.";
+          return;
+        }
         
         // Generate HTML table for Word compatibility
         let html = '<table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse;">';
@@ -1835,21 +1999,32 @@
         html += "</table>";
         
         // Create blob and copy to clipboard
-        const blob = new Blob([html], { type: "text/html" });
-        const data = new ClipboardItem({ "text/html": blob });
-        navigator.clipboard.write([data]).then(() => {
-          const original = btn.textContent;
-          btn.textContent = "✓ Kopiert!";
-          setTimeout(() => { btn.textContent = original; }, 2000);
-        });
+        btn.disabled = true;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === "undefined") {
+            throw new Error("Die Tabellenzwischenablage ist in diesem Browser nicht verfügbar.");
+          }
+          const blob = new Blob([html], { type: "text/html" });
+          const data = new ClipboardItem({ "text/html": blob });
+          await navigator.clipboard.write([data]);
+          showCopyFeedback(btn);
+        } catch (error) {
+          console.error("Die Tabelle konnte nicht kopiert werden:", error);
+          status.textContent = "Kopieren fehlgeschlagen. Prüfen Sie die Zwischenablageberechtigung Ihres Browsers und versuchen Sie es erneut.";
+        } finally {
+          btn.disabled = false;
+        }
       });
     }
 
     function setupSortingCopy() {
       const btn = document.querySelector("#copy-sorting-btn");
+      const status = document.querySelector("#copy-sorting-status");
       if (!btn) return;
       
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
+        clearCopyFeedback(btn);
+        status.textContent = "";
         // Get only statement blocks from the sorting columns (not the center column)
         const correctCol = document.querySelector('.sorting-column[data-column="correct"]');
         const incorrectCol = document.querySelector('.sorting-column[data-column="incorrect"]');
@@ -1859,7 +2034,10 @@
         
         const totalBlocks = correctBlocks.length + incorrectBlocks.length;
         
-        if (totalBlocks === 0) return;
+        if (totalBlocks === 0) {
+          status.textContent = "Ordnen Sie zuerst mindestens eine Aussage zu.";
+          return;
+        }
         
         // Generate table with assigned statements only
         let html = '<table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse;"><tr><th style="border: 1px solid black; padding: 8px;">Aussage</th><th style="border: 1px solid black; padding: 8px;">Kategorie</th></tr>';
@@ -1879,13 +2057,21 @@
         html += "</table>";
         
         // Copy to clipboard
-        const blob = new Blob([html], { type: "text/html" });
-        const data = new ClipboardItem({ "text/html": blob });
-        navigator.clipboard.write([data]).then(() => {
-          const original = btn.textContent;
-          btn.textContent = "✓ Kopiert!";
-          setTimeout(() => { btn.textContent = original; }, 2000);
-        });
+        btn.disabled = true;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === "undefined") {
+            throw new Error("Die Tabellenzwischenablage ist in diesem Browser nicht verfügbar.");
+          }
+          const blob = new Blob([html], { type: "text/html" });
+          const data = new ClipboardItem({ "text/html": blob });
+          await navigator.clipboard.write([data]);
+          showCopyFeedback(btn);
+        } catch (error) {
+          console.error("Die Tabelle konnte nicht kopiert werden:", error);
+          status.textContent = "Kopieren fehlgeschlagen. Prüfen Sie die Zwischenablageberechtigung Ihres Browsers und versuchen Sie es erneut.";
+        } finally {
+          btn.disabled = false;
+        }
       });
     }
 
@@ -2160,6 +2346,168 @@
       update();
     }
 
+    function initEntropySimulation() {
+      const canvas = document.querySelector("#entropy-canvas");
+      const context = canvas.getContext("2d");
+      const openButton = document.querySelector("#entropy-open");
+      const countInput = document.querySelector("#entropy-count");
+      const countOutput = document.querySelector("#entropy-count-output");
+      const leftReadout = document.querySelector("#entropy-left");
+      const rightReadout = document.querySelector("#entropy-right");
+      const bounds = { left: 20, right: 700, top: 20, bottom: 280, middle: 360 };
+      const counts = [60, 120, 240, 580];
+      const cellSize = 16, cellColumns = Math.ceil(720 / cellSize);
+      const cellHeads = new Int32Array(cellColumns * Math.ceil(300 / cellSize));
+      let radius = 2.5;
+      let particles = [];
+      let nextParticle = new Int32Array(0);
+      let opened = false;
+      let previous = 0;
+
+      function resize() {
+        const width = canvas.getBoundingClientRect().width;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(width * 300 / 720 * dpr));
+        context.setTransform(canvas.width / 720, 0, 0, canvas.height / 300, 0, 0);
+      }
+
+      function reset() {
+        cancelAnimationFrame(animationFrame);
+        opened = false;
+        previous = 0;
+        openButton.disabled = false;
+        const index = Number(countInput.value);
+        const count = counts[index];
+        radius = index === 0 ? 5 : 2.5 * .75 ** (index - 1);
+        countOutput.value = count;
+        countInput.setAttribute("aria-valuetext", `${count} Teilchen pro Seite`);
+        const columns = Math.ceil(Math.sqrt(count * 340 / 260));
+        const rows = Math.ceil(count / columns);
+        particles = [];
+        nextParticle = new Int32Array(count * 2);
+        for (let side = 0; side < 2; side++) {
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * 2 * Math.PI;
+            const speed = side === 0 ? 150 + Math.random() * 70 : 25 + Math.random() * 25;
+            particles.push({
+              side,
+              x: bounds.left + side * 340 + (i % columns + .5) * 340 / columns,
+              y: bounds.top + (Math.floor(i / columns) + .5) * 260 / rows,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed
+            });
+          }
+        }
+        draw();
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      function contain(particle) {
+        const left = !opened && particle.side === 1 ? bounds.middle : bounds.left;
+        const right = !opened && particle.side === 0 ? bounds.middle : bounds.right;
+        if (particle.x < left + radius) { particle.x = left + radius; particle.vx = Math.abs(particle.vx); }
+        if (particle.x > right - radius) { particle.x = right - radius; particle.vx = -Math.abs(particle.vx); }
+        if (particle.y < bounds.top + radius) { particle.y = bounds.top + radius; particle.vy = Math.abs(particle.vy); }
+        if (particle.y > bounds.bottom - radius) { particle.y = bounds.bottom - radius; particle.vy = -Math.abs(particle.vy); }
+      }
+
+      function step(dt) {
+        for (const particle of particles) {
+          particle.x += particle.vx * dt;
+          particle.y += particle.vy * dt;
+          contain(particle);
+        }
+        cellHeads.fill(-1);
+        for (let i = 0; i < particles.length; i++) {
+          const b = particles[i];
+          const cellX = Math.floor(b.x / cellSize), cellY = Math.floor(b.y / cellSize);
+          for (let y = Math.max(0, cellY - 1); y <= cellY + 1; y++) {
+            for (let x = Math.max(0, cellX - 1); x <= Math.min(cellColumns - 1, cellX + 1); x++) {
+              for (let j = cellHeads[y * cellColumns + x]; j !== -1; j = nextParticle[j]) {
+                const a = particles[j];
+                if (!opened && a.side !== b.side) continue;
+                const dx = b.x - a.x, dy = b.y - a.y;
+                const distanceSquared = dx * dx + dy * dy;
+                if (distanceSquared > 0 && distanceSquared < 4 * radius * radius) {
+                  const distance = Math.sqrt(distanceSquared);
+                  const nx = dx / distance, ny = dy / distance;
+                  const relative = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+                  if (relative > 0) {
+                    a.vx -= relative * nx; a.vy -= relative * ny;
+                    b.vx += relative * nx; b.vy += relative * ny;
+                  }
+                  const overlap = (2 * radius - distance) / 2;
+                  a.x -= nx * overlap; a.y -= ny * overlap;
+                  b.x += nx * overlap; b.y += ny * overlap;
+                }
+              }
+            }
+          }
+          const key = cellY * cellColumns + cellX;
+          nextParticle[i] = cellHeads[key];
+          cellHeads[key] = i;
+        }
+        particles.forEach(contain);
+      }
+
+      function draw() {
+        context.clearRect(0, 0, 720, 300);
+        context.fillStyle = "#fffefa";
+        context.fillRect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top);
+        context.strokeStyle = "#245c4b";
+        context.lineWidth = 3;
+        context.strokeRect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top);
+        if (!opened) {
+          context.beginPath();
+          context.moveTo(bounds.middle, bounds.top);
+          context.lineTo(bounds.middle, bounds.bottom);
+          context.stroke();
+        }
+        let leftCount = 0, leftEnergy = 0, totalEnergy = 0;
+        for (const particle of particles) {
+          const energy = particle.vx ** 2 + particle.vy ** 2;
+          totalEnergy += energy;
+          if (particle.x < bounds.middle) {
+            leftCount++;
+            leftEnergy += energy;
+          }
+          const warmth = Math.min(1, Math.sqrt(energy) / 200);
+          const red = Math.round(71 + warmth * (226 - 71));
+          const green = Math.round(122 + warmth * (125 - 122));
+          const blue = Math.round(145 + warmth * (75 - 145));
+          context.fillStyle = `rgb(${red}, ${green}, ${blue})`;
+          context.beginPath();
+          context.arc(particle.x, particle.y, radius, 0, 2 * Math.PI);
+          context.fill();
+        }
+        const leftPercent = Math.round(100 * leftEnergy / totalEnergy);
+        leftReadout.textContent = `${leftCount} Teilchen · ${leftPercent} % der Energie`;
+        rightReadout.textContent = `${particles.length - leftCount} Teilchen · ${100 - leftPercent} % der Energie`;
+      }
+
+      function animate(timestamp) {
+        const elapsed = Math.min((timestamp - (previous || timestamp)) / 1000, .05);
+        previous = timestamp;
+        const maxSpeed = Math.max(...particles.map(particle => Math.hypot(particle.vx, particle.vy)));
+        const steps = Math.max(1, Math.ceil(elapsed / Math.min(1 / 240, radius / maxSpeed)));
+        for (let i = 0; i < steps; i++) step(elapsed / steps);
+        draw();
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      openButton.addEventListener("click", () => {
+        opened = true;
+        openButton.disabled = true;
+      });
+      document.querySelector("#entropy-reset").addEventListener("click", reset);
+      countInput.addEventListener("input", reset);
+      resize();
+      canvasResizeHandler = resize;
+      window.addEventListener("resize", canvasResizeHandler);
+      reset();
+    }
+
     function initGasSimulation() {
       const canvas = document.querySelector("#gas-canvas");
       const context = canvas.getContext("2d");
@@ -2268,7 +2616,7 @@
       const vol = Number(volumeInput.value);
       const fraction = vol / 20;
       const initialBoxW = Math.max(100, (width - 52) * fraction);
-      const initialBox = { x: (initialBoxW - initialBoxW) / 2, y: 25, w: initialBoxW, h: height - 50 };
+      const initialBox = { x: (width - initialBoxW) / 2, y: 25, w: initialBoxW, h: height - 50 };
       const initialCount = Number(particlesInput.value);
       for (let i = 0; i < initialCount; i++) {
         particles.push({
