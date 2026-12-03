@@ -126,6 +126,7 @@
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 36px 0 18px; }
     .section-heading p { max-width: 400px; margin: 0; color: var(--muted); }
     .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .card-grid.stirling-transition-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -226,12 +227,23 @@
     .entropy-readouts .readout { background: var(--mint); }
     .chart-wrap { overflow-x: auto; }
     .chart-svg { display: block; width: 100%; min-width: 440px; height: auto; }
+    .video-wrap { width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; overflow: hidden; border-radius: 13px; background: var(--readout-background); }
+    .video-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
     .chart-svg text { fill: var(--muted); font: 13px ui-sans-serif, system-ui, sans-serif; }
     .chart-svg .axis-title { fill: var(--ink); font-size: 14px; font-weight: 700; }
     .chart-svg .grid { stroke: var(--chart-grid); stroke-width: 1; }
     .chart-svg .axis { stroke: var(--chart-axis); stroke-width: 1.5; }
     .chart-svg .curve { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
     .chart-svg .marker { fill: var(--orange); }
+    .chart-svg .stirling-flow-directions { display: none; }
+    .chart-svg.show-stirling-flows .stirling-flow-directions { display: inline; }
+    .chart-svg.show-stirling-flows .cycle-work-area { fill: var(--orange); fill-opacity: .24; }
+    .chart-svg .cycle-work-label { display: none; fill: var(--ink); font-size: 14px; font-weight: 700; }
+    .chart-svg.show-stirling-flows .cycle-work-label { display: inline; }
+    .chart-svg .flow-heat { fill: none; stroke: var(--orange); stroke-width: 2.5; }
+    .chart-svg .flow-work { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+    .chart-svg .flow-heat-label { fill: var(--orange); font-size: 13px; font-weight: 700; }
+    .chart-svg .flow-work-label { fill: var(--blue); font-size: 13px; font-weight: 700; }
     .process-sketch { margin: 0; padding: 16px; }
     .info-card.process-sketch + .info-card.process-sketch { margin-top: 0; }
     .process-sketch svg { display: block; width: 100%; height: auto; }
@@ -240,6 +252,21 @@
     .process-sketch .work-area { display: none; fill: var(--orange); opacity: .4; }
     .show-work-areas .work-area { display: inline; }
     .process-sketch text { fill: var(--ink); font: 16px Georgia, serif; }
+    .adiabatic-chart { margin: 20px 0; }
+    .adiabatic-chart svg { display: block; width: 100%; max-width: 676px; height: auto; }
+    .adiabatic-chart .axis { fill: none; stroke: var(--muted); stroke-width: 1; }
+    .adiabatic-chart .curve { fill: none; stroke: var(--green); stroke-width: 2; }
+    .adiabatic-chart .isotherm { stroke: var(--orange); stroke-dasharray: 4 3; }
+    .adiabatic-chart text { fill: var(--ink); font: 9px ui-sans-serif, system-ui, sans-serif; }
+    .adiabatic-chart .axis-label { font-family: Georgia, serif; }
+    .adiabatic-chart .starting-point { fill: var(--ink); }
+    .adiabatic-chart .control-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; max-width: 676px; }
+    .adiabatic-chart .control-row label { white-space: nowrap; }
+    .adiabatic-chart .control-row input, .adiabatic-chart .control-row output { grid-column: auto; grid-row: auto; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0; }
+    .chart-legend span::before { content: ""; display: inline-block; width: 24px; margin: 0 7px 4px 0; border-top: 3px solid var(--green); }
+    .chart-legend .isotherm-label::before { border-color: var(--orange); border-top-style: dashed; }
+    .stirling-transition-targets > .info-card + .info-card { margin-top: 0; }
     .matching-target-card + .matching-target-card { margin-top: 0; }
     .work-bank { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: center; }
     .work-block {
@@ -251,6 +278,7 @@
       cursor: pointer;
     }
     .work-block { cursor: grab; }
+    .work-block.isothermal-work, .work-block.adiabatic-work { max-width: 100%; overflow-x: auto; }
     .work-block[aria-pressed="true"] { border-color: var(--green); outline: 2px solid var(--green); }
     .work-block:focus-visible, .work-target:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     .work-target { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; padding: 8px; border: 2px dashed var(--line); border-radius: 8px; cursor: pointer; }
@@ -261,6 +289,8 @@
     }
     .process-list { padding-left: 1.2rem; }
     .process-list li { margin: 7px 0; }
+    .process-equation { white-space: nowrap; }
+    #stirling-transition-form .matching-feedback { white-space: pre-line; }
     .cycle-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; color: var(--muted); font-size: .88rem; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--green); }
     .legend-dot.hot { background: var(--orange); }
@@ -481,6 +511,7 @@
       .control-row output { grid-column: 2; grid-row: 1; }
       .readouts { grid-template-columns: 1fr; }
       .process-assignment label { grid-template-columns: 1fr; gap: 6px; }
+      .adiabatic-chart .control-row { font-size: .85rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -639,14 +670,18 @@
         <text x="177" y="194" fill="#62727a" font-size="14">T</text><text x="22" y="102" fill="#62727a" font-size="14">V</text>
       </svg>`,
       carnot: `<svg viewBox="0 0 360 210" role="img" aria-label="Schematisches Druck-Volumen-Diagramm eines Carnot-Kreisprozesses">
-        <path d="M56 165H316M56 165V32" fill="none" stroke="#66777b" stroke-width="2"/>
-        <path d="M96 62C135 65 193 82 256 106C271 116 278 132 278 150C235 146 181 131 120 111C103 101 96 84 96 62Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/>
-        <text x="174" y="195" fill="#62727a" font-size="14">Volumen V</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+        <defs><marker id="carnot-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><polygon points="0 0, 10 3, 0 6" fill="#66777b" /></marker></defs>
+        <path d="M60 165H315" fill="none" stroke="#66777b" stroke-width="2" marker-end="url(#carnot-arrowhead)"/>
+        <path d="M60 165V30" fill="none" stroke="#66777b" stroke-width="2" marker-end="url(#carnot-arrowhead)"/>
+        <path d="M115 50.6 L121 56 L127 61 L133 65.5 L139 69.7 L145 73.5 L151 77 L157 80.3 L163 83.3 L169 86.1 L175 88.7 L181 91.2 L187 93.5 L195 98.2 L203 102.4 L211 106.2 L219 109.7 L227 112.8 L235 115.7 L243 118.3 L251 120.7 L259 122.9 L267 125 L275 126.9 L283 128.6 L274 127.5 L265 126.2 L256 124.9 L247 123.4 L238 121.9 L229 120.2 L220 118.4 L211 116.5 L202 114.4 L193 112.1 L184 109.6 L175 106.8 L170 104 L165 101 L160 97.7 L155 94.2 L150 90.3 L145 86.1 L140 81.5 L135 76.5 L130 71 L125 64.9 L120 58.1 Z" transform="translate(-11.5 7.9)" fill="var(--mint)" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>
+        <text x="177" y="194" fill="#62727a" font-size="14">V</text><text x="22" y="102" fill="#62727a" font-size="14">p</text>
       </svg>`,
       stirling: `<svg viewBox="0 0 360 210" role="img" aria-label="Schematisches Druck-Volumen-Diagramm eines Stirling-Kreisprozesses">
-        <path d="M56 165H316M56 165V32" fill="none" stroke="#66777b" stroke-width="2"/>
-        <path d="M97 57C143 59 203 77 259 99L259 144C211 139 148 121 97 103Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/>
-        <text x="174" y="195" fill="#62727a" font-size="14">Volumen V</text><text x="22" y="45" fill="#62727a" font-size="14">p</text>
+        <defs><marker id="stirling-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><polygon points="0 0, 10 3, 0 6" fill="#66777b" /></marker></defs>
+        <path d="M60 165H315" fill="none" stroke="#66777b" stroke-width="2" marker-end="url(#stirling-arrowhead)"/>
+        <path d="M60 165V30" fill="none" stroke="#66777b" stroke-width="2" marker-end="url(#stirling-arrowhead)"/>
+        <path d="M140 55.8 L153.8 67.9 L167.5 77.6 L181.3 85.6 L195 92.2 L208.8 97.8 L222.5 102.6 L236.3 106.8 L250 110.4 L263.8 113.6 L277.5 116.5 L291.3 119 L305 121.3 L305 138 L291.3 136.5 L277.5 135 L263.8 133.2 L250 131.2 L236.3 128.9 L222.5 126.4 L208.8 123.4 L195 119.9 L181.3 115.8 L167.5 110.9 L153.8 104.9 L140 97.4 Z" transform="translate(-35 0.6)" fill="var(--mint)" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>
+        <text x="177" y="194" fill="#62727a" font-size="14">V</text><text x="22" y="102" fill="#62727a" font-size="14">p</text>
       </svg>`
     };
 
@@ -700,12 +735,22 @@
         xLabel: "ϑ in °C", yLabel: "V in l", infosection: "Jacques Charles erkannte, dass sich ein Gas bei konstantem Druck proportional zur Temperatur ausdehnt. Diese Entdeckung erklärte, warum Heißluftballons aufsteigen – warme Luft hat ein größeres Volumen und ist daher leichter. Das Gesetz zeigt, dass Temperatur und Volumen eng miteinander verbunden sind und hilft uns zu verstehen, wie Gase in der Natur und in technischen Anwendungen funktionieren."
       },
       carnot: {
-        tag: "Kreisprozess", title: "Der Carnot-Prozess", lead: "Sadi Carnot beschrieb 1824 den idealen Kreisprozess, der die höchstmögliche Effizienz einer Wärmekraftmaschine zwischen zwei Temperaturen vorgibt.",
-        type: "cycle", cycle: "carnot", scientist: "Sadi Carnot · 1824", equation: "η = 1 − T<sub>kalt</sub> / T<sub>heiß</sub>", description: "Der reversible Carnot-Prozess besteht aus zwei isothermen und zwei adiabatischen Zustandsänderungen. Die Wärme wird bei der heißen Temperatur aufgenommen und bei der kalten abgegeben.", phases: ["Isotherme Expansion bei T<sub>heiß</sub>: Wärme wird aufgenommen.", "Adiabatische Expansion: Das Gas verrichtet Arbeit und kühlt ab.", "Isotherme Kompression bei T<sub>kalt</sub>: Wärme wird abgegeben.", "Adiabatische Kompression: Das Gas erwärmt sich wieder."]
+        tag: "Theoretisches Modell", title: "Der Carnot-Prozess", lead: "Sadi Carnot beschrieb 1824 den idealen Kreisprozess, der die höchstmögliche Effizienz einer Wärmekraftmaschine zwischen zwei Temperaturen vorgibt.",
+        type: "cycle", cycle: "carnot", scientist: "Sadi Carnot · 1824", description: "Sadi Carnot untersuchte, wie Dampfmaschinen Wärme in Arbeit umwandeln. 1824 veröffentlichte er seine Überlegungen zur Leistungsfähigkeit von Wärmekraftmaschinen. Er betrachtete einen idealen Kreisprozess, um die Grenzen der Energieumwandlung zu verstehen. Der Carnotprozess dient bis heute als Vergleichsmaßstab für Wärmekraftmaschinen. Er besteht aus zwei isothermen und zwei adiabatischen Zustandsänderungen. Dabei wird Wärme bei der heißen Temperatur aufgenommen und bei der kalten Temperatur abgegeben. Im Unterschied zum Stirlingprozess nutzt der Carnotprozess keinen Regenerator. Anstelle der beiden isochoren Schritte mit Wärmespeicherung treten zwei adiabatische Schritte ohne Wärmeaustausch.", phases: [
+          "1 → 2, isotherm: Das Gas expandiert bei <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math>, nimmt Wärme <math><msub><mi>Q</mi><mn>12</mn></msub></math> auf und verrichtet Arbeit an der Umgebung (<math><msub><mi>Q</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>12</mn></msub></math>).",
+          "2 → 3, adiabatisch: Das Gas expandiert ohne Wärmeaustausch und verrichtet Arbeit an der Umgebung. Dabei kühlt es von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> auf <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> ab <span class='process-equation'>(<math><msub><mi>Q</mi><mn>23</mn></msub><mo>=</mo><mn>0</mn></math>)</span>.",
+          "3 → 4, isotherm: Das Gas wird bei <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> zusammengedrückt. Die Umgebung verrichtet Arbeit am Gas und das Gas gibt Wärme ab <span class='process-equation'>(<math><msub><mi>Q</mi><mn>34</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>34</mn></msub></math>)</span>.",
+          "4 → 1, adiabatisch: Die Umgebung verrichtet ohne Wärmeaustausch Arbeit am Gas. Dabei erwärmt es sich von <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> auf <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> (<math><msub><mi>Q</mi><mn>41</mn></msub><mo>=</mo><mn>0</mn></math>)."
+        ]
       },
       stirling: {
-        tag: "Kreisprozess", title: "Der Stirling-Prozess", lead: "Der Stirlingmotor nutzt einen geschlossenen Gasraum und einen Regenerator, der Wärme zwischenspeichert. Robert Stirling ließ den Motor 1816 patentieren.",
-        type: "cycle", cycle: "stirling", scientist: "Robert Stirling · 1816", equation: "η<sub>ideal</sub> = 1 − T<sub>kalt</sub> / T<sub>heiß</sub>", description: "Der ideale Stirling-Prozess besteht aus zwei isothermen und zwei isochoren Zustandsänderungen. Ein perfekter Regenerator speichert Wärme zwischen und gibt sie im nächsten Schritt zurück. Im Idealfall erreicht er damit den Carnot-Wirkungsgrad.", phases: ["Isotherme Expansion bei T<sub>heiß</sub>: Wärme wird zugeführt.", "Isochore Abkühlung: Der Regenerator nimmt Wärme auf.", "Isotherme Kompression bei T<sub>kalt</sub>: Wärme wird abgeführt.", "Isochore Erwärmung: Der Regenerator gibt Wärme zurück."]
+        tag: "Praktische Anwendung", title: "Der Stirling-Kreisprozess", lead: "Der Stirlingmotor nutzt einen geschlossenen Gasraum und einen Regenerator, der Wärme zwischenspeichert. Robert Stirling ließ den Motor 1816 patentieren.",
+        type: "cycle", cycle: "stirling", scientist: "Robert Stirling · 1816", description: "Der Stirlingmotor wandelt Wärme in mechanische Arbeit um. In einem geschlossenen Arbeitsgasraum wird Gas zwischen einer warmen und einer kalten Seite bewegt. Beim Erwärmen dehnt sich das Gas aus und bewegt den Arbeitskolben. Beim Abkühlen zieht es sich zusammen. Ein Regenerator ist ein Wärmespeicher im Motor. Er nimmt Wärme vom Gas auf, wenn es abkühlt, und gibt sie beim nächsten Erwärmen wieder an das Gas ab. Das ideale Modell des Stirlingmotors veranschaulicht, wie Wärmeübertragung und Gasbewegung zusammenwirken.", phases: [
+          "1 → 2, isotherm: Das Gas expandiert bei gleichbleibender Temperatur <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> und drückt den Arbeitskolben nach außen. Es nimmt Wärme <math><msub><mi>Q</mi><mn>12</mn></msub></math> auf und verrichtet Arbeit <math><msub><mi>W</mi><mn>12</mn></msub></math> an der Umgebung (<math><msub><mi>Q</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>12</mn></msub></math>).",
+          "2 → 3, isochor: Das Gas kühlt bei gleichbleibendem Volumen von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> auf <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> ab. Es gibt Wärme <math><msub><mi>Q</mi><mn>23</mn></msub></math> an den Regenerator ab. Da sich das Volumen nicht ändert, wird keine Arbeit verrichtet (<math><msub><mi>W</mi><mn>23</mn></msub><mo>=</mo><mn>0</mn></math>, bei idealer Wärmespeicherung <math><mrow><mo stretchy='false'>|</mo><msub><mi>Q</mi><mn>23</mn></msub><mo stretchy='false'>|</mo></mrow><mo>=</mo><mrow><mo stretchy='false'>|</mo><msub><mi>Q</mi><mn>41</mn></msub><mo stretchy='false'>|</mo></mrow></math>).",
+          "3 → 4, isotherm: Das Gas wird bei gleichbleibender Temperatur <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> zusammengedrückt. Die Umgebung verrichtet Arbeit <math><msub><mi>W</mi><mn>34</mn></msub></math> am Gas. Dabei gibt das Gas Wärme <math><msub><mi>Q</mi><mn>34</mn></msub></math> an die kalte Umgebung ab (<math><msub><mi>Q</mi><mn>34</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>34</mn></msub></math>).",
+          "4 → 1, isochor: Das Gas wird bei gleichbleibendem Volumen von <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> auf <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> erwärmt. Der Regenerator gibt Wärme <math><msub><mi>Q</mi><mn>41</mn></msub></math> an das Gas zurück. Da sich das Volumen nicht ändert, wird keine Arbeit verrichtet (<math><msub><mi>W</mi><mn>41</mn></msub><mo>=</mo><mn>0</mn></math>, bei idealer Wärmespeicherung <math><mrow><mo stretchy='false'>|</mo><msub><mi>Q</mi><mn>41</mn></msub><mo stretchy='false'>|</mo></mrow><mo>=</mo><mrow><mo stretchy='false'>|</mo><msub><mi>Q</mi><mn>23</mn></msub><mo stretchy='false'>|</mo></mrow></math>)."
+        ]
       }
     };
 
@@ -713,7 +758,7 @@
       const heading = featured ? "h2" : "h3";
       return `<a class="card${featured ? " card-featured" : ""}" href="#${id}">
         <div class="card-art">${artwork[image]}</div>
-        <div class="card-copy"><span class="card-tag">${tag}</span><${heading}>${title}</${heading}><p>${copy}</p></div>
+        <div class="card-copy">${tag ? `<span class="card-tag">${tag}</span>` : ""}<${heading}>${title}</${heading}><p>${copy}</p></div>
       </a>`;
     }
 
@@ -745,8 +790,8 @@
         <section aria-labelledby="cycles-heading">
           <div class="section-heading"><div><p class="eyebrow"></p><h2 id="cycles-heading">Kreisprozesse</h2></div><p></p></div>
           <div class="card-grid">
-            ${card("carnot", "Carnot-Prozess", "Der ideale Maßstab für die Effizienz einer Wärmekraftmaschine.", "2 Isothermen · 2 Adiabaten", "carnot")}
-            ${card("stirling", "Stirling-Prozess", "Ein Motorprinzip mit Regenerator und isochoren Zustandsänderungen.", "2 Isothermen · 2 Isochoren", "stirling")}
+            ${card("stirling", "Stirling-Kreisprozess", "Ein Motorprinzip von Robert Stirling.", "Praktische Anwendung", "stirling")}
+            ${card("carnot", "Carnot-Kreisprozess", "Ein idealer Kreisprozess von Sadi Carnot.", "Theoretisches Modell", "carnot")}
           </div>
         </section>`;
     }
@@ -859,8 +904,8 @@
                 </figure>`).join("")}
               </div>
               <div id="work-bank" class="work-bank" aria-label="Gleichungen">
-                <button class="work-block" type="button" draggable="true" data-answer="integral" aria-pressed="false" aria-label="W gleich minus Integral von V eins bis V zwei über p von V d V">
-                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><munderover><mo>∫</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></munderover><mi>p</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mi>d</mi><mi>V</mi></math>
+                <button class="work-block isothermal-work" type="button" draggable="true" data-answer="isothermal-work" data-copy-text="W = p · V · ln(V₁/V₂) = n · R · T · ln(V₁/V₂)" aria-pressed="false" aria-label="W gleich p mal V mal natürlicher Logarithmus von V eins durch V zwei gleich n mal R mal T mal natürlicher Logarithmus von V eins durch V zwei">
+                  <math display="block"><mi>W</mi><mo>=</mo><mi>p</mi><mo>·</mo><mi>V</mi><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><mi>T</mi><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow></math>
                 </button>
                 <button class="work-block" type="button" draggable="true" data-answer="constant-pressure" data-copy-text="W = −p · ΔV" aria-pressed="false" aria-label="W gleich minus p mal Delta V">
                   <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><mi>p</mi><mo>·</mo><mi>ΔV</mi></math>
@@ -944,19 +989,35 @@
             <p>Neben isothermen, isochoren und isobaren Zustandsänderungen gibt es eine vierte grundlegende Zustandsänderung: die adiabatische Zustandsänderung.</p>
             <p>Bei einer adiabatischen Zustandsänderung wird keine Wärme mit der Umgebung ausgetauscht. Eine solche Änderung kann beispielsweise durch gute Wärmedämmung oder durch eine sehr schnelle Zustandsänderung näherungsweise erreicht werden.</p>
             <p>Expandiert ein Gas adiabatisch, verrichtet es Arbeit und kühlt dabei ab. Wird es adiabatisch komprimiert, wird Arbeit an ihm verrichtet und es erwärmt sich.</p>
-            <div class="card-grid">
-              <figure class="info-card process-sketch">
-                <figcaption><h3>Adiabatisch</h3></figcaption>
-                <svg viewBox="0 0 250 195" role="img" aria-label="Druck-Volumen-Diagramm einer adiabatischen Zustandsänderung">
-                  <path class="axis" d="M42 25 V160 H225 M38 31 L42 25 L46 31 M219 156 L225 160 L219 164"/>
-                  <text x="25" y="30">p</text><text x="231" y="165">V</text>
-                  <path class="curve" d="M76 48 C84 112 112 132 206 137"/>
-                </svg>
-              </figure>
-            </div>
+            <figure class="info-card adiabatic-chart">
+              <figcaption><h3>Adiabatisch</h3></figcaption>
+              <p>Beide Kurven gehen durch denselben Ausgangszustand (<span aria-hidden="true">●</span> <em>p<sub>1</sub></em> und <em>V<sub>1</sub></em>). Die Achsen zeigen den Druck <em>p<sub>2</sub></em> und das Volumen <em>V<sub>2</sub></em> jeweils im Verhältnis zum Ausgangswert. Der Adiabatenexponent ist <math><mi>κ</mi><mo>=</mo><mfrac><msub><mi>c</mi><mi>p</mi></msub><msub><mi>c</mi><mi>v</mi></msub></mfrac></math>.</p>
+              <div class="control-row">
+                <label for="adiabatic-kappa">Adiabatenexponent <math><mi>κ</mi></math></label>
+                <input id="adiabatic-kappa" type="range" min="1" max="2" step="0.01" value="1.4">
+                <output id="adiabatic-kappa-output" for="adiabatic-kappa">1,40</output>
+              </div>
+              <svg id="adiabatic-chart" viewBox="0 0 250 195" role="img" aria-labelledby="adiabatic-chart-title adiabatic-chart-description">
+                <title id="adiabatic-chart-title">Vergleich von Isotherme und Adiabate</title>
+                <desc id="adiabatic-chart-description">Die Kurven zeigen den relativen Druck in Abhängigkeit vom relativen Volumen und treffen sich im Ausgangszustand bei 1 und 1.</desc>
+                <path class="axis" d="M42 15 V160 H225 M38 21 L42 15 L46 21 M219 156 L225 160 L219 164 M70.8 160 V163 M142.8 160 V163 M214.8 160 V163 M39 115 H42 M39 70 H42 M39 25 H42"/>
+                <text class="axis-label" x="9" y="20">p₂/p₁</text><text class="axis-label" x="217" y="179">V₂/V₁</text>
+                <text x="68" y="174">1</text><text x="140" y="174">2</text><text x="212" y="174">3</text>
+                <text x="30" y="118">1</text><text x="30" y="73">2</text><text x="30" y="28">3</text>
+                <path class="curve adiabatic"/>
+                <path class="curve isotherm"/>
+                <circle class="starting-point" cx="70.8" cy="115" r="2.5"/>
+              </svg>
+              <div class="chart-legend">
+                <span>Adiabatisch: <math><mi>p</mi><mo>·</mo><msup><mi>V</mi><mi>κ</mi></msup><mo>=</mo><mtext>konst.</mtext></math></span>
+                <span class="isotherm-label">Isotherm: <em>p · V = konst.</em></span>
+              </div>
+              <p>Das Diagramm zeigt, wie sich der Druck bei einer Änderung des Volumens entwickelt. Bei gleichem Ausgangszustand sinkt der Druck bei einer adiabatischen Expansion für <math><mi>κ</mi><mo>&gt;</mo><mn>1</mn></math> stärker als bei einer isothermen Expansion. Je größer <math><mi>κ</mi></math> ist, desto größer ist der Unterschied.</p>
+            </figure>
             <div class="task">
               <h3>📋 Aufgabe 5: Gleichungen adiabatischer Zustandsänderungen</h3>
               <p>Ordnen Sie jeder gesuchten Größe die passende vereinfachte Gleichung zu. Drei Gleichungen passen zu keiner Größe.</p>
+              <p>Für die Volumenarbeit gelten ein ideales Gas mit konstanten Wärmekapazitäten, <math><mi>κ</mi><mo>&gt;</mo><mn>1</mn></math> und die Beziehung <em>p · V<sup>κ</sup> = konst.</em> Dabei ist <math><msub><mi>c</mi><mi>v</mi></msub></math> die spezifische Wärmekapazität bei konstantem Volumen.</p>
             </div>
             <form id="adiabatic-form" class="matching-exercise">
               <div class="card-grid">
@@ -980,8 +1041,8 @@
                 <button class="work-block" type="button" draggable="true" data-answer="delta-u-work" data-copy-text="ΔU = W" aria-pressed="false" aria-label="Delta U gleich W">
                   <math display="block"><mi>ΔU</mi><mo>=</mo><mi>W</mi></math>
                 </button>
-                <button class="work-block" type="button" draggable="true" data-answer="adiabatic-work-integral" data-copy-text="W = −∫V₁^V₂ p(V)dV" aria-pressed="false" aria-label="W gleich minus Integral von V eins bis V zwei über p von V d V">
-                  <math display="block"><mi>W</mi><mo>=</mo><mo>−</mo><munderover><mo>∫</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></munderover><mi>p</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mi>d</mi><mi>V</mi></math>
+                <button class="work-block adiabatic-work" type="button" draggable="true" data-answer="adiabatic-work" data-copy-text="W = (p₂ · V₂ − p₁ · V₁) / (κ − 1) = m · cᵥ · (T₂ − T₁)" aria-pressed="false" aria-label="W gleich p zwei mal V zwei minus p eins mal V eins, geteilt durch Kappa minus eins, gleich m mal c v mal T zwei minus T eins">
+                  <math display="block"><mi>W</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>·</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo>·</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><mrow><mi>κ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mi>m</mi><mo>·</mo><msub><mi>c</mi><mi>v</mi></msub><mo>·</mo><mo stretchy="false">(</mo><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false">)</mo></math>
                 </button>
                 <button class="work-block" type="button" draggable="true" data-answer="adiabatic-work-wrong" data-copy-text="W = p · (V₂ − V₁)" aria-pressed="false" aria-label="W gleich p mal Klammer V zwei minus V eins">
                   <math display="block"><mi>W</mi><mo>=</mo><mi>p</mi><mo>·</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">)</mo></math>
@@ -1007,7 +1068,7 @@
             <div class="card-grid">
               <figure class="info-card">
                 <figcaption><h3>Adiabatisch</h3></figcaption>
-                <p>Adiabatische Zustandsänderungen laufen sehr schnell ab. Dadurch bleibt praktisch keine Zeit für einen Wärmeaustausch mit der Umgebung.</p>
+                <p>Adiabatische Zustandsänderungen laufen meistens sehr schnell ab. Dadurch bleibt praktisch keine Zeit für einen Wärmeaustausch mit der Umgebung.</p>
               </figure>
               <figure class="info-card">
                 <figcaption><h3>Isotherm</h3></figcaption>
@@ -1033,7 +1094,7 @@
           <h2>Darstellung der Entropieänderung</h2>
           <p>Zu Beginn sind zwei Gase durch eine Wand getrennt. Das Gas auf der linken Seite hat eine höhere Temperatur als das Gas auf der rechten Seite. Daher haben die Teilchen auf der linken Seite eine höhere mittlere kinetische Energie. Die Farbe zeigt die Bewegungsenergie eines Teilchens: Blau steht für eine geringe und Orange für eine hohe Bewegungsenergie. Die Prozentwerte zeigen, wie sich die gesamte Bewegungsenergie auf die beiden Seiten verteilt. Beim Ändern der Teilchenzahl beginnt die Simulation erneut.</p>
           <div class="task">
-            <h3>📋 1. Aufgabe: Entropieänderung</h3>
+            <h3>📋 Aufgabe 1: Entropieänderung</h3>
             <p>Öffnen Sie die Trennwand und beobachten Sie die Teilchen. Beschreiben Sie, wie sich die Entropie ändert. Wiederholen Sie den Versuch mit unterschiedlichen Teilchenzahlen und vergleichen Sie die Verteilungen und ihre Schwankungen. Überlegen Sie, welchen Einfluss die Teilchenzahl auf die Anzahl möglicher Anordnungen und die Wahrscheinlichkeit einer spontanen Rückkehr zum Anfangszustand hat.</p>
           </div>
           <div class="gas-canvas-wrap"><canvas id="entropy-canvas" width="720" height="300" aria-label="Modell von Gasteilchen in zwei Behälterhälften. Die Farbe zeigt die Geschwindigkeit der Teilchen.">Ihr Browser unterstützt keine Canvas Animation.</canvas></div>
@@ -1058,6 +1119,18 @@
           <p>Eine <strong>irreversible Zustandsänderung</strong> lässt sich nicht auf diese Weise vollständig rückgängig machen. Dabei wird Entropie erzeugt und die Gesamtentropie von System und Umgebung nimmt zu. Beispiele sind Zustandsänderungen durch Reibung, die Vermischung von Gasen und der Wärmefluss zwischen Körpern unterschiedlicher Temperatur.</p>
           <div class="formula entropy-formula"><math aria-label="Delta S größer als null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>&gt;</mo><mn>0</mn></math></div>
           <p>Reale Zustandsänderungen sind stets irreversibel. Manche Vorgänge können einer reversiblen Zustandsänderung jedoch nahekommen. Reversible Zustandsänderungen dienen als idealer Grenzfall, um beispielsweise die maximal mögliche Arbeit oder den höchstmöglichen Wirkungsgrad einer realen Zustandsänderung zu beurteilen.</p>
+          <h3>Entropieänderung durch Wärmeübertragung</h3>
+          <p>Bei einer reversiblen Wärmeübertragung hängt die Entropieänderung des Systems von der übertragenen Wärme und der absoluten Temperatur ab. Bei konstanter Temperatur gilt:</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S gleich Q reversibel durch T"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>rev</mtext></msub><mi>T</mi></mfrac></math></div>
+          <p><math><mi>Δ</mi><mi>S</mi></math> ist die Entropieänderung, <math><msub><mi>Q</mi><mtext>rev</mtext></msub></math> die reversibel übertragene Wärme und <math><mi>T</mi></math> die absolute Temperatur in Kelvin.</p>
+          <div class="task">
+            <h3>📋 Aufgabe 2: Vergleich mit der Mechanik</h3>
+            <p>Ein Wagen rollt mit einer Anfangsgeschwindigkeit einen Hang hinauf und anschließend wieder hinunter. Betrachten Sie den Vorgang zunächst ohne Reibung und dann mit Reibung.</p>
+            <ol class="subtasks">
+              <li><span>Beschreiben Sie für beide Fälle, wie sich Bewegungsenergie und Lageenergie des Wagens verändern. Erläutern Sie, ob der Wagen seinen Ausgangszustand wieder erreicht.</span></li>
+              <li><span>Vergleichen Sie die beiden Fälle mit reversiblen und irreversiblen Zustandsänderungen.</span></li>
+            </ol>
+          </div>
         </article></section>`;
       }
 
@@ -1313,38 +1386,226 @@
       `;
     }
 
+    function cycleFlowArrow(type, index, x1, y1, x2, y2, labelX, labelY) {
+      const length = Math.hypot(x2 - x1, y2 - y1);
+      const dx = (x2 - x1) / length;
+      const dy = (y2 - y1) / length;
+      const cx = (x1 + x2) / 2;
+      const cy = (y1 + y2) / 2;
+      const startX = cx - dx * 10;
+      const startY = cy - dy * 10;
+      const endX = cx + dx * 10;
+      const endY = cy + dy * 10;
+      const point = (x, y) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+      const headX = endX - dx * 5;
+      const headY = endY - dy * 5;
+      const label = type === "heat" ? "Q" : "W";
+      return `<path class="flow-${type}" d="M${point(startX, startY)}L${point(endX, endY)} M${point(headX - dy * 2.5, headY + dx * 2.5)}L${point(endX, endY)}L${point(headX + dy * 2.5, headY - dx * 2.5)}"/><text class="flow-${type}-label" x="${labelX}" y="${labelY}">${label}<tspan baseline-shift="sub" font-size="9">${index}</tspan></text>`;
+    }
+
     function cycleChart(kind) {
-      const path = kind === "carnot"
-        ? `<path d="M120 75 C177 76 251 98 420 150 C438 158 450 177 450 218 C365 210 242 178 140 140 C124 128 120 101 120 75 Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/><path d="M123 80 C211 75 331 112 421 150" fill="none" stroke="#e27d4b" stroke-width="3"/><path d="M143 140 C244 143 357 183 449 216" fill="none" stroke="#477a91" stroke-width="3"/>`
-        : `<path d="M125 78 C215 80 323 113 425 150 L425 220 C321 210 214 176 125 142 Z" fill="#e5eee7" stroke="#245c4b" stroke-width="4"/><path d="M125 78 C215 80 323 113 425 150" fill="none" stroke="#e27d4b" stroke-width="3"/><path d="M125 142 C214 176 321 210 425 220" fill="none" stroke="#477a91" stroke-width="3"/>`;
-      return `<svg class="chart-svg" viewBox="0 0 640 330" role="img" aria-label="Schematisches Druck-Volumen-Diagramm des ${kind === "carnot" ? "Carnot" : "Stirling"}-Kreisprozesses">
-        <path class="grid" d="M90 95H550M90 155H550M90 215H550M90 275H550M180 45V275M270 45V275M360 45V275M450 45V275"/>
-        <path class="axis" d="M90 275H555M90 275V42"/><text x="554" y="299">V</text><text x="67" y="48">p</text>
-        ${path}<text x="210" y="61" fill="#e27d4b">T heiß</text><text x="330" y="244" fill="#477a91">T kalt</text>
-        <text x="107" y="68">1</text><text x="431" y="144">2</text><text x="431" y="244">3</text><text x="105" y="158">4</text>
+      const stirling = kind === "stirling";
+      const process = stirling
+        ? `<path d="M140 55.8 L153.8 67.9 L167.5 77.6 L181.3 85.6 L195 92.2 L208.8 97.8 L222.5 102.6 L236.3 106.8 L250 110.4 L263.8 113.6 L277.5 116.5 L291.3 119 L305 121.3 L305 138 L291.3 136.5 L277.5 135 L263.8 133.2 L250 131.2 L236.3 128.9 L222.5 126.4 L208.8 123.4 L195 119.9 L181.3 115.8 L167.5 110.9 L153.8 104.9 L140 97.4 Z" transform="translate(-35 0.6)" />`
+        : `<path d="M115 50.6 L121 56 L127 61 L133 65.5 L139 69.7 L145 73.5 L151 77 L157 80.3 L163 83.3 L169 86.1 L175 88.7 L181 91.2 L187 93.5 L195 98.2 L203 102.4 L211 106.2 L219 109.7 L227 112.8 L235 115.7 L243 118.3 L251 120.7 L259 122.9 L267 125 L275 126.9 L283 128.6 L274 127.5 L265 126.2 L256 124.9 L247 123.4 L238 121.9 L229 120.2 L220 118.4 L211 116.5 L202 114.4 L193 112.1 L184 109.6 L175 106.8 L170 104 L165 101 L160 97.7 L155 94.2 L150 90.3 L145 86.1 L140 81.5 L135 76.5 L130 71 L125 64.9 L120 58.1 Z" transform="translate(-11.5 7.9)" />`;
+      const statePoints = stirling
+        ? [[105, 56.4], [270, 121.9], [270, 138.6], [105, 98]]
+        : [[103.5, 58.5], [175.5, 101.4], [271.5, 136.5], [163.5, 114.7]];
+      const states = statePoints.map(([x, y], index) => {
+        const plotX = x * 2 - 52.5;
+        const plotY = y * 2 - 35;
+        const labelX = plotX + (index === 0 || index === 3 ? -12 : 8);
+        const labelY = plotY + (index < 2 ? -8 : 14);
+        return `<circle cx="${plotX}" cy="${plotY}" r="4" fill="#000"/><text x="${labelX}" y="${labelY}">${index + 1}</text>`;
+      }).join("");
+      return `<svg id="${kind}-cycle-chart" class="chart-svg" viewBox="0 0 640 330" role="img" aria-label="Schematisches Druck-Volumen-Diagramm des ${kind === "carnot" ? "Carnot" : "Stirling"}-Kreisprozesses">
+        <defs>
+          <marker id="cycle-axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="var(--chart-axis)"/></marker>
+        </defs>
+        <path class="axis" d="M90 275H555" marker-end="url(#cycle-axis-arrow)"/>
+        <path class="axis" d="M90 275V42" marker-end="url(#cycle-axis-arrow)"/>
+        <text class="axis-title" x="322" y="315" text-anchor="middle">V</text><text class="axis-title" x="62" y="160" text-anchor="middle">p</text>
+        <g class="cycle-work-area" transform="translate(-52.5 -35) scale(2)" fill="none" stroke="var(--green)" stroke-width="2">${process}</g>
+        <text class="cycle-work-label" x="${stirling ? 304 : 300}" y="${stirling ? 198 : 190}" text-anchor="middle">W<tspan baseline-shift="sub" font-size="9">ges</tspan></text>
+        <g class="stirling-flow-directions" aria-label="Wärme- und Arbeitsübertragung">
+          ${stirling ? [
+            cycleFlowArrow("heat", "12", 312, 132, 304, 152, 288, 122),
+            cycleFlowArrow("work", "12", 334, 164, 342, 144, 350, 135),
+            cycleFlowArrow("heat", "23", 499.5, 225.5, 523.5, 225.5, 528, 230),
+            cycleFlowArrow("heat", "34", 297, 224, 292, 244, 268, 255),
+            cycleFlowArrow("work", "34", 322, 251, 327, 231, 334, 260),
+            cycleFlowArrow("heat", "41", 121.5, 119.9, 145.5, 119.9, 102, 105)
+          ].join("") : [
+            cycleFlowArrow("heat", "12", 216, 90, 208, 104, 174, 80),
+            cycleFlowArrow("work", "12", 230, 124, 238, 110, 252, 99),
+            cycleFlowArrow("work", "23", 380, 195, 387, 178, 396, 168),
+            cycleFlowArrow("heat", "34", 376, 230, 372, 247, 335, 259),
+            cycleFlowArrow("work", "34", 396, 257, 400, 240, 414, 263),
+            cycleFlowArrow("work", "41", 202, 176, 214, 163, 170, 191)
+          ].join("")}
+        </g>
+        ${states}
       </svg>`;
     }
 
     function cycleMarkup(page) {
+      const isStirling = page.cycle === "stirling";
       return `<section class="detail-layout">
-        <div class="panel">
-          <h2>p-V-Diagramm</h2>
-          <p class="note">Das Diagramm zeigt den idealisierten Umlauf. Die eingeschlossene Fläche entspricht der verrichteten Arbeit.</p>
+        <article class="panel">
+          <p class="eyebrow">Hintergrund</p>
+          <h2>${page.scientist}</h2>
+          <p>${page.description}</p>
+        </article>
+        <article class="panel">
+          <h2>${isStirling ? "Stirling-Kreisprozess" : "Carnot-Kreisprozess"}</h2>
           <div class="chart-wrap">${cycleChart(page.cycle)}</div>
-          <div class="cycle-legend"><span><i class="legend-dot hot"></i>Wärmezufuhr bei T<sub>heiß</sub></span><span><i class="legend-dot"></i>Expansion / Kompression</span><span><i class="legend-dot" style="background:#477a91"></i>Wärmeabgabe bei T<sub>kalt</sub></span></div>
-          <div class="lab-controls" style="margin-top:24px"><div class="control-row">
-            <label for="hot-temp">Heiße Temperatur</label><input id="hot-temp" type="range" min="350" max="900" step="10" value="600"><output id="hot-output" for="hot-temp">600 K</output>
-          </div></div>
-          <div class="readouts">
-            <div class="readout"><span>Kalte Temperatur</span><strong>300 K</strong></div>
-            <div class="readout"><span>Heiße Temperatur</span><strong id="hot-readout">600 K</strong></div>
-            <div class="readout"><span>Idealer Wirkungsgrad</span><strong id="efficiency">50 %</strong></div>
+          <div class="task">
+            <h3>📋 Aufgabe 1: Übergänge zuordnen</h3>
+            <p>Ordnen Sie jedem Übergang die passende Zustandsänderung zu.</p>
           </div>
-        </div>
-        <aside>
-          <div class="info-card"><p class="eyebrow">Hintergrund</p><h2>${page.scientist}</h2><p>${page.description}</p><div class="formula">${page.equation}</div><p class="note">Temperaturen für Wirkungsgrad-Berechnungen immer in Kelvin einsetzen. In der Praxis ist der Wirkungsgrad wegen Reibung und Wärmeverlusten kleiner.</p></div>
-          <div class="info-card"><p class="eyebrow">Die vier Schritte</p><ol class="process-list">${page.phases.map(phase => `<li>${phase}</li>`).join("")}</ol></div>
-        </aside>
+            <form id="${page.cycle}-transition-form" class="matching-exercise">
+              <div class="card-grid stirling-transition-targets">
+                ${[["12", "1 → 2"], ["23", "2 → 3"], ["34", "3 → 4"], ["41", "4 → 1"]].map(([id, label]) => `
+                  <div class="info-card">
+                    <h3>Übergang ${label}</h3>
+                    <div class="work-target" data-target="transition-${id}" data-title="${label}" tabindex="0" role="button" aria-label="Zustandsänderung für Übergang ${label} zuordnen"></div>
+                  </div>`).join("")}
+              </div>
+              <div class="work-bank" aria-label="Zustandsänderungen">
+                <button class="work-block" type="button" draggable="true" data-answer="isotherm" data-copy-text="Isotherm" aria-pressed="false">Isotherm</button>
+                <button class="work-block" type="button" draggable="true" data-answer="isotherm" data-copy-text="Isotherm" aria-pressed="false">Isotherm</button>
+                <button class="work-block" type="button" draggable="true" data-answer="isochor" data-copy-text="Isochor" aria-pressed="false">Isochor</button>
+                <button class="work-block" type="button" draggable="true" data-answer="isochor" data-copy-text="Isochor" aria-pressed="false">Isochor</button>
+                <button class="work-block" type="button" draggable="true" data-answer="isobar-1" data-copy-text="Isobar" aria-pressed="false">Isobar</button>
+                <button class="work-block" type="button" draggable="true" data-answer="isobar-2" data-copy-text="Isobar" aria-pressed="false">Isobar</button>
+                <button class="work-block" type="button" draggable="true" data-answer="${isStirling ? "adiabatisch-1" : "adiabatisch"}" data-copy-text="Adiabatisch" aria-pressed="false">Adiabatisch</button>
+                <button class="work-block" type="button" draggable="true" data-answer="${isStirling ? "adiabatisch-2" : "adiabatisch"}" data-copy-text="Adiabatisch" aria-pressed="false">Adiabatisch</button>
+              </div>
+              <p class="matching-selection-status" role="status" aria-live="polite"></p>
+              <button type="button" class="check-button">Prüfen</button>
+              <button type="button" class="copy-button copy-matching-table">Diagramm + Tabelle kopieren</button>
+              <button type="button" class="back-button">Zurücksetzen</button>
+              <p class="matching-feedback" role="status" aria-live="polite"></p>
+              <p class="matching-copy-status" role="status" aria-live="polite"></p>
+              <div id="${page.cycle}-solution" class="info-card" hidden>
+                <p class="eyebrow">Die vier Schritte</p>
+                <ul class="process-list">${page.phases.map(phase => `<li>${phase}</li>`).join("")}</ul>
+              </div>
+            </form>
+        </article>
+        ${!isStirling ? `<article class="panel">
+          <h2>Warum ist der Carnotprozess nicht umsetzbar?</h2>
+          <p>Der ideale Carnotprozess ist ein Grenzfall. Eine reale Maschine kann sich ihm annähern, erfüllt seine idealen Bedingungen aber nicht vollständig.</p>
+          <h3>Wärmeaustausch und Geschwindigkeit</h3>
+          <p>Bei den isothermen Schritten muss Wärme übertragen werden, während die Temperatur des Gases konstant bleibt. Dafür muss sich der Kolben langsam bewegen, damit genügend Zeit für den Wärmeaustausch bleibt. Im idealen Grenzfall läuft der Prozess unendlich langsam ab und die Leistung geht gegen null.</p>
+          <p>Bei den adiabatischen Schritten darf keine Wärme übertragen werden. Ohne gute Wärmedämmung muss sich der Kolben dafür schnell bewegen, damit kaum Zeit für Wärmeaustausch bleibt. Die unterschiedlichen Geschwindigkeiten erschweren die Umsetzung. Eine gute Wärmedämmung ermöglicht dagegen auch langsamere adiabatische Schritte. Für den idealen Carnotprozess müssen diese Schritte außerdem reversibel sein.</p>
+          <h3>Wechsel zwischen Wärmequellen und Wärmedämmung</h3>
+          <p>In einem Kolbenmodell muss das Gas abwechselnd mit der heißen und der kalten Wärmequelle in Kontakt stehen und für die adiabatischen Schritte wärmegedämmt werden. Dieses Umschalten ist technisch aufwendig.</p>
+          <h3>Verluste und Nutzarbeit</h3>
+          <p>Im Diagramm von Druck und Volumen entspricht die eingeschlossene Fläche dem Betrag der Arbeit pro Umlauf. Ihre Größe hängt von den Zuständen des Prozesses ab und ist nicht grundsätzlich sehr klein. Reibung und Wärmeverluste verringern bei einer realen Maschine die nutzbare Arbeit und den Wirkungsgrad.</p>
+        </article>` : ""}
+        ${isStirling ? `<article class="panel"><h2>Video zum Stirlingmotor</h2><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/59_XEMMR-e0" title="Video zum Stirlingmotor" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Quelle: <a href="https://www.youtube.com/watch?v=59_XEMMR-e0" target="_blank" rel="noopener noreferrer">YouTube-Video zum Stirlingmotor</a></p></article>` : ""}
+        ${isStirling ? `<article class="panel">
+          <div class="task">
+            <h3>📋 Aufgabe 2: Volumenarbeit des Stirlingprozesses</h3>
+            <p>Leiten Sie für den idealen Stirlingprozess eine Gleichung für die gesamte Volumenarbeit <math><msub><mi>W</mi><mtext>ges</mtext></msub></math>, die das Gas verrichtet, in Abhängigkeit von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> und <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> her.</p>
+            <p>Das kleine Volumen im Zustand 1 wird mit <math><msub><mi>V</mi><mn>1</mn></msub></math> bezeichnet. Das große Volumen im Zustand 2 wird mit <math><msub><mi>V</mi><mn>2</mn></msub></math> bezeichnet.</p>
+            <details>
+              <summary>Hilfestellung anzeigen</summary>
+              <p>Die gesamte Volumenarbeit kann über die Summe der Arbeiten aller Zustandsänderungen ermittelt werden.</p>
+              <div class="formula"><math display="block">
+                <msub><mi>W</mi><mtext>ges</mtext></msub><mo>=</mo><msub><mi>W</mi><mn>12</mn></msub><mo>+</mo><msub><mi>W</mi><mn>23</mn></msub><mo>+</mo><msub><mi>W</mi><mn>34</mn></msub><mo>+</mo><msub><mi>W</mi><mn>41</mn></msub>
+              </math></div>
+            </details>
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <div class="formula"><math display="block">
+                <msub><mi>W</mi><mtext>ges</mtext></msub><mo>=</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo>
+                <mo stretchy="false">(</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub><mo stretchy="false">)</mo>
+                <mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow>
+              </math></div>
+            </details>
+          </div>
+        </article>` : ""}
+        ${isStirling ? `<article class="panel">
+          <div class="task">
+            <h3>📋 Aufgabe 3: Wirkungsgrad des Stirlingprozesses</h3>
+            <p>Leiten Sie aus der Gleichung für <math><msub><mi>W</mi><mtext>ges</mtext></msub></math> und der zugeführten Wärme <math><msub><mi>Q</mi><mtext>zu</mtext></msub></math> eine Gleichung für den Wirkungsgrad des idealen Stirlingprozesses her.</p>
+            <p>Diskutieren Sie, durch welche Maßnahmen sich der Wirkungsgrad eines Stirlingmotors erhöhen lässt.</p>
+            <details>
+              <summary>Hilfestellung anzeigen</summary>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><msub><mi>W</mi><mtext>ges</mtext></msub><mo stretchy="false">|</mo></mrow><msub><mi>Q</mi><mtext>zu</mtext></msub></mfrac>
+              </math></div>
+              <p><math><msub><mi>W</mi><mtext>ges</mtext></msub></math> ist die gesamte vom Gas an die Umgebung abgegebene Volumenarbeit. <math><msub><mi>Q</mi><mtext>zu</mtext></msub></math> ist die Wärme, die das Gas von der heißen Wärmequelle aufnimmt.</p>
+            </details>
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <p>Für den idealen Stirlingprozess gilt:</p>
+              <div class="formula"><math display="block">
+                <msub><mi>Q</mi><mtext>zu</mtext></msub><mo>=</mo><msub><mi>Q</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow>
+              </math></div>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><msub><mi>W</mi><mtext>ges</mtext></msub><mo stretchy="false">|</mo></mrow><msub><mi>Q</mi><mtext>zu</mtext></msub></mfrac><mo>=</mo>
+                <mfrac><mrow><mo>|</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><mo stretchy="false">(</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub><mo stretchy="false">)</mo><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow><mo>|</mo></mrow>
+                <mrow><mo>−</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow></mrow>
+                </mfrac>
+              </math></div>
+              <p>Da <math><msub><mi>V</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>V</mi><mn>2</mn></msub></math> und <math><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>&gt;</mo><msub><mi>T</mi><mtext>kalt</mtext></msub></math>, ist der Ausdruck im Betrag negativ. Beim Auflösen des Betrags wird sein Vorzeichen umgekehrt.</p>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo>
+                <mfrac><mrow><mo>−</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><mo stretchy="false">(</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub><mo stretchy="false">)</mo><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow></mrow>
+                <mrow><mo>−</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow></mrow>
+                </mfrac>
+              </math></div>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub></mrow><msub><mi>T</mi><mtext>heiß</mtext></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mtext>kalt</mtext></msub><msub><mi>T</mi><mtext>heiß</mtext></msub></mfrac>
+              </math></div>
+              <p>Die Herleitung setzt einen idealen Stirlingprozess mit einem perfekten Regenerator voraus. In der Praxis verringern Reibung und Wärmeverluste den Wirkungsgrad.</p>
+            </details>
+          </div>
+        </article>` : ""}
+        ${!isStirling ? `<article class="panel">
+          <div class="task">
+            <h3>📋 Aufgabe 2: Volumenarbeit des Carnotprozesses</h3>
+            <p>Leiten Sie für den idealen Carnotprozess mit einem idealen Gas eine Gleichung für die gesamte Volumenarbeit <math><msub><mi>W</mi><mtext>ges</mtext></msub></math> in Abhängigkeit von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math>, <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> und den Volumina <math><msub><mi>V</mi><mn>1</mn></msub></math> und <math><msub><mi>V</mi><mn>2</mn></msub></math> her.</p>
+            <details>
+              <summary>Hilfestellung anzeigen</summary>
+              <p>Die gesamte Volumenarbeit ist die Summe der Arbeiten aller vier Zustandsänderungen. Bei den adiabatischen Schritten heben sich die Änderungen der inneren Energie gegenseitig auf. Für die Volumina gilt <math><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mfrac></math>.</p>
+            </details>
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <div class="formula"><math display="block">
+                <msub><mi>W</mi><mtext>ges</mtext></msub><mo>=</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><mo stretchy="false">(</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub><mo stretchy="false">)</mo><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow>
+              </math></div>
+              <p>Die Arbeit am Gas ist insgesamt negativ, da das Gas Arbeit an die Umgebung abgibt.</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="task">
+            <h3>📋 Aufgabe 3: Wirkungsgrad des Carnotprozesses</h3>
+            <p>Leiten Sie aus der gesamten Volumenarbeit <math><msub><mi>W</mi><mtext>ges</mtext></msub></math> und der zugeführten Wärme <math><msub><mi>Q</mi><mtext>zu</mtext></msub></math> eine Gleichung für den Wirkungsgrad her. Diskutieren Sie, wie die Temperaturen den Wirkungsgrad beeinflussen.</p>
+            <details>
+              <summary>Hilfestellung anzeigen</summary>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><msub><mi>W</mi><mtext>ges</mtext></msub><mo stretchy="false">|</mo></mrow><msub><mi>Q</mi><mtext>zu</mtext></msub></mfrac>
+              </math></div>
+              <p><math><msub><mi>W</mi><mtext>ges</mtext></msub></math> ist die gesamte Volumenarbeit und <math><msub><mi>Q</mi><mtext>zu</mtext></msub></math> die vom Gas aufgenommene Wärme aus der heißen Wärmequelle.</p>
+            </details>
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <p>Wärme wird nur bei der isothermen Expansion zugeführt:</p>
+              <div class="formula"><math display="block">
+                <msub><mi>Q</mi><mtext>zu</mtext></msub><mo>=</mo><msub><mi>Q</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><mi>n</mi><mo>·</mo><mi>R</mi><mo>·</mo><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>)</mo></mrow>
+              </math></div>
+              <div class="formula"><math display="block">
+                <mi>η</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><msub><mi>W</mi><mtext>ges</mtext></msub><mo stretchy="false">|</mo></mrow><msub><mi>Q</mi><mtext>zu</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>kalt</mtext></msub></mrow><msub><mi>T</mi><mtext>heiß</mtext></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mtext>kalt</mtext></msub><msub><mi>T</mi><mtext>heiß</mtext></msub></mfrac>
+              </math></div>
+              <p>Der ideale Stirlingprozess erreicht bei denselben Temperaturen den gleichen Wirkungsgrad, wenn der Regenerator die Wärme vollständig speichert und zurückgibt. Beim Stirlingmotor sind die heiße und die kalte Seite räumlich getrennt. Der Regenerator speichert Wärme zwischen den beiden Seiten. Reale Stirlingmotoren haben ebenfalls Verluste und erreichen den idealen Wirkungsgrad nicht.</p>
+            </details>
+          </div>
+        </article>` : ""}
       </section>`;
     }
 
@@ -1380,12 +1641,23 @@
         </form>
         <div class="task">
           <h3>4. Aufgabe</h3>
-          <p></p>
+          <p>Luft wird in einem Zylinder isotherm und näherungsweise reversibel komprimiert. Der Anfangsdruck beträgt <math><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>1,1</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math>. Nach der Kompression beträgt der Druck <math><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>12</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math> und das Volumen <math><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>12</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math>. Die Luft kann als ideales Gas betrachtet werden.</p>
+          <p>Berechnen Sie die Arbeit, die zur Kompression aufgewendet werden muss.</p>
         </div>
         <div class="task">
           <h3>5. Aufgabe</h3>
-          <p></p>
+          <p>Luft mit dem Volumen <math><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0,5</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math> hat die Temperatur <math><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> und den Druck <math><mi>p</mi><mo>=</mo><mn>0,1</mn><mspace width="0.2em"/><mtext>MPa</mtext></math>. Die Luft wird bei konstantem Druck auf <math><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>150</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> erwärmt. Die Luft kann als ideales Gas betrachtet werden.</p>
+          <ol class="subtasks">
+            <li><span>Berechnen Sie die Volumenarbeit in <math><mtext>kJ</mtext></math>.</span></li>
+            <li><span>Stellen Sie die Zustandsänderung in einem <em>p(V)</em> Diagramm dar.</span></li>
+          </ol>
         </div>
+        <div class="task">
+          <h3>6. Aufgabe</h3>
+          <p>Ein verschlossener, starrer Behälter enthält Luft mit dem Volumen <math><mi>V</mi><mo>=</mo><mn>2,5</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math>. Durch Wärmezufuhr steigt der Druck von <math><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math> auf <math><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math>. Die Luft kann als ideales Gas mit der konstanten spezifischen Wärmekapazität <math><msub><mi>c</mi><mi>v</mi></msub><mo>=</mo><mn>718</mn><mspace width="0.2em"/><mfrac><mtext>J</mtext><mrow><mtext>kg</mtext><mo>·</mo><mtext>K</mtext></mrow></mfrac></math> und der molaren Masse <math><mi>M</mi><mo>=</mo><mn>0,029</mn><mspace width="0.2em"/><mfrac><mtext>kg</mtext><mtext>mol</mtext></mfrac></math> betrachtet werden. Die Wärmekapazität des Behälters wird vernachlässigt.</p>
+          <p>Berechnen Sie die Wärmemenge, die der Luft zugeführt werden muss.</p>
+        </div>
+        <p class="attribution-note">Aufgaben 4 bis 6 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
       </div>`;
     }
 
@@ -1546,7 +1818,7 @@
       const copyStatus = document.querySelector("#work-copy-status");
       let selected = null;
       const answers = [
-        ["isothermal", "integral"],
+        ["isothermal", "isothermal-work"],
         ["isobaric", "constant-pressure"],
         ["isochoric", "zero"]
       ];
@@ -1692,15 +1964,9 @@
             context.fillStyle = "#172b35";
             context.textAlign = "start";
             context.font = "32px Georgia, serif";
-            if (target.dataset.answer === "integral") {
-              context.fillText("W = −", x + 36, 505);
-              context.font = "60px Georgia, serif";
-              context.fillText("∫", x + 130, 513);
-              context.font = "18px Georgia, serif";
-              context.fillText("V₂", x + 150, 471);
-              context.fillText("V₁", x + 150, 532);
-              context.font = "32px Georgia, serif";
-              context.fillText("p(V) dV", x + 180, 505);
+            if (target.dataset.answer === "isothermal-work") {
+              context.fillText("W = p · V · ln(V₁/V₂)", x + 36, 490, 428);
+              context.fillText("= n · R · T · ln(V₁/V₂)", x + 36, 535, 428);
             } else if (target.dataset.answer) {
               const block = target.querySelector(".work-block");
               if (!block || !block.dataset.copyText) throw new Error("Die zugeordnete Gleichung konnte nicht kopiert werden.");
@@ -1736,7 +2002,34 @@
       });
     }
 
+    function initAdiabaticChart() {
+      const range = document.querySelector("#adiabatic-kappa");
+      const output = document.querySelector("#adiabatic-kappa-output");
+      const chart = document.querySelector("#adiabatic-chart");
+      const curve = exponent => Array.from({ length: 121 }, (_, index) => {
+        const volume = 0.6 + index * 0.02;
+        const pressure = Math.pow(volume, -exponent);
+        const x = 42 + (volume - 0.6) * 72;
+        const y = 160 - pressure * 45;
+        return `${index === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`;
+      }).join(" ");
+
+      chart.querySelector(".isotherm").setAttribute("d", curve(1));
+      function update() {
+        const kappa = Number(range.value);
+        output.textContent = kappa.toFixed(2).replace(".", ",");
+        chart.querySelector(".adiabatic").setAttribute("d", curve(kappa));
+      }
+      range.addEventListener("input", update);
+      update();
+    }
+
     function initMatchingExercise(formId, answers, successMessage, errorMessage) {
+      const isTransitionExercise = formId === "stirling-transition-form" || formId === "carnot-transition-form";
+      const cycle = formId === "stirling-transition-form" ? "stirling" : "carnot";
+      const assignedItem = isTransitionExercise ? "Zustandsänderung" : "Gleichung";
+      const transitionDiagram = isTransitionExercise ? document.querySelector(`#${cycle}-cycle-chart`) : null;
+      const transitionSolution = isTransitionExercise ? document.querySelector(`#${cycle}-solution`) : null;
       const form = document.querySelector(`#${formId}`);
       const feedback = form.querySelector(".matching-feedback");
       const selectionStatus = form.querySelector(".matching-selection-status");
@@ -1753,12 +2046,15 @@
         const j = Math.floor(Math.random() * (i + 1));
         [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
       }
-      blocks.forEach(block => bank.appendChild(block));
+      blocks.forEach((block, index) => {
+        block.dataset.matchingBlockId = `${formId}-block-${index}`;
+        bank.appendChild(block);
+      });
 
       function selectBlock(block) {
         blocks.forEach(item => item.setAttribute("aria-pressed", String(item === block)));
         selected = block;
-        selectionStatus.textContent = block ? "Gleichung ausgewählt. Wählen Sie ein Feld aus." : "";
+        selectionStatus.textContent = block ? `${assignedItem} ausgewählt. Wählen Sie ein Feld aus.` : "";
       }
 
       function moveBlock(block, destination) {
@@ -1767,22 +2063,24 @@
           selectBlock(null);
           return;
         }
+        transitionDiagram?.classList.remove("show-stirling-flows");
+        if (transitionSolution) transitionSolution.hidden = true;
         if (source) {
           source.dataset.answer = "";
-          source.setAttribute("aria-label", `Gleichung für ${source.dataset.title} zuordnen`);
+          source.setAttribute("aria-label", `${assignedItem} für ${source.dataset.title} zuordnen`);
         }
         if (destination !== bank) {
           const previous = destination.querySelector(".work-block");
           if (previous) bank.appendChild(previous);
           destination.dataset.answer = block.dataset.answer;
-          destination.setAttribute("aria-label", `${destination.dataset.title}: Gleichung zugeordnet`);
+          destination.setAttribute("aria-label", `${destination.dataset.title}: ${assignedItem} zugeordnet`);
         }
         destination.appendChild(block);
         feedback.textContent = "";
         selectBlock(null);
         selectionStatus.textContent = destination === bank
-          ? "Gleichung zurückgelegt."
-          : `Gleichung für ${destination.dataset.title} zugeordnet.`;
+          ? `${assignedItem} zurückgelegt.`
+          : `${assignedItem} für ${destination.dataset.title} zugeordnet.`;
       }
 
       blocks.forEach(block => {
@@ -1793,7 +2091,7 @@
         block.addEventListener("dragstart", event => {
           selectBlock(block);
           event.dataTransfer.effectAllowed = "move";
-          event.dataTransfer.setData("text/plain", block.dataset.answer);
+          event.dataTransfer.setData("text/plain", block.dataset.matchingBlockId);
         });
       });
 
@@ -1806,7 +2104,7 @@
         destination.addEventListener("drop", event => {
           event.preventDefault();
           destination.classList.remove("drag-over");
-          const block = blocks.find(item => item.dataset.answer === event.dataTransfer.getData("text/plain"));
+          const block = blocks.find(item => item.dataset.matchingBlockId === event.dataTransfer.getData("text/plain"));
           if (block) moveBlock(block, destination);
         });
       });
@@ -1814,7 +2112,7 @@
       targets.forEach(target => {
         function assignSelected() {
           if (selected) moveBlock(selected, target);
-          else selectionStatus.textContent = "Wählen Sie zuerst eine Gleichung aus.";
+          else selectionStatus.textContent = `Wählen Sie zuerst eine ${assignedItem.toLowerCase()} aus.`;
         }
         target.addEventListener("click", assignSelected);
         target.addEventListener("keydown", event => {
@@ -1826,10 +2124,12 @@
       });
 
       resetButton.addEventListener("click", () => {
+        transitionDiagram?.classList.remove("show-stirling-flows");
+        if (transitionSolution) transitionSolution.hidden = true;
         blocks.forEach(block => bank.appendChild(block));
         targets.forEach(target => {
           target.dataset.answer = "";
-          target.setAttribute("aria-label", `Gleichung für ${target.dataset.title} zuordnen`);
+          target.setAttribute("aria-label", `${assignedItem} für ${target.dataset.title} zuordnen`);
           target.classList.remove("drag-over");
         });
         bank.classList.remove("drag-over");
@@ -1842,6 +2142,8 @@
         const correct = answers.every(([targetName, expected]) =>
           targets.find(target => target.dataset.target === targetName).dataset.answer === expected
         );
+        transitionDiagram?.classList.toggle("show-stirling-flows", correct);
+        if (transitionSolution) transitionSolution.hidden = !correct;
         feedback.textContent = correct ? successMessage : errorMessage;
       });
 
@@ -1851,24 +2153,90 @@
         copyButton.disabled = true;
         try {
           if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === "undefined") {
-            throw new Error("Die Tabellenzwischenablage ist in diesem Browser nicht verfügbar.");
+            throw new Error("Die Zwischenablage ist in diesem Browser nicht verfügbar.");
           }
-          const rows = answers.map(([targetName, expected]) => {
-            const target = targets.find(item => item.dataset.target === targetName);
-            const block = blocks.find(item => item.dataset.answer === expected);
-            if (!target || !block || !block.dataset.copyText) {
-              throw new Error("Die Lösungstabelle konnte nicht erstellt werden.");
+          const includeSteps = isTransitionExercise && !transitionSolution.hidden;
+          const steps = includeSteps ? Array.from(transitionSolution.querySelectorAll("li")) : [];
+          const clipboardData = {};
+          if (!isTransitionExercise) {
+            const rows = answers.map(([targetName, expected]) => {
+              const target = targets.find(item => item.dataset.target === targetName);
+              const block = blocks.find(item => item.dataset.answer === expected);
+              if (!target || !block || !block.dataset.copyText) {
+                throw new Error("Die Lösungstabelle konnte nicht erstellt werden.");
+              }
+              const title = target.dataset.title;
+              return [title.charAt(0).toUpperCase() + title.slice(1), block.dataset.copyText];
+            });
+            const headings = ["Zustandsänderung", "Gleichung"];
+            const html = `<table border="1" cellpadding="8" cellspacing="0"><thead><tr><th>${headings[0]}</th><th>${headings[1]}</th></tr></thead><tbody>${rows.map(([state, equation]) => `<tr><td>${state}</td><td>${equation}</td></tr>`).join("")}</tbody></table>`;
+            const text = [headings, ...rows].map(row => row.join("\t")).join("\n");
+            clipboardData["text/html"] = new Blob([html], { type: "text/html" });
+            clipboardData["text/plain"] = new Blob([text], { type: "text/plain" });
+          }
+          if (isTransitionExercise) {
+            const svg = transitionDiagram.cloneNode(true);
+            svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+            const flows = svg.querySelector(".stirling-flow-directions");
+            if (includeSteps) {
+              const area = svg.querySelector(".cycle-work-area");
+              area.setAttribute("fill", "#e27d4b");
+              area.setAttribute("fill-opacity", ".24");
+            } else {
+              flows.remove();
+              svg.querySelector(".cycle-work-label").remove();
             }
-            const title = target.dataset.title;
-            const state = title.charAt(0).toUpperCase() + title.slice(1);
-            return [state, block.dataset.copyText];
-          });
-          const html = `<table border="1" cellpadding="8" cellspacing="0"><thead><tr><th>Zustandsänderung</th><th>Gleichung</th></tr></thead><tbody>${rows.map(([state, equation]) => `<tr><td>${state}</td><td>${equation}</td></tr>`).join("")}</tbody></table>`;
-          const text = [["Zustandsänderung", "Gleichung"], ...rows].map(row => row.join("\t")).join("\n");
-          const clipboardData = {
-            "text/html": new Blob([html], { type: "text/html" }),
-            "text/plain": new Blob([text], { type: "text/plain" })
-          };
+            const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
+            style.textContent = `.axis { stroke: #708088; stroke-width: 1.5; } text { fill: #62727a; font: 13px sans-serif; } .axis-title, .cycle-work-label { fill: #172b35; font-size: 14px; font-weight: bold; } .flow-heat { fill: none; stroke: #e27d4b; stroke-width: 2.5; } .flow-work { fill: none; stroke: #477a91; stroke-width: 2.5; } .flow-heat-label { fill: #e27d4b; font-weight: bold; } .flow-work-label { fill: #477a91; font-weight: bold; }`;
+            svg.prepend(style);
+            svg.querySelector("#cycle-axis-arrow path").setAttribute("fill", "#708088");
+            svg.querySelector('g[stroke="var(--green)"]').setAttribute("stroke", "#245c4b");
+            const svgUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml;charset=utf-8" }));
+            const stepTexts = steps.map(step => step.textContent);
+            clipboardData["image/png"] = new Promise((resolve, reject) => {
+              const image = new Image();
+              image.onload = () => {
+                URL.revokeObjectURL(svgUrl);
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+                if (!context) { reject(new Error("Das Bild konnte nicht erstellt werden.")); return; }
+                canvas.width = 1400;
+                context.font = "24px sans-serif";
+                const wrapped = stepTexts.map(step => {
+                  const lines = [];
+                  let line = "";
+                  step.split(/\s+/).forEach(word => {
+                    const next = line ? `${line} ${word}` : word;
+                    if (line && context.measureText(next).width > 1280) {
+                      lines.push(line);
+                      line = word;
+                    } else line = next;
+                  });
+                  if (line) lines.push(line);
+                  return lines;
+                });
+                canvas.height = 730 + (includeSteps ? 80 + wrapped.reduce((height, lines) => height + lines.length * 34 + 18, 0) : 0);
+                context.fillStyle = "#fffefa";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(image, 60, 35, 1280, 660);
+                context.fillStyle = "#172b35";
+                if (includeSteps) {
+                  let y = 740;
+                  context.font = "bold 28px sans-serif";
+                  context.fillText("Die vier Schritte", 60, y);
+                  context.font = "24px sans-serif";
+                  wrapped.forEach(lines => {
+                    y += 42;
+                    lines.forEach(line => { context.fillText(line, 60, y); y += 34; });
+                    y -= 24;
+                  });
+                }
+                canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Das Bild konnte nicht erstellt werden.")), "image/png");
+              };
+              image.onerror = () => { URL.revokeObjectURL(svgUrl); reject(new Error("Das Diagramm konnte nicht erstellt werden.")); };
+              image.src = svgUrl;
+            });
+          }
           if (formId === "adiabatic-form") {
             const canvas = document.createElement("canvas");
             canvas.width = 1500;
@@ -1882,7 +2250,7 @@
             context.font = "bold 32px Georgia, serif";
             context.fillText("Adiabatisch", 36, 42);
 
-            const svg = form.closest("article").querySelector(".process-sketch svg[aria-label*=\"adiabatischen Zustandsänderung\"]");
+            const svg = form.closest("article").querySelector("#adiabatic-chart");
             if (!svg) throw new Error("Das Adiabatik-Diagramm konnte nicht gefunden werden.");
 
             context.save();
@@ -1892,22 +2260,34 @@
             context.lineWidth = 2;
             context.stroke(new Path2D(svg.querySelector(".axis").getAttribute("d")));
             context.strokeStyle = "#245c4b";
-            context.lineWidth = 4;
+            context.lineWidth = 2;
             context.lineCap = "round";
-            context.stroke(new Path2D(svg.querySelector(".curve").getAttribute("d")));
+            context.stroke(new Path2D(svg.querySelector(".adiabatic").getAttribute("d")));
+            context.strokeStyle = "#e27d4b";
+            context.setLineDash([4, 3]);
+            context.stroke(new Path2D(svg.querySelector(".isotherm").getAttribute("d")));
+            context.setLineDash([]);
             context.fillStyle = "#172b35";
             svg.querySelectorAll("text").forEach(text => {
-              context.font = "16px Georgia, serif";
+              context.font = text.classList.contains("axis-label") ? "9px Georgia, serif" : "9px sans-serif";
               context.textAlign = "start";
               context.fillText(text.textContent, Number(text.getAttribute("x")), Number(text.getAttribute("y")));
             });
+            context.beginPath();
+            context.arc(70.8, 115, 2.5, 0, 2 * Math.PI);
+            context.fill();
             context.restore();
 
             context.textAlign = "start";
             context.font = "28px Georgia, serif";
+            context.fillStyle = "#245c4b";
+            context.fillText(`Adiabatisch, κ = ${document.querySelector("#adiabatic-kappa-output").textContent}`, 1060, 140);
+            context.fillStyle = "#e27d4b";
+            context.fillText("Isotherm", 1060, 190);
+            context.fillStyle = "#172b35";
             context.fillText("Q = 0", 36, 380);
             context.fillText("ΔU = W", 36, 430);
-            context.fillText("W = −∫ p(V) dV", 36, 480);
+            context.fillText(blocks.find(block => block.dataset.answer === "adiabatic-work").dataset.copyText, 36, 480);
 
             clipboardData["image/png"] = new Promise((resolve, reject) => {
               canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Das Bild konnte nicht erstellt werden.")), "image/png");
@@ -1915,10 +2295,13 @@
           }
           await navigator.clipboard.write([new ClipboardItem(clipboardData)]);
           showCopyFeedback(copyButton);
-          copyStatus.textContent = "Die Lösungstabelle wurde in die Zwischenablage kopiert.";
+          copyStatus.textContent = isTransitionExercise
+            ? "Das Diagramm wurde als Bild in die Zwischenablage kopiert."
+            : "Die Lösungstabelle wurde in die Zwischenablage kopiert.";
         } catch (error) {
-          console.error("Die Lösungstabelle konnte nicht kopiert werden:", error);
+          console.error(isTransitionExercise ? "Das Diagramm konnte nicht kopiert werden:" : "Die Lösungstabelle konnte nicht kopiert werden:", error);
           copyStatus.textContent = "Kopieren fehlgeschlagen. Prüfen Sie die Zwischenablageberechtigung Ihres Browsers und versuchen Sie es erneut.";
+          if (isTransitionExercise) feedback.textContent = copyStatus.textContent;
         } finally {
           copyButton.disabled = false;
         }
@@ -1939,11 +2322,27 @@
         setupSortingExercise();
       }
       if (page.type === "experiment") initExperiment(page);
-      if (page.type === "cycle") initCycle();
+      if (page.type === "cycle" && page.cycle === "stirling") {
+        initMatchingExercise(
+          "stirling-transition-form",
+          [["transition-12", "isotherm"], ["transition-23", "isochor"], ["transition-34", "isotherm"], ["transition-41", "isochor"]],
+          "Richtig! Die Pfeile im Diagramm zeigen die Wärme- und Arbeitsübertragung.",
+          "Noch nicht richtig. Überprüfen Sie die vier Zuordnungen und versuchen Sie es erneut."
+        );
+      }
+      if (page.type === "cycle" && page.cycle === "carnot") {
+        initMatchingExercise(
+          "carnot-transition-form",
+          [["transition-12", "isotherm"], ["transition-23", "adiabatisch"], ["transition-34", "isotherm"], ["transition-41", "adiabatisch"]],
+          "Richtig! Die Pfeile im Diagramm zeigen die Wärme- und Arbeitsübertragung.",
+          "Noch nicht richtig. Überprüfen Sie die vier Zuordnungen und versuchen Sie es erneut."
+        );
+      }
       if (page.type === "summary") initSummary();
       if (page.type === "law-exercises") initProcessAssignment();
       if (page.type === "law" && page.law === "second") initEntropySimulation();
       if (page.type === "law" && page.law === "first") {
+        initAdiabaticChart();
         initWorkExercise();
         initMatchingExercise(
           "energy-form",
@@ -1959,8 +2358,8 @@
         );
         initMatchingExercise(
           "adiabatic-form",
-          [["adiabatic-energy", "delta-u-work"], ["adiabatic-work", "adiabatic-work-integral"], ["adiabatic-heat", "zero"]],
-          "Richtig! Bei einer adiabatischen Zustandsänderung gilt ΔU = W, die Volumenarbeit wird durch das negative Integral von p(V) bestimmt und es gilt Q = 0.",
+          [["adiabatic-energy", "delta-u-work"], ["adiabatic-work", "adiabatic-work"], ["adiabatic-heat", "zero"]],
+          "Richtig! Bei einer adiabatischen Zustandsänderung gilt ΔU = W und Q = 0. Die Volumenarbeit kann mit den beiden gleichwertigen Ausdrücken berechnet werden.",
           "Noch nicht richtig. Überprüfen Sie alle drei Zuordnungen und versuchen Sie es erneut."
         );
       }
@@ -2330,19 +2729,6 @@
         renderChart();
       });
       renderChart();
-      update();
-    }
-
-    function initCycle() {
-      const range = document.querySelector("#hot-temp");
-      function update() {
-        const hot = Number(range.value);
-        const efficiency = (1 - 300 / hot) * 100;
-        document.querySelector("#hot-output").value = `${hot} K`;
-        document.querySelector("#hot-readout").textContent = `${hot} K`;
-        document.querySelector("#efficiency").textContent = `${efficiency.toFixed(1)} %`;
-      }
-      range.addEventListener("input", update);
       update();
     }
 
