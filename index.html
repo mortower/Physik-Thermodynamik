@@ -127,6 +127,7 @@
     .section-heading p { max-width: 400px; margin: 0; color: var(--muted); }
     .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
     .card-grid.stirling-transition-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-grid.cycle-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -195,6 +196,7 @@
     .info-card + .info-card { margin-top: 16px; }
     .detail-layout > .info-card + .info-card { margin-top: 0; }
     .formula {
+      position: relative;
       margin: 18px 0;
       border-left: 3px solid var(--orange);
       border-radius: 0 9px 9px 0;
@@ -204,6 +206,29 @@
       font-size: 1.2rem;
       text-align: center;
     }
+    .formula-content { display: block; padding-inline: 32px; }
+    .formula-copy-button {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      opacity: .35;
+      cursor: pointer;
+      transition: opacity .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .formula-copy-button:hover, .formula-copy-button:focus-visible { border-color: var(--line); color: var(--green); opacity: 1; }
+    .formula-copy-button:focus-visible { outline: 3px solid #e27d4b; outline-offset: 2px; }
+    .formula-copy-button[data-state="copied"] { color: var(--green); opacity: 1; }
+    .formula-copy-button[data-state="error"] { color: #b42318; opacity: 1; }
+    .formula-copy-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
     .entropy-formula mn { font-family: Arial, sans-serif; font-variant-numeric: lining-nums; }
     em, .formula-variable { font-family: Georgia, serif; font-style: normal; }
     .note { color: var(--muted); font-size: .94rem; }
@@ -698,6 +723,10 @@
         title: "Übungsaufgaben",
         type: "law-exercises"
       },
+      "kreisprozesse-uebungen": {
+        title: "Übungsaufgaben",
+        type: "cycle-exercises"
+      },
       "erster-hauptsatz": {
         tag: "Hauptsätze der Thermodynamik",
         title: "1. Hauptsatz",
@@ -736,7 +765,7 @@
       },
       carnot: {
         tag: "Theoretisches Modell", title: "Der Carnot-Prozess", lead: "Sadi Carnot beschrieb 1824 den idealen Kreisprozess, der die höchstmögliche Effizienz einer Wärmekraftmaschine zwischen zwei Temperaturen vorgibt.",
-        type: "cycle", cycle: "carnot", scientist: "Sadi Carnot · 1824", description: "Sadi Carnot untersuchte, wie Dampfmaschinen Wärme in Arbeit umwandeln. 1824 veröffentlichte er seine Überlegungen zur Leistungsfähigkeit von Wärmekraftmaschinen. Er betrachtete einen idealen Kreisprozess, um die Grenzen der Energieumwandlung zu verstehen. Der Carnotprozess dient bis heute als Vergleichsmaßstab für Wärmekraftmaschinen. Er besteht aus zwei isothermen und zwei adiabatischen Zustandsänderungen. Dabei wird Wärme bei der heißen Temperatur aufgenommen und bei der kalten Temperatur abgegeben. Im Unterschied zum Stirlingprozess nutzt der Carnotprozess keinen Regenerator. Anstelle der beiden isochoren Schritte mit Wärmespeicherung treten zwei adiabatische Schritte ohne Wärmeaustausch.", phases: [
+        type: "cycle", cycle: "carnot", scientist: "Sadi Carnot · 1824", description: "Sadi Carnot untersuchte, wie Dampfmaschinen Wärme in Arbeit umwandeln. 1824 veröffentlichte er seine Überlegungen zur Leistungsfähigkeit von Wärmekraftmaschinen. Er betrachtete einen idealen Kreisprozess, um die Grenzen der Energieumwandlung zu verstehen. Der Carnotprozess dient bis heute als Vergleichsmaßstab für Wärmekraftmaschinen. Er zeigt die allgemeine Obergrenze: Keine Wärmekraftmaschine zwischen denselben beiden Temperaturen kann einen höheren Wirkungsgrad erreichen. Der Carnotprozess besteht aus zwei isothermen und zwei adiabatischen Zustandsänderungen. Dabei wird Wärme bei der heißen Temperatur aufgenommen und bei der kalten Temperatur abgegeben. Der Unterschied zum Stirlingprozess liegt darin, wie das Gas zwischen den beiden Temperaturen wechselt. Beim Carnotprozess geschieht das durch Expansion oder Kompression ohne Wärmeaustausch. Diese adiabatischen Schritte machen die Herleitung des maximalen Wirkungsgrads übersichtlich, da Wärme nur bei den beiden konstanten Temperaturen aufgenommen und abgegeben wird.", phases: [
           "1 → 2, isotherm: Das Gas expandiert bei <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math>, nimmt Wärme <math><msub><mi>Q</mi><mn>12</mn></msub></math> auf und verrichtet Arbeit an der Umgebung (<math><msub><mi>Q</mi><mn>12</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>12</mn></msub></math>).",
           "2 → 3, adiabatisch: Das Gas expandiert ohne Wärmeaustausch und verrichtet Arbeit an der Umgebung. Dabei kühlt es von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> auf <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> ab <span class='process-equation'>(<math><msub><mi>Q</mi><mn>23</mn></msub><mo>=</mo><mn>0</mn></math>)</span>.",
           "3 → 4, isotherm: Das Gas wird bei <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> zusammengedrückt. Die Umgebung verrichtet Arbeit am Gas und das Gas gibt Wärme ab <span class='process-equation'>(<math><msub><mi>Q</mi><mn>34</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>34</mn></msub></math>)</span>.",
@@ -789,10 +818,13 @@
         </section>
         <section aria-labelledby="cycles-heading">
           <div class="section-heading"><div><p class="eyebrow"></p><h2 id="cycles-heading">Kreisprozesse</h2></div><p></p></div>
-          <div class="card-grid">
+          <div class="card-grid cycle-card-grid">
             ${card("stirling", "Stirling-Kreisprozess", "Ein Motorprinzip von Robert Stirling.", "Praktische Anwendung", "stirling")}
-            ${card("carnot", "Carnot-Kreisprozess", "Ein idealer Kreisprozess von Sadi Carnot.", "Theoretisches Modell", "carnot")}
+            ${card("carnot", "Carnot-Kreisprozess", "Ein theoretischer Kreisprozess von Sadi Carnot.", "Theoretisches Modell", "carnot")}
           </div>
+          <a class="card card-summary" href="#kreisprozesse-uebungen">
+            <div class="card-copy"><h3>Übungsaufgaben</h3></div>
+          </a>
         </section>`;
     }
 
@@ -1087,8 +1119,8 @@
         return `<section class="detail-layout"><article class="panel">
           <h2>Entropie und Richtung natürlicher Vorgänge</h2>
           <p>Der zweite Hauptsatz ergänzt die Energieerhaltung: Er gibt an, in welche Richtung Vorgänge von selbst ablaufen. Wärme fließt beispielsweise spontan von einem wärmeren zu einem kälteren Körper, nicht umgekehrt.</p>
-          <p>Die Zustandsgröße <strong>Entropie</strong> <em>S</em> gibt vereinfacht an, wie ungeordnet die Teilchen und ihre Energie verteilt sind. Je größer die Entropie, desto größer ist diese Unordnung. Genauer bedeutet eine größere Entropie, dass mehr mikroskopische Möglichkeiten zu einem Zustand passen (mehr Möglichkeiten für Unordnung als für Ordnung). In einem abgeschlossenen System nimmt die Gesamtentropie bei natürlichen Vorgängen zu oder bleibt konstant.</p>
-          <div class="formula entropy-formula"><math aria-label="Delta S größer oder gleich null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>≥</mo><mn>0</mn></math></div>
+          <p>Die Zustandsgröße <strong>Entropie</strong> <em>S</em> gibt vereinfacht an, wie ungeordnet die Teilchen und ihre Energie verteilt sind. Je größer die Entropie, desto größer ist diese Unordnung. Genauer bedeutet eine größere Entropie, dass mehr mikroskopische Möglichkeiten zu einem Zustand passen (mehr Möglichkeiten für Unordnung als für Ordnung). In einem isolierten Gesamtsystem nimmt die Gesamtentropie bei natürlichen Vorgängen zu oder bleibt konstant.</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S ges größer oder gleich null"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>ges</mtext></msub><mo>≥</mo><mn>0</mn></math></div>
         </article>
         <article class="panel">
           <h2>Darstellung der Entropieänderung</h2>
@@ -1115,14 +1147,10 @@
         <article class="panel">
           <h2>Zustandsänderungen: reversibel und irreversibel</h2>
           <p>Eine <strong>reversible Zustandsänderung</strong> ist ein idealisiertes Modell. Sie lässt sich so umkehren, dass sowohl das System als auch seine Umgebung wieder ihren ursprünglichen Zustand erreichen. Dabei wird keine Entropie erzeugt. Die Gesamtentropie von System und Umgebung bleibt konstant.</p>
-          <div class="formula entropy-formula"><math aria-label="Delta S gleich null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>=</mo><mn>0</mn></math></div>
+          <div class="formula entropy-formula"><math aria-label="Delta S ges gleich null"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>ges</mtext></msub><mo>=</mo><mn>0</mn></math></div>
           <p>Eine <strong>irreversible Zustandsänderung</strong> lässt sich nicht auf diese Weise vollständig rückgängig machen. Dabei wird Entropie erzeugt und die Gesamtentropie von System und Umgebung nimmt zu. Beispiele sind Zustandsänderungen durch Reibung, die Vermischung von Gasen und der Wärmefluss zwischen Körpern unterschiedlicher Temperatur.</p>
-          <div class="formula entropy-formula"><math aria-label="Delta S größer als null"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>&gt;</mo><mn>0</mn></math></div>
+          <div class="formula entropy-formula"><math aria-label="Delta S ges größer als null"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>ges</mtext></msub><mo>&gt;</mo><mn>0</mn></math></div>
           <p>Reale Zustandsänderungen sind stets irreversibel. Manche Vorgänge können einer reversiblen Zustandsänderung jedoch nahekommen. Reversible Zustandsänderungen dienen als idealer Grenzfall, um beispielsweise die maximal mögliche Arbeit oder den höchstmöglichen Wirkungsgrad einer realen Zustandsänderung zu beurteilen.</p>
-          <h3>Entropieänderung durch Wärmeübertragung</h3>
-          <p>Bei einer reversiblen Wärmeübertragung hängt die Entropieänderung des Systems von der übertragenen Wärme und der absoluten Temperatur ab. Bei konstanter Temperatur gilt:</p>
-          <div class="formula entropy-formula"><math aria-label="Delta S gleich Q reversibel durch T"><mi>Δ</mi><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>rev</mtext></msub><mi>T</mi></mfrac></math></div>
-          <p><math><mi>Δ</mi><mi>S</mi></math> ist die Entropieänderung, <math><msub><mi>Q</mi><mtext>rev</mtext></msub></math> die reversibel übertragene Wärme und <math><mi>T</mi></math> die absolute Temperatur in Kelvin.</p>
           <div class="task">
             <h3>📋 Aufgabe 2: Vergleich mit der Mechanik</h3>
             <p>Ein Wagen rollt mit einer Anfangsgeschwindigkeit einen Hang hinauf und anschließend wieder hinunter. Betrachten Sie den Vorgang zunächst ohne Reibung und dann mit Reibung.</p>
@@ -1131,6 +1159,16 @@
               <li><span>Vergleichen Sie die beiden Fälle mit reversiblen und irreversiblen Zustandsänderungen.</span></li>
             </ol>
           </div>
+        </article>
+        <article class="panel">
+          <h2>Entropieänderung durch Wärmeübertragung</h2>
+          <p>Bei einer reversiblen Wärmeübertragung hängt die Entropieänderung eines Systems von der übertragenen Wärme und der absoluten Temperatur ab. Bei konstanter Temperatur gilt:</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S System gleich Q reversibel durch T"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>System</mtext></msub><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>rev</mtext></msub><mi>T</mi></mfrac></math></div>
+          <p><math><mi>Δ</mi><msub><mi>S</mi><mtext>System</mtext></msub></math> ist die Entropieänderung des Systems, <math><msub><mi>Q</mi><mtext>rev</mtext></msub></math> die reversibel übertragene Wärme und <math><mi>T</mi></math> die absolute Temperatur in Kelvin.</p>
+          <p>Für einen reversiblen Vorgang gilt für System und Umgebung zusammen:</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S ges gleich Delta S System plus Delta S Umgebung gleich null"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>ges</mtext></msub><mo>=</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>System</mtext></msub><mo>+</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>Umgebung</mtext></msub><mo>=</mo><mn>0</mn></math></div>
+          <p>Für die Entropieänderung der Umgebung folgt daraus:</p>
+          <div class="formula entropy-formula"><math aria-label="Delta S Umgebung gleich minus Delta S System"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>Umgebung</mtext></msub><mo>=</mo><mo>−</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>System</mtext></msub></math></div>
         </article></section>`;
       }
 
@@ -1502,9 +1540,9 @@
           <h3>Wechsel zwischen Wärmequellen und Wärmedämmung</h3>
           <p>In einem Kolbenmodell muss das Gas abwechselnd mit der heißen und der kalten Wärmequelle in Kontakt stehen und für die adiabatischen Schritte wärmegedämmt werden. Dieses Umschalten ist technisch aufwendig.</p>
           <h3>Verluste und Nutzarbeit</h3>
-          <p>Im Diagramm von Druck und Volumen entspricht die eingeschlossene Fläche dem Betrag der Arbeit pro Umlauf. Ihre Größe hängt von den Zuständen des Prozesses ab und ist nicht grundsätzlich sehr klein. Reibung und Wärmeverluste verringern bei einer realen Maschine die nutzbare Arbeit und den Wirkungsgrad.</p>
+          <p>Um sich dem idealen Carnotprozess anzunähern, muss der Wärmeaustausch sehr langsam ablaufen. Dadurch sind nur wenige Umläufe pro Zeit möglich und die Leistung der Maschine bleibt gering. Reibung und Wärmeverluste verringern zusätzlich die nutzbare Arbeit und den Wirkungsgrad.</p>
         </article>` : ""}
-        ${isStirling ? `<article class="panel"><h2>Video zum Stirlingmotor</h2><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/59_XEMMR-e0" title="Video zum Stirlingmotor" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Quelle: <a href="https://www.youtube.com/watch?v=59_XEMMR-e0" target="_blank" rel="noopener noreferrer">YouTube-Video zum Stirlingmotor</a></p></article>` : ""}
+        ${isStirling ? `<article class="panel"><h2>Video zum Stirlingmotor</h2><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/59_XEMMR-e0" title="Video zum Stirlingmotor" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Quelle: <a href="https://www.youtube.com/watch?v=59_XEMMR-e0" target="_blank" rel="noopener noreferrer">YouTube-Video zum Stirlingmotor</a></p><p>Die vier Phasen sind eine vereinfachte Darstellung. Im realen Stirlingmotor bewegt sich der Kolben kontinuierlich und die Vorgänge greifen ineinander. Erwärmung, Abkühlung und Volumenänderung können sich dabei überlagern und schnell ablaufen. Das Modell trennt die Vorgänge gedanklich, damit man leichter versteht, woher die Arbeit kommt: Das Gas dehnt sich überwiegend heiß aus und wird überwiegend kalt zusammengedrückt.</p></article>` : ""}
         ${isStirling ? `<article class="panel">
           <div class="task">
             <h3>📋 Aufgabe 2: Volumenarbeit des Stirlingprozesses</h3>
@@ -1571,7 +1609,7 @@
             <p>Leiten Sie für den idealen Carnotprozess mit einem idealen Gas eine Gleichung für die gesamte Volumenarbeit <math><msub><mi>W</mi><mtext>ges</mtext></msub></math> in Abhängigkeit von <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math>, <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> und den Volumina <math><msub><mi>V</mi><mn>1</mn></msub></math> und <math><msub><mi>V</mi><mn>2</mn></msub></math> her.</p>
             <details>
               <summary>Hilfestellung anzeigen</summary>
-              <p>Die gesamte Volumenarbeit ist die Summe der Arbeiten aller vier Zustandsänderungen. Bei den adiabatischen Schritten heben sich die Änderungen der inneren Energie gegenseitig auf. Für die Volumina gilt <math><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mfrac></math>.</p>
+              <p>Die Arbeiten bei den adiabatischen Schritten 2 → 3 und 4 → 1 heben sich in der Summe auf: <math><msub><mi>W</mi><mn>23</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>41</mn></msub></math>. Sie müssen für die gesamte Volumenarbeit daher nicht einzeln berechnet werden.</p>
             </details>
             <details>
               <summary>Lösung anzeigen</summary>
@@ -1657,7 +1695,24 @@
           <p>Ein verschlossener, starrer Behälter enthält Luft mit dem Volumen <math><mi>V</mi><mo>=</mo><mn>2,5</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math>. Durch Wärmezufuhr steigt der Druck von <math><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math> auf <math><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math>. Die Luft kann als ideales Gas mit der konstanten spezifischen Wärmekapazität <math><msub><mi>c</mi><mi>v</mi></msub><mo>=</mo><mn>718</mn><mspace width="0.2em"/><mfrac><mtext>J</mtext><mrow><mtext>kg</mtext><mo>·</mo><mtext>K</mtext></mrow></mfrac></math> und der molaren Masse <math><mi>M</mi><mo>=</mo><mn>0,029</mn><mspace width="0.2em"/><mfrac><mtext>kg</mtext><mtext>mol</mtext></mfrac></math> betrachtet werden. Die Wärmekapazität des Behälters wird vernachlässigt.</p>
           <p>Berechnen Sie die Wärmemenge, die der Luft zugeführt werden muss.</p>
         </div>
+        <div class="task">
+          <h3>7. Aufgabe</h3>
+          <p>Ein Gas nimmt <math><mn>1,5</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Wärme auf und verrichtet bei der Expansion <math><mn>0,6</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Arbeit an der Umgebung. Berechnen Sie die Änderung der inneren Energie. Steigt oder sinkt die Temperatur des idealen Gases?</p>
+        </div>
+        <div class="task">
+          <h3>8. Aufgabe</h3>
+          <p>Ein Gas wird komprimiert und dabei werden <math><mn>0,8</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Arbeit an ihm verrichtet. Seine innere Energie nimmt um <math><mn>0,5</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> zu. Bestimmen Sie mithilfe des 1. Hauptsatzes, wie viel Wärme das Gas aufnimmt oder abgibt.</p>
+        </div>
         <p class="attribution-note">Aufgaben 4 bis 6 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
+      </div>`;
+    }
+
+    function cycleExercisesMarkup() {
+      return `<div class="panel">
+        ${[1, 2, 3, 4, 5].map(number => `<div class="task">
+          <h3>${number}. Aufgabe</h3>
+          <p>Platzhalter für eine Übungsaufgabe zu den Kreisprozessen.</p>
+        </div>`).join("")}
       </div>`;
     }
 
@@ -1805,6 +1860,69 @@
       button.textContent = "✓ Kopiert!";
       const timer = setTimeout(() => clearCopyFeedback(button), 2000);
       copyFeedback.set(button, { original, timer });
+    }
+
+    const formulaCopyTimers = new WeakMap();
+
+    function initFormulaCopy() {
+      app.querySelectorAll(".formula").forEach(formula => {
+        if (formula.querySelector(".formula-copy-button")) return;
+        const content = document.createElement("div");
+        content.className = "formula-content";
+        while (formula.firstChild) content.append(formula.firstChild);
+        formula.append(content);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "formula-copy-button";
+        button.setAttribute("aria-label", "Gleichung kopieren");
+        button.title = "Gleichung kopieren";
+        const copyIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>`;
+        const checkIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>`;
+        button.innerHTML = copyIcon;
+        formula.append(button);
+
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            const math = content.querySelector("math");
+            const plainText = (math ? math.textContent : content.textContent).replace(/\s+/g, " ").trim();
+            if (!plainText) throw new Error("Im Formelfeld wurde keine Gleichung gefunden.");
+            if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+              const mathCopy = math?.cloneNode(true);
+              if (mathCopy) mathCopy.setAttribute("xmlns", "http://www.w3.org/1998/Math/MathML");
+              const html = mathCopy ? mathCopy.outerHTML : content.innerHTML;
+              await navigator.clipboard.write([new ClipboardItem({
+                "text/html": new Blob([html], { type: "text/html" }),
+                "text/plain": new Blob([plainText], { type: "text/plain" })
+              })]);
+            } else if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(plainText);
+            } else {
+              throw new Error("Die Zwischenablage ist in diesem Browser nicht verfügbar.");
+            }
+            button.dataset.state = "copied";
+            button.innerHTML = checkIcon;
+            button.setAttribute("aria-label", "Gleichung kopiert");
+            button.title = "Gleichung kopiert";
+          } catch (error) {
+            console.error("Die Gleichung konnte nicht kopiert werden:", error);
+            button.dataset.state = "error";
+            button.innerHTML = copyIcon;
+            button.setAttribute("aria-label", "Kopieren fehlgeschlagen");
+            button.title = "Kopieren fehlgeschlagen";
+          } finally {
+            button.disabled = false;
+            clearTimeout(formulaCopyTimers.get(button));
+            formulaCopyTimers.set(button, setTimeout(() => {
+              delete button.dataset.state;
+              button.innerHTML = copyIcon;
+              button.setAttribute("aria-label", "Gleichung kopieren");
+              button.title = "Gleichung kopieren";
+            }, 2000));
+          }
+        });
+      });
     }
 
     function initWorkExercise() {
@@ -2311,9 +2429,10 @@
     function renderDetail(id) {
       const page = pages[id];
       if (!page) return renderHome();
-      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : page.type === "law" ? lawMarkup(page) : page.type === "law-exercises" ? lawExercisesMarkup() : summaryMarkup();
+      const content = page.type === "gas" ? gasMarkup() : page.type === "experiment" ? experimentMarkup(page) : page.type === "cycle" ? cycleMarkup(page) : page.type === "law" ? lawMarkup(page) : page.type === "law-exercises" ? lawExercisesMarkup() : page.type === "cycle-exercises" ? cycleExercisesMarkup() : summaryMarkup();
       const intro = page.tag || page.lead ? `<section class="detail-intro"><p class="eyebrow">${page.tag}</p><h1>${page.title}</h1><p class="lead">${page.lead}</p></section>` : `<section class="detail-intro"><h1>${page.title}</h1></section>`;
       app.innerHTML = `<div class="detail-top"><button class="back-button" type="button" id="back-home"><span aria-hidden="true">←</span> Zur Übersicht</button></div>${intro}${content}`;
+      initFormulaCopy();
       document.querySelector("#back-home").addEventListener("click", () => { location.hash = ""; });
       if (page.type === "gas") {
         initGasSimulation();
