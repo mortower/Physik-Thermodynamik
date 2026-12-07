@@ -258,6 +258,7 @@
     .chart-svg .axis-title { fill: var(--ink); font-size: 14px; font-weight: 700; }
     .chart-svg .grid { stroke: var(--chart-grid); stroke-width: 1; }
     .chart-svg .axis { stroke: var(--chart-axis); stroke-width: 1.5; }
+    .chart-svg .major-tick { stroke: var(--ink); stroke-width: 2; }
     .chart-svg .curve { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
     .chart-svg .marker { fill: var(--orange); }
     .chart-svg .stirling-flow-directions { display: none; }
@@ -1169,6 +1170,11 @@
           <div class="formula entropy-formula"><math aria-label="Delta S ges gleich Delta S System plus Delta S Umgebung gleich null"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>ges</mtext></msub><mo>=</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>System</mtext></msub><mo>+</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>Umgebung</mtext></msub><mo>=</mo><mn>0</mn></math></div>
           <p>Für die Entropieänderung der Umgebung folgt daraus:</p>
           <div class="formula entropy-formula"><math aria-label="Delta S Umgebung gleich minus Delta S System"><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>Umgebung</mtext></msub><mo>=</mo><mo>−</mo><mi>Δ</mi><msub><mi mathvariant="normal" style="font-family: Georgia, serif">S</mi><mtext>System</mtext></msub></math></div>
+        </article>
+        <article class="panel">
+          <h2>Video zur Entropie</h2>
+          <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/s9xH2H1yGzQ" title="Video zur Entropie" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <p>Quelle: <a href="https://www.youtube.com/watch?v=s9xH2H1yGzQ" target="_blank" rel="noopener noreferrer">YouTube-Video zur Entropie</a></p>
         </article></section>`;
       }
 
@@ -1695,14 +1701,6 @@
           <p>Ein verschlossener, starrer Behälter enthält Luft mit dem Volumen <math><mi>V</mi><mo>=</mo><mn>2,5</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math>. Durch Wärmezufuhr steigt der Druck von <math><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math> auf <math><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.2em"/><mtext>Pa</mtext></math>. Die Luft kann als ideales Gas mit der konstanten spezifischen Wärmekapazität <math><msub><mi>c</mi><mi>v</mi></msub><mo>=</mo><mn>718</mn><mspace width="0.2em"/><mfrac><mtext>J</mtext><mrow><mtext>kg</mtext><mo>·</mo><mtext>K</mtext></mrow></mfrac></math> und der molaren Masse <math><mi>M</mi><mo>=</mo><mn>0,029</mn><mspace width="0.2em"/><mfrac><mtext>kg</mtext><mtext>mol</mtext></mfrac></math> betrachtet werden. Die Wärmekapazität des Behälters wird vernachlässigt.</p>
           <p>Berechnen Sie die Wärmemenge, die der Luft zugeführt werden muss.</p>
         </div>
-        <div class="task">
-          <h3>7. Aufgabe</h3>
-          <p>Ein Gas nimmt <math><mn>1,5</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Wärme auf und verrichtet bei der Expansion <math><mn>0,6</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Arbeit an der Umgebung. Berechnen Sie die Änderung der inneren Energie. Steigt oder sinkt die Temperatur des idealen Gases?</p>
-        </div>
-        <div class="task">
-          <h3>8. Aufgabe</h3>
-          <p>Ein Gas wird komprimiert und dabei werden <math><mn>0,8</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> Arbeit an ihm verrichtet. Seine innere Energie nimmt um <math><mn>0,5</mn><mspace width="0.2em"/><mtext>kJ</mtext></math> zu. Bestimmen Sie mithilfe des 1. Hauptsatzes, wie viel Wärme das Gas aufnimmt oder abgibt.</p>
-        </div>
         <p class="attribution-note">Aufgaben 4 bis 6 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
       </div>`;
     }
@@ -1711,8 +1709,89 @@
       return `<div class="panel">
         ${[1, 2, 3, 4, 5].map(number => `<div class="task">
           <h3>${number}. Aufgabe</h3>
-          <p>Platzhalter für eine Übungsaufgabe zu den Kreisprozessen.</p>
+          ${number === 5
+            ? `<p>Stellen Sie den umgekehrten Carnot-Kreisprozess im <em>p(V)</em>-Diagramm dar. Zeichnen Sie die Prozessrichtung entgegen dem gewöhnlichen Carnotprozess ein. Kennzeichnen Sie für jeden der vier Schritte die Wärme <math><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math> und die Arbeit <math><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math> mit ihrer jeweiligen Richtung. Vergleichen Sie, in welche Richtung Wärme und Arbeit beim gewöhnlichen und beim umgekehrten Carnotprozess übertragen werden. Erklären Sie, wie sich die zugeführte Arbeit auf den Wärmetransport auswirkt. Bestimmen Sie für <math><msub><mi>T</mi><mtext>kalt</mtext></msub><mo>=</mo><mn>273</mn><mspace width="0.2em"/><mtext>K</mtext></math> und <math><msub><mi>T</mi><mtext>heiß</mtext></msub><mo>=</mo><mn>293</mn><mspace width="0.2em"/><mtext>K</mtext></math> die Leistungszahl <math><mi>ε</mi><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">|</mo><msub><mi>Q</mi><mtext>ab</mtext></msub><mo stretchy=\"false\">|</mo></mrow><msub><mi>W</mi><mtext>ges</mtext></msub></mfrac></math>.</p>`
+            : number === 2
+              ? `<p>Das Diagramm zeigt den Kreisprozess einer Wärmekraftmaschine mit <math><mi>n</mi><mo>=</mo><mn>0,1</mn><mspace width="0.2em"/><mtext>mol</mtext></math> eines idealen einatomigen Gases. Der Übergang von Zustand 2 zu Zustand 3 verläuft isotherm bei <math><mi>T</mi><mo>=</mo><mn>1200</mn><mspace width="0.2em"/><mtext>K</mtext></math>. Das Volumenverhältnis beträgt <math><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>4</mn></math>.</p>
+                <div class="chart-wrap">
+                  <svg class="chart-svg" viewBox="0 0 460 280" role="img" aria-labelledby="cycle-exercise-title cycle-exercise-description">
+                    <title id="cycle-exercise-title">p-V-Diagramm des Kreisprozesses</title>
+                    <desc id="cycle-exercise-description">Zustand 1 geht bei konstantem Volumen V1 nach oben zu Zustand 2. Danach expandiert das Gas isotherm bis Zustand 3. Bei konstantem Druck p1 kehrt es zu Zustand 1 zurück.</desc>
+                    <path class="axis" d="M75 230H408"/>
+                    <path class="axis" d="M75 230V47"/>
+                    <path d="M420 230L408 224L408 236Z" fill="var(--chart-axis)"/>
+                    <path d="M75 35L69 47L81 47Z" fill="var(--chart-axis)"/>
+                    <text class="axis-title" x="420" y="250" text-anchor="end">V</text>
+                    <text class="axis-title" x="48" y="45" text-anchor="middle">p</text>
+                    <path class="grid" d="M75 190H385M75 70H130M130 230V190M370 230V190"/>
+                    <text x="64" y="195" text-anchor="end">p₁</text>
+                    <text x="64" y="75" text-anchor="end">p₂</text>
+                    <text x="130" y="245" text-anchor="middle">V₁</text>
+                    <text x="370" y="245" text-anchor="middle">V₂</text>
+                    <path d="M130 190V70" fill="none" stroke="var(--green)" stroke-width="3"/>
+                    <path d="M130 70C170 150 330 185 370 190" fill="none" stroke="var(--green)" stroke-width="3"/>
+                    <path d="M370 190H130" fill="none" stroke="var(--green)" stroke-width="3"/>
+                    <circle cx="130" cy="190" r="4" fill="#000"/><circle cx="130" cy="70" r="4" fill="#000"/><circle cx="370" cy="190" r="4" fill="#000"/>
+                    <text class="axis-title" x="112" y="207" text-anchor="end">1</text>
+                    <text class="axis-title" x="112" y="66" text-anchor="end">2</text>
+                    <text class="axis-title" x="378" y="183">3</text>
+                  </svg>
+                </div>
+                <ol class="subtasks">
+                  <li><span>Berechnen Sie die Temperatur <math><msub><mi>T</mi><mn>1</mn></msub></math> in Zustand 1.</span></li>
+                  <li><span>Berechnen Sie die gesamte Arbeit, die die Maschine an ihrer Umgebung verrichtet.</span></li>
+                </ol>`
+            : number === 3
+              ? `<p>Ein einatomiges ideales Gas mit der Stoffmenge <math><mi>n</mi><mo>=</mo><mn>0,820</mn><mspace width="0.2em"/><mtext>mol</mtext></math> durchläuft den dargestellten Stirling-Kreisprozess. Bei hoher Temperatur <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> wird dem Gas Wärme zugeführt. Bei niedriger Temperatur <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math> gibt das Gas Wärme an die Umgebung ab. Die Wärmemengen der isochoren Schritte 2 → 3 und 4 → 1 gleichen sich aus.</p>
+                <div class="chart-wrap">
+                  <svg class="chart-svg" viewBox="0 0 460 280" role="img" aria-labelledby="stirling-exercise-title stirling-exercise-description">
+                    <title id="stirling-exercise-title">p-V-Diagramm des Stirling-Kreisprozesses</title>
+                    <desc id="stirling-exercise-description">Zustand 1 bei 0,020 Kubikmetern und 100000 Pascal geht isotherm zu Zustand 2 bei 0,008 Kubikmetern und 250000 Pascal. Danach steigt der Druck isochor zu Zustand 3 bei 800000 Pascal. Eine isotherme Expansion führt zu Zustand 4 bei 320000 Pascal. Der Druck sinkt anschließend isochor zurück zu Zustand 1.</desc>
+                    <path class="axis" d="M95 225H438"/>
+                    <path class="axis" d="M95 225V47"/>
+                    <path d="M450 225L438 219L438 231Z" fill="var(--chart-axis)"/>
+                    <path d="M95 35L89 47L101 47Z" fill="var(--chart-axis)"/>
+                    <text class="axis-title" x="458" y="267" text-anchor="end">V in m³</text>
+                    <text class="axis-title" x="55" y="44" text-anchor="middle">p in Pa</text>
+                    <text x="84" y="243" text-anchor="end">0</text>
+                    <path class="grid" stroke-dasharray="3 3" d="M95 203.75H412M95 182.5H412M95 161.25H412M95 140H412M95 118.75H412M95 97.5H412M95 76.25H412M95 55H412M158.4 225V55M221.8 225V55M285.2 225V55M348.6 225V55M412 225V55"/>
+                    <path class="axis" d="M107.7 225V231M120.4 225V231M133.0 225V231M145.7 225V231M158.4 225V231M171.1 225V231M183.8 225V231M196.4 225V231M209.1 225V231M221.8 225V231M234.5 225V231M247.2 225V231M259.8 225V231M272.5 225V231M285.2 225V231M297.9 225V231M310.6 225V231M323.2 225V231M335.9 225V231M348.6 225V231M361.3 225V231M374.0 225V231M386.6 225V231M399.3 225V231M412 225V231"/>
+                    <path class="axis" d="M95 214.4H89M95 203.75H89M95 193.1H89M95 182.5H89M95 171.9H89M95 161.25H89M95 150.6H89M95 140H89M95 129.4H89M95 118.75H89M95 108.1H89M95 97.5H89M95 86.9H89M95 76.25H89M95 65.6H89M95 55H89"/>
+                    <path class="major-tick" d="M158.4 224.25V231M221.8 224.25V231M285.2 224.25V231M348.6 224.25V231M412 224.25V231M95.75 203.75H89M95.75 182.5H89M95.75 161.25H89M95.75 140H89M95.75 118.75H89M95.75 97.5H89M95.75 76.25H89M95.75 55H89"/>
+                    <text x="84" y="208" text-anchor="end">1·10⁵</text>
+                    <text x="84" y="187" text-anchor="end">2·10⁵</text>
+                    <text x="84" y="166" text-anchor="end">3·10⁵</text>
+                    <text x="84" y="145" text-anchor="end">4·10⁵</text>
+                    <text x="84" y="124" text-anchor="end">5·10⁵</text>
+                    <text x="84" y="103" text-anchor="end">6·10⁵</text>
+                    <text x="84" y="82" text-anchor="end">7·10⁵</text>
+                    <text x="84" y="60" text-anchor="end">8·10⁵</text>
+                    <text x="158.4" y="243" text-anchor="middle">0,005</text>
+                    <text x="221.8" y="243" text-anchor="middle">0,010</text>
+                    <text x="285.2" y="243" text-anchor="middle">0,015</text>
+                    <text x="348.6" y="243" text-anchor="middle">0,020</text>
+                    <text x="412" y="243" text-anchor="middle">0,025</text>
+                    <path d="M196.4 171.875C204.85 176.3 213.35 179.66 221.8 182.5C242.93 189.59 264.07 193.52 285.2 196.67C306.33 199.82 327.47 201.98 348.6 203.75M196.4 171.875V55M196.4 55C204.85 69.15 213.35 79.94 221.8 89C242.93 111.7 264.07 124.25 285.2 134.33C306.33 144.4 327.47 151.67 348.6 157M348.6 157V203.75" fill="none" stroke="var(--green)" stroke-width="3"/>
+                    <circle cx="348.6" cy="203.75" r="4" fill="#000"/>
+                    <circle cx="196.4" cy="171.875" r="4" fill="#000"/>
+                    <circle cx="196.4" cy="55" r="4" fill="#000"/>
+                    <circle cx="348.6" cy="157" r="4" fill="#000"/>
+                    <text class="axis-title" x="359" y="218">1</text>
+                    <text class="axis-title" x="184" y="178" text-anchor="end">2</text>
+                    <text class="axis-title" x="184" y="59" text-anchor="end">3</text>
+                    <text class="axis-title" x="359" y="155">4</text>
+                  </svg>
+                </div>
+                <ol class="subtasks">
+                  <li><span>Berechnen Sie die Temperaturen <math><msub><mi>T</mi><mtext>heiß</mtext></msub></math> und <math><msub><mi>T</mi><mtext>kalt</mtext></msub></math>. Geben Sie jeweils an, in welchen Zuständen sie gelten.</span></li>
+                  <li><span>Berechnen Sie den Wirkungsgrad der Wärmekraftmaschine.</span></li>
+                  <li><span>Berechnen Sie den Betrag der gesamten vom Gas verrichteten Arbeit.</span></li>
+                </ol>`
+            : number === 1
+              ? `<p>Erklären Sie, warum eine Wärmekraftmaschine, die einen Kreisprozess durchläuft, keinen Wirkungsgrad von 1 erreichen kann.</p>`
+              : `<p>Platzhalter für eine Übungsaufgabe zu den Kreisprozessen.</p>`}
         </div>`).join("")}
+        <p class="attribution-note">Aufgabe 2 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
       </div>`;
     }
 
