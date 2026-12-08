@@ -618,6 +618,23 @@
     }
     
     setTheme(savedTheme);
+
+    // Im Dunkelmodus fügt der Browser beim Kopieren helle Textfarben und dunkle Hintergründe ein.
+    // Deshalb wird die Auswahl ohne berechnete Stile als HTML in die Zwischenablage geschrieben.
+    document.addEventListener("copy", event => {
+      if (!html.classList.contains("dark-mode") || !event.clipboardData) return;
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || !selection.rangeCount) return;
+      const container = document.createElement("div");
+      for (let i = 0; i < selection.rangeCount; i++) container.append(selection.getRangeAt(i).cloneContents());
+      container.querySelectorAll("button, script, style, [hidden]").forEach(element => element.remove());
+      container.querySelectorAll("[style]").forEach(element => {
+        ["color", "background", "background-color"].forEach(property => element.style.removeProperty(property));
+      });
+      event.clipboardData.setData("text/html", container.innerHTML);
+      event.clipboardData.setData("text/plain", selection.toString());
+      event.preventDefault();
+    });
     
     themeToggle.addEventListener("click", (e) => {
       const clicked = e.target.closest("span");
@@ -1667,7 +1684,7 @@
         </div>
         <div class="task">
           <h3>2. Aufgabe</h3>
-          <p>Ein warmer und ein kalter Körper werden in einem ansonsten abgeschlossenen System miteinander in Kontakt gebracht. Beschreiben Sie, in welche Richtung Wärme fließt und wie sich die Gesamtentropie verändert.</p>
+          <p>Ein Körper mit hoher Temperatur und ein Körper mit niedriger Temperatur werden in einem ansonsten abgeschlossenen System miteinander in Kontakt gebracht. Beschreiben Sie, in welche Richtung Wärme fließt und wie sich die Gesamtentropie verändert.</p>
         </div>
         <div class="task">
           <h3>3. Aufgabe</h3>
@@ -1900,6 +1917,7 @@
         <div class="task">
           <h3>5. Aufgabe</h3>
           <p>In einem Labor wird Stickstoff isotherm bei einer Temperatur von <math><mi>T</mi><mo>=</mo><mn>20,0</mn><mo>°</mo><mi mathvariant="normal">C</mi></math> in eine Stahlflasche mit dem Volumen <math><mi>V</mi><mo>=</mo><mn>100</mn><mspace width="0.2em"/><mtext>l</mtext></math> gedrückt. Der Druck steigt von <math><mn>100</mn><mspace width="0.2em"/><mtext>kPa</mtext></math> auf <math><mn>22,1</mn><mspace width="0.2em"/><mtext>MPa</mtext></math>. Die Flasche ist bis zu einem Maximaldruck von <math><mn>28,0</mn><mspace width="0.2em"/><mtext>MPa</mtext></math> zugelassen.</p>
+          <p>Hinweis: Stickstoff liegt als zweiatomiges Molekül (<math><msub><mi mathvariant="normal">N</mi><mn>2</mn></msub></math>) vor.</p>
           <ol class="subtasks">
             <li><span>Berechnen Sie die maximal zulässige Temperatur, bei der die gefüllte Flasche gelagert werden darf.</span></li>
             <li><span>Berechnen Sie die Masse des eingefüllten Stickstoffs.</span></li>
@@ -3112,10 +3130,10 @@
       function resize() {
         const oldWidth = width, oldHeight = height;
         const rect = canvas.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 4);
         width = rect.width; height = rect.height;
-        canvas.width = width * dpr; canvas.height = height * dpr;
-        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
+        context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
         if (oldWidth && oldHeight) {
           particles.forEach(particle => {
             particle.x *= width / oldWidth;
