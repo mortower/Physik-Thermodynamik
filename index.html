@@ -1811,11 +1811,19 @@
                   <li><span>Berechnen Sie den Wirkungsgrad der Wärmekraftmaschine.</span></li>
                   <li><span>Berechnen Sie den Betrag der gesamten vom Gas verrichteten Arbeit.</span></li>
                 </ol>`
+            : number === 4
+              ? `<p>Ein ideales Gas durchläuft einen Stirlingprozess. Bei der oberen Temperatur <math><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>500</mn><mspace width="0.2em"/><mtext>K</mtext></math> expandiert das Gas isotherm von Zustand 1 mit <math><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn><mspace width="0.2em"/><mtext>bar</mtext></math> und <math><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math> zu Zustand 2 mit <math><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn><mspace width="0.2em"/><mtext>bar</mtext></math> und <math><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math>. Anschließend kühlt es bei konstantem Volumen bis zu Zustand 3 mit der unteren Temperatur <math><msub><mi>T</mi><mn>3</mn></msub><mo>=</mo><mn>350</mn><mspace width="0.2em"/><mtext>K</mtext></math> ab. Das Gas wird danach isotherm bis zu Zustand 4 komprimiert und anschließend bei konstantem Volumen bis zu Zustand 1 erwärmt.</p>
+                <p>Ein idealer Regenerator nimmt die bei der Abkühlung von Zustand 2 zu Zustand 3 abgegebene Wärme vollständig auf und gibt sie bei der Erwärmung von Zustand 4 zu Zustand 1 vollständig an das Gas zurück.</p>
+                <ol class="subtasks">
+                  <li><span>Berechnen Sie die Drücke <math><msub><mi>p</mi><mn>3</mn></msub></math> und <math><msub><mi>p</mi><mn>4</mn></msub></math> sowie die Volumina <math><msub><mi>V</mi><mn>3</mn></msub></math> und <math><msub><mi>V</mi><mn>4</mn></msub></math>.</span></li>
+                  <li><span>Berechnen Sie die bei der isothermen Expansion von außen zugeführte Wärmemenge <math><msub><mi>Q</mi><mn>1</mn></msub></math> und die bei der isothermen Kompression nach außen abgegebene Wärmemenge <math><msub><mi>Q</mi><mn>2</mn></msub></math>.</span></li>
+                  <li><span>Berechnen Sie den thermischen Wirkungsgrad des Kreisprozesses.</span></li>
+                </ol>`
             : number === 1
               ? `<p>Erklären Sie, warum eine Wärmekraftmaschine, die einen Kreisprozess durchläuft, keinen Wirkungsgrad von 1 erreichen kann.</p>`
               : `<p>Platzhalter für eine Übungsaufgabe zu den Kreisprozessen.</p>`}
         </div>`).join("")}
-        <p class="attribution-note">Aufgabe 2 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
+        <p class="attribution-note">Aufgaben 2 und 4 von <a href="https://physikaufgaben.de">physikaufgaben.de</a>, verändert. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.</p>
       </div>`;
     }
 
